@@ -3,7 +3,9 @@
 {% block content %}
 
 <div>
-    <p>aa</p>
+    {% for org in orgs %}
+        {{ org.name }}
+    {% endfor %}
 </div>
 
 {% endblock %}

@@ -51,13 +51,17 @@ class CustomUser(TimeStampedModel, AbstractBaseUser, PermissionsMixin):
         max_length=150,
         unique=True
     )
+
     role = models.CharField(
         max_length=12,
         choices=ROLES,
         default='auditor'
     )
+
     is_staff = models.BooleanField(default=False)
+
     is_superuser = models.BooleanField(default=False)
+    
     is_active = models.BooleanField(default=True)
 
     objects = CustomUserManager()
