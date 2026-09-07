@@ -4,5 +4,6 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.general_vision, name='general-vision')
+    path('', views.general_vision, name='general-vision'),
+    path('department/', views.department, name='department')
 ]

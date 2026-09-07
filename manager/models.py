@@ -6,7 +6,6 @@ from users.models import TimeStampedModel
 User = settings.AUTH_USER_MODEL
 
 
-
 class Organization(TimeStampedModel, models.Model):
     """Modelo da Organização ou Empresa"""
 
@@ -173,6 +172,61 @@ class Member(TimeStampedModel, models.Model):
     )
 
     is_active = models.BooleanField(default=True)
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Process(TimeStampedModel, models.Model):
+    """Modelo de processo de departamento"""
+
+    name = models.CharField(max_length=150)
+
+    description = models.TextField(max_length=500)
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name="processes"
+    )
+
+    owner = models.ForeignKey(
+        Member,
+        on_delete=models.PROTECT,
+        related_name="processes"
+    )
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class ProcessStep(TimeStampedModel, models.Model):
+    """Modelo de etapa de processo"""
+
+    process = models.ForeignKey(
+        Process,
+        on_delete=models.CASCADE,
+        related_name="steps"
+    )
+
+    name = models.CharField(max_length=150)
+
+    description = models.TextField(max_length=500)
+
+    department_involved = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name="process_steps",
+        blank=True,
+        null=True
+    )
+
+    external_department = models.CharField(
+        max_length=255,
+        blank=True
+    )
+
+    order = models.PositiveIntegerField()
 
     def __str__(self) -> str:
         return self.name
