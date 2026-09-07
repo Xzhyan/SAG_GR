@@ -2,9 +2,72 @@
 
 {% block content %}
 
-<div>
+<div class="w-full bg-gray-200 rounded-md p-2">
+    <h2 class="text-center p-2 font-semibold">
+        Organização
+    </h2>
+
     {% for org in orgs %}
-        {{ org.name }}
+        <div class="grid grid-cols-3 gap-2 text-sm">
+            <!-- Informações básicas -->
+            <div class="flex flex-col gap-2">
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Nome:</span>
+                    <span>{{ org.name }}</span>
+                </div>
+
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Sigla:</span>
+                    <span>{{ org.acronym }}</span>
+                </div>
+
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Código:</span>
+                    <span>{{ org.code }}</span>
+                </div>
+
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Vínculo:</span>
+                    <span>{{ org.linked }}</span>
+                </div>
+            </div>
+
+            <!-- Dados de contato e outros -->
+            <div class="flex flex-col gap-2">
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">CNPJ:</span>
+                    <span>{{ org.cnpj }}</span>
+                </div>
+
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">E-mail:</span>
+                    <span>{{ org.email }}</span>
+                </div>
+
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Contato:</span>
+                    <span>{{ org.phone }}</span>
+                </div>
+            </div>
+
+            <!-- Dados de localidade -->
+            <div class="flex flex-col gap-2">
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Endereço:</span>
+                    <span>{{ org.address }}</span>
+                </div>
+
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Cidade:</span>
+                    <span>{{ org.city }}</span>
+                </div>
+
+                <div class="p-2 bg-gray-400 rounded-md">
+                    <span class="font-semibold">Estado:</span>
+                    <span>{{ org.state }}</span>
+                </div>
+            </div>
+        </div>
     {% endfor %}
 </div>
 

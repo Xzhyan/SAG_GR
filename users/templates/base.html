@@ -10,12 +10,42 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="min-h-screen bg-gray-300">
-    <header class="bg-gray-900 text-gray-300 shadow">
-        <div class="mx-auto w-full p-2">
+    <header class="bg-sky-950 text-gray-200 shadow-md">
+        <!-- Titulo do sistema -->
+        <div class="mx-auto w-full p-2 shadow-md text-center">
             <h1 class="font-semibold">
-                Sistema Auxiliar de Gestão e Gestão de Riscos
+                SAG GR - Sistema Auxiliar de Gestão e Gestão de Riscos
             </h1>
         </div>
+
+        <!-- Navegação -->
+        <nav class="grid grid-cols-2 bg-gray-200 p-2 text-center shadow-md">
+            <div class="ml-10">
+                <ul class="flex justify-start gap-2">
+                    <a href="#"
+                        class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
+                    >
+                        Home
+                    </a>
+
+                    <a href="#"
+                        class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
+                    >
+                        Home
+                    </a>
+                </ul>
+            </div>
+
+            <div class="mr-10">
+                <ul class="flex justify-end gap-2">
+                    <a href="#"
+                        class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
+                    >
+                        Sair
+                    </a>
+                </ul>
+            </div>
+        </nav>
     </header>
 
     <main class="mx-auto max-w-7xl px-4 py-6">
