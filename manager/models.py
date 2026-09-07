@@ -181,9 +181,7 @@ class Process(TimeStampedModel, models.Model):
     """Modelo de processo de departamento"""
 
     name = models.CharField(max_length=150)
-
-    description = models.TextField(max_length=500)
-
+    
     department = models.ForeignKey(
         Department,
         on_delete=models.PROTECT,
@@ -195,6 +193,8 @@ class Process(TimeStampedModel, models.Model):
         on_delete=models.PROTECT,
         related_name="processes"
     )
+
+    description = models.TextField(max_length=500)
 
     def __str__(self) -> str:
         return self.name
