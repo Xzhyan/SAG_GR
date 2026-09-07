@@ -1,38 +1,43 @@
+from django.conf import settings
 from django.db import models
 from users.models import TimeStampedModel
+
+# Modelo do usuário
+User = settings.AUTH_USER_MODEL
+
+
 
 class Organization(TimeStampedModel, models.Model):
     """Modelo da Organização ou Empresa"""
 
-    STATE_CODES = ( # Códigos de estado
-        ('AC', "Acre"),
-        ('AL', "Alagoas"),
-        ('AP', "Amapá"),
-        ('AM', "Amazonas"),
-        ('BA', "Bahia"),
-        ('CE', "Ceará"),
-        ('DF', "Distrito Federal"),
-        ('ES', "Espírito Santo"),
-        ('GO', "Goiás"),
-        ('MA', "Maranhão"),
-        ('MT', "Mato Grosso"),
-        ('MS', "Mato Grosso do Sul"),
-        ('MG', "Minas Gerais"),
-        ('PA', "Pará"),
-        ('PB', "Paraíba"),
-        ('PR', "Paraná"),
-        ('PE', "Pernambuco"),
-        ('PI', "Piauí"),
-        ('RJ', "Rio de Janeiro"),
-        ('RN', "Rio Grande do Norte"),
-        ('RS', "Rio Grande do Sul"),
-        ('RO', "Rondônia"),
-        ('RR', "Roraima"),
-        ('SC', "Santa Catarina"),
-        ('SP', "São Paulo"),
-        ('SE', "Sergipe"),
-        ('TO', "Tocantins"),
-    )
+    class State(models.TextChoices):
+        AC = "AC", "Acre"
+        AL = "AL", "Alagoas"
+        AP = "AP", "Amapá"
+        AM = "AM", "Amazonas"
+        BA = "BA", "Bahia"
+        CE = "CE", "Ceará"
+        DF = "DF", "Distrito Federal"
+        ES = "ES", "Espírito Santo"
+        GO = "GO", "Goiás"
+        MA = "MA", "Maranhão"
+        MT = "MT", "Mato Grosso"
+        MS = "MS", "Mato Grosso do Sul"
+        MG = "MG", "Minas Gerais"
+        PA = "PA", "Pará"
+        PB = "PB", "Paraíba"
+        PR = "PR", "Paraná"
+        PE = "PE", "Pernambuco"
+        PI = "PI", "Piauí"
+        RJ = "RJ", "Rio de Janeiro"
+        RN = "RN", "Rio Grande do Norte"
+        RS = "RS", "Rio Grande do Sul"
+        RO = "RO", "Rondônia"
+        RR = "RR", "Roraima"
+        SC = "SC", "Santa Catarina"
+        SP = "SP", "São Paulo"
+        SE = "SE", "Sergipe"
+        TO = "TO", "Tocantins"
 
     name = models.CharField(
         max_length=150,
@@ -82,8 +87,123 @@ class Organization(TimeStampedModel, models.Model):
 
     state = models.CharField(
         max_length=2,
-        choices=STATE_CODES
+        choices=State.choices
     )
 
     def __str__(self) -> str:
         return self.name
+
+
+class Department(TimeStampedModel, models.Model):
+    """Modelo dos departamentos/setores da organização"""
+
+    manager = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+        related_name="departments"
+    )
+
+    name = models.CharField(
+        max_length=150,
+        unique=True
+    )
+
+    description = models.TextField(
+        max_length=255,
+        blank=False
+    )
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class MemberRole(TimeStampedModel, models.Model):
+    """Modelo dos cargos de membros"""
+
+    name = models.CharField(
+        max_length=200,
+        unique=True
+    )
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Function(TimeStampedModel, models.Model):
+    """Modelo das funções dos membros"""
+
+    name = models.CharField(
+        max_length=150,
+        unique=True
+    )
+
+    description = models.TextField(
+        max_length=255,
+        blank=True
+    )
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Member(TimeStampedModel, models.Model):
+    """Modelo dos membros"""
+
+    name = models.CharField(
+        max_length=150,
+        unique=True
+    )
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name='members'
+    )
+
+    role = models.ForeignKey(
+        MemberRole,
+        on_delete=models.PROTECT,
+        related_name='members'
+    )
+
+    function = models.ForeignKey(
+        Function,
+        on_delete=models.PROTECT,
+        related_name='members'
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class AuditLog(models.Model):
+    """Tabela de auditoria do sistema"""
+
+    class Action(models.TextChoices):
+        CREATE = "create", "Criação"
+        UPDATE = "update", "Alteração"
+        DELETE = "delete", "Exclusão"
+
+    modified_by = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+        related_name='audit_logs'
+    )
+
+    action = models.CharField(
+        max_length=10,
+        choices=Action.choices
+    )
+
+    model_name = models.CharField(
+        max_length=100
+    )
+
+    object_id = models.PositiveIntegerField()
+
+    changes = models.JSONField()
+
+    modified_at = models.DateTimeField(auto_now_add=True)
+

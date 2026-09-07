@@ -71,4 +71,3 @@ class CustomUser(TimeStampedModel, AbstractBaseUser, PermissionsMixin):
 
     def __str__(self) -> str:
         return self.username
-
