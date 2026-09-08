@@ -1,7 +1,8 @@
 from django import forms
 from .models import (
     Member,
-    Process
+    Process,
+    ProcessStep
 )
 
 
@@ -111,3 +112,41 @@ class ProcessFrom(forms.ModelForm):
         self.fields['department'].empty_label = "selecione um departamento"
         self.fields['owner'].empty_label = "selecione um gestor"
 
+
+class StepForm(forms.ModelForm):
+    """Form de etapa do processo"""
+
+    class Meta:
+        model = ProcessStep
+        fields = [
+            'description',
+            'department_involved',
+            'external_department',
+        ]
+
+        labels = {
+            'description': "Descrição",
+            'department_involved': "Seção/Departamento envolvido",
+            'external_department': "Organização externa envolvida",
+        }
+
+        widgets = {
+            'description': forms.Textarea(
+                attrs={
+                    'class': "w-full text-md font-normal h-40 bg-gray-400 p-2 rounded-md shadow-md"
+                }
+            ),
+
+            'department_involved': forms.Select(
+                attrs={
+                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md"
+                }
+            ),
+
+            'external_department': forms.TextInput(
+                attrs={
+                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                    'placeholder': ""
+                }
+            )
+        }

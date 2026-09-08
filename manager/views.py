@@ -13,7 +13,8 @@ from .models import (
 # forms
 from .forms import (
     MemberForm,
-    ProcessFrom
+    ProcessFrom,
+    StepForm,
 )
 
 
@@ -85,21 +86,6 @@ def list_process(request: HttpRequest) -> HttpResponse:
     return render(request, 'process/list.html', context)
 
 
-def steps(request: HttpRequest, id: int) -> HttpResponse:
-    """Tela das etapas do processo"""
-
-    process = get_object_or_404(Process, pk=id)
-
-    steps = ProcessStep.objects.filter(process_id = id)
-
-    context = {
-        'process': process,
-        'steps': steps
-    }
-
-    return render(request, 'process/steps.html', context)
-
-
 def create_process(request: HttpRequest) -> HttpResponse:
     """Tela para criar novo processo"""
 
@@ -115,3 +101,53 @@ def create_process(request: HttpRequest) -> HttpResponse:
         form = ProcessFrom()
 
     return render(request, 'process/create.html', {'form': form})
+
+
+def steps(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela das etapas do processo"""
+
+    process = get_object_or_404(Process, pk=id)
+
+    steps = ProcessStep.objects.filter(process_id = id)
+
+    context = {
+        'process': process,
+        'steps': steps
+    }
+
+    return render(request, 'process/steps.html', context)
+
+
+def create_step(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela para criar etapa do processo"""
+
+    process = get_object_or_404(Process, id=id)
+
+    steps = ProcessStep.objects.filter(
+        process=process
+    )
+
+    if request.method == 'POST':
+        form = StepForm(request.POST)
+
+        if form.is_valid():
+            step = form.save(commit=False)
+
+            step.process = process
+            step.order = steps.count() + 1
+            step.name = f"Passo {step.order:02d}"
+
+            step.save()
+
+            return redirect('steps', id=process.id)
+
+    else:
+        form = StepForm()
+
+    context = {
+        'form': form,
+        'process': process,
+        'steps': steps
+    }
+
+    return render(request, 'process/steps/create.html', context)
