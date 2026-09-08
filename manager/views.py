@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.http import HttpRequest, HttpResponse
 
 # models
 from .models import (
@@ -9,10 +10,13 @@ from .models import (
 )
 
 # forms
-from .forms import ProcessFrom
+from .forms import (
+    MemberForm,
+    ProcessFrom
+)
 
 
-def general_vision(request):
+def general_vision(request: HttpRequest) -> HttpResponse:
     """Visão geral dos setores/seções, processos e membros"""
 
     orgs = Organization.objects.all()
@@ -24,7 +28,7 @@ def general_vision(request):
     return render(request, 'manager/general_vision.html', context)
 
 
-def department(request):
+def department(request: HttpRequest) -> HttpResponse:
     """Tela das seções e departamentos"""
 
     departments = Department.objects.filter(
@@ -48,11 +52,36 @@ def department(request):
     return render(request, 'manager/department.html', context)
 
 
-def create_process(request):
+
+def create_member(request: HttpRequest) -> HttpResponse:
+    """Tela para criar membro"""
+
+    if request.method == 'POST':
+        form = MemberForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            return redirect('department')
+
+    else:
+        form = MemberForm()
+
+    return render(request, 'members/create.html', {'form': form})
+
+
+def create_process(request: HttpRequest) -> HttpResponse:
     """Tela para criar novo processo"""
 
-    form = ProcessFrom()
+    if request.method == 'POST':
+        form = ProcessFrom(request.POST)
 
-    return render(request, 'manager/process/create.html', {'form': form})
+        if form.is_valid():
+            form.save()
 
+            return redirect('department')
 
+    else:
+        form = ProcessFrom()
+
+    return render(request, 'process/create.html', {'form': form})
