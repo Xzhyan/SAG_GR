@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponse
 
 # models
@@ -7,6 +7,7 @@ from .models import (
     Department,
     Member,
     Process,
+    ProcessStep
 )
 
 # forms
@@ -19,10 +20,10 @@ from .forms import (
 def general_vision(request: HttpRequest) -> HttpResponse:
     """Visão geral dos setores/seções, processos e membros"""
 
-    orgs = Organization.objects.all()
+    org = get_object_or_404(Organization)
 
     context = {
-        'orgs': orgs,
+        'org': org,
     }
 
     return render(request, 'manager/general_vision.html', context)
@@ -68,6 +69,35 @@ def create_member(request: HttpRequest) -> HttpResponse:
         form = MemberForm()
 
     return render(request, 'members/create.html', {'form': form})
+
+
+def list_process(request: HttpRequest) -> HttpResponse:
+    """Tela que lista os processos do departamento para gerenciamento"""
+
+    processes = Process.objects.filter(
+        department__manager=request.user
+    )
+
+    context = {
+        'processes': processes,
+    }
+
+    return render(request, 'process/list.html', context)
+
+
+def steps(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela das etapas do processo"""
+
+    process = get_object_or_404(Process, pk=id)
+
+    steps = ProcessStep.objects.filter(process_id = id)
+
+    context = {
+        'process': process,
+        'steps': steps
+    }
+
+    return render(request, 'process/steps.html', context)
 
 
 def create_process(request: HttpRequest) -> HttpResponse:
