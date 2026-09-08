@@ -8,6 +8,9 @@ from .models import (
     Process,
 )
 
+# forms
+from .forms import ProcessFrom
+
 
 def general_vision(request):
     """Visão geral dos setores/seções, processos e membros"""
@@ -43,4 +46,13 @@ def department(request):
     }
 
     return render(request, 'manager/department.html', context)
+
+
+def create_process(request):
+    """Tela para criar novo processo"""
+
+    form = ProcessFrom()
+
+    return render(request, 'manager/process/create.html', {'form': form})
+
 
