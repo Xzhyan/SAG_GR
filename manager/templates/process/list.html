@@ -22,20 +22,20 @@
         <table class="w-full text-center">
             <thead>
                 <tr class="bg-gray-700 text-sm font-semibold text-white">
-                    <th class="px-2 py-1">Nome do processo</th>
-                    <th class="px-2 py-1">Gestor</th>
-                    <th class="px-2 py-1">Descrição</th>
-                    <th class="px-2 py-1">Ação</th>
+                    <th class="px-4 py-1">Nome do processo</th>
+                    <th class="px-4 py-1">Gestor</th>
+                    <th class="px-4 py-1">Descrição</th>
+                    <th class="px-4 py-1">Ação</th>
                 </tr>
             </thead>
 
             <tbody class="bg-gray-400">
                 {% for process in processes %}
                     <tr class="border-b border-gray-700 hover:bg-gray-300 transition">
-                        <td class="px-4 py-3">{{ process.name }}</td>
-                        <td class="px-4 py-3">{{ process.owner.role }} {{ process.owner }}</td>
-                        <td class="px-4 py-3">{{ process.description }}</td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-2">{{ process.name }}</td>
+                        <td class="px-4 py-2">{{ process.owner.role }} {{ process.owner }}</td>
+                        <td class="px-4 py-2">{{ process.description }}</td>
+                        <td class="flex px-4 py-2">
                             <a href="{% url 'steps' process.id %}"
                                 class="p-2 m-1 bg-blue-600 hover:bg-blue-400 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
                             >
@@ -51,6 +51,12 @@
                             >
                                 Deletar
                             </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="p-2 text-center text-gray-600">
+                            Nenhuma processo cadastrado.
                         </td>
                     </tr>
                 {% endfor %}
