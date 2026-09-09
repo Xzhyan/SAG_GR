@@ -209,7 +209,7 @@ class ProcessStep(TimeStampedModel, models.Model):
         related_name="steps"
     )
 
-    name = models.CharField(max_length=150)
+    order = models.PositiveIntegerField()
 
     description = models.TextField(max_length=500)
 
@@ -226,10 +226,16 @@ class ProcessStep(TimeStampedModel, models.Model):
         blank=True
     )
 
-    order = models.PositiveIntegerField()
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['process', 'order'],
+                name='unique_step_order_per_process'
+            )
+        ]
 
-    def __str__(self) -> str:
-        return self.name
+    def __str__(self) -> int:
+        return self.order
 
 
 class AuditLog(models.Model):

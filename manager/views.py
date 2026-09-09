@@ -132,11 +132,7 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
 
         if form.is_valid():
             step = form.save(commit=False)
-
             step.process = process
-            step.order = steps.count() + 1
-            step.name = f"Passo {step.order:02d}"
-
             step.save()
 
             return redirect('steps', id=process.id)

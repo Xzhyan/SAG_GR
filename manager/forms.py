@@ -35,7 +35,7 @@ class MemberForm(forms.ModelForm):
             'name': forms.TextInput(
                 attrs={
                     'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
-                    'placeholder': ""
+                    'placeholder': "nome do membro"
                 }
             ),
 
@@ -83,7 +83,7 @@ class ProcessFrom(forms.ModelForm):
             'name': forms.TextInput(
                 attrs={
                     'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
-                    'placeholder': ""
+                    'placeholder': "nome do processo"
                 }
             ),
 
@@ -101,7 +101,8 @@ class ProcessFrom(forms.ModelForm):
 
             'description': forms.Textarea(
                 attrs={
-                    'class': "w-full text-md font-normal h-40 bg-gray-400 p-2 rounded-md shadow-md"
+                    'class': "w-full text-md font-normal h-40 bg-gray-400 p-2 rounded-md shadow-md",
+                    'placeholder': "descreva o processo"
                 }
             )
         }
@@ -119,21 +120,31 @@ class StepForm(forms.ModelForm):
     class Meta:
         model = ProcessStep
         fields = [
+            'order',
             'description',
             'department_involved',
             'external_department',
         ]
 
         labels = {
+            'order': "Ordem",
             'description': "Descrição",
             'department_involved': "Seção/Departamento envolvido",
             'external_department': "Organização externa envolvida",
         }
 
         widgets = {
+            'order': forms.NumberInput(
+                attrs={
+                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                    'placeholder': "ordem númerica sequêncial das etapas"
+                }
+            ),
+             
             'description': forms.Textarea(
                 attrs={
-                    'class': "w-full text-md font-normal h-40 bg-gray-400 p-2 rounded-md shadow-md"
+                    'class': "w-full text-md font-normal h-40 bg-gray-400 p-2 rounded-md shadow-md",
+                    'placeholder': "descreva como essa etapa é feita"
                 }
             ),
 
@@ -146,7 +157,7 @@ class StepForm(forms.ModelForm):
             'external_department': forms.TextInput(
                 attrs={
                     'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
-                    'placeholder': ""
+                    'placeholder': "nome de organização ou OM externa envolvida"
                 }
             )
         }
