@@ -120,27 +120,18 @@ class StepForm(forms.ModelForm):
     class Meta:
         model = ProcessStep
         fields = [
-            'order',
             'description',
             'department_involved',
             'external_department',
         ]
 
         labels = {
-            'order': "Ordem",
             'description': "Descrição",
             'department_involved': "Seção/Departamento envolvido",
-            'external_department': "Organização externa envolvida",
+            'external_department': "Organização externa envolvida"
         }
 
         widgets = {
-            'order': forms.NumberInput(
-                attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
-                    'placeholder': "ordem númerica sequêncial das etapas"
-                }
-            ),
-             
             'description': forms.Textarea(
                 attrs={
                     'class': "w-full text-md font-normal h-40 bg-gray-400 p-2 rounded-md shadow-md",
@@ -161,3 +152,8 @@ class StepForm(forms.ModelForm):
                 }
             )
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['department_involved'].empty_label = "selecione uma seção/departamento envolvido"

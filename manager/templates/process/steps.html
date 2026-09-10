@@ -26,23 +26,18 @@
                     <th class="px-2 py-1">Descrição</th>
                     <th class="px-2 py-1">Seção/Departamento envolvido</th>
                     <th class="px-2 py-1">Organização externa envolvida</th>
+                    <th class="px-2 py-1">Ação</th>
                 </tr>
             </thead>
 
             <tbody class="bg-gray-400">
                 {% for step in steps %}
                     <tr class="border-b border-gray-700 hover:bg-gray-300 transition">
-                        <td class="px-4 py-3">{{ step.name }}</td>
-                        <td class="px-4 py-3">{{ step.description }}</td>
-                        <td class="px-4 py-3">{{ step.department_involved }}</td>
-                        <td class="px-4 py-3">{{ step.external_department }}</td>
-                        
-                        <!-- <td class="px-4 py-3">
-                            <a href=""
-                                class="p-2 m-1 bg-blue-600 hover:bg-blue-400 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
-                            >
-                                Detalhado
-                            </a>
+                        <td class="px-4 py-2">{{ step.name }}</td>
+                        <td class="px-4 py-2">{{ step.description }}</td>
+                        <td class="px-4 py-2">{{ step.department_involved|default:"Nenhum departamento envolvido" }}</td>
+                        <td class="px-4 py-2">{{ step.external_department|default:"Nenhuma organização envolvida" }}</td>
+                        <td class="flex px-4 py-2 justify-center">
                             <a href=""
                                 class="p-2 m-1 bg-green-700 hover:bg-green-600 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
                             >
@@ -53,7 +48,7 @@
                             >
                                 Deletar
                             </a>
-                        </td> -->
+                        </td>
                     </tr>
                 {% empty %}
                     <tr>

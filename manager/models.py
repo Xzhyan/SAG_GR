@@ -235,7 +235,7 @@ class ProcessStep(TimeStampedModel, models.Model):
         ]
 
     def __str__(self) -> int:
-        return self.order
+        return str(self.order)
 
 
 class AuditLog(models.Model):
