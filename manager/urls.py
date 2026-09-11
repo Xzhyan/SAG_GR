@@ -13,10 +13,14 @@ urlpatterns = [
     # Processos
     path('process/list/', process.list_process, name='list-process'),
     path('process/create', process.create_process, name='create-process'),
+    path('process/update/<int:id>/', process.update_process, name='update-process'),
+    path('process/delete/<int:id>/', process.delete_process, name='delete-process'),
+
 
     # Processos/Etapas
     path('process/steps/<int:id>/', step.steps, name='steps'),
     path('process/steps/create/<int:id>/', step.create_step, name='create-step'),
+    path('process/steps/<int:process_id>/update/<int:step_id>/', step.update_step, name='update-step'),
     path('process/steps/<int:process_id>/delete/<int:step_id>/', step.delete_step, name='delete-step'),
 ]
 

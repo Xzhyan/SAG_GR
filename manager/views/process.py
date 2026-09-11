@@ -38,3 +38,35 @@ def create_process(request: HttpRequest) -> HttpResponse:
 
     return render(request, 'process/create.html', {'form': form})
 
+
+def update_process(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela de editar o processo"""
+
+    process = get_object_or_404(Process, id=id)
+
+    if request.method == 'POST':
+        form = ProcessForm(request.POST, instance=process)
+
+        if form.is_valid():
+            form.save()
+
+            return redirect('list-process')
+
+    else:
+        form = ProcessForm(instance=process)
+
+    context = {
+        'form': form,
+        'process': process
+    }
+
+    return render(request, 'process/update.html', context)
+
+
+def delete_process(request: HttpRequest, id: int) -> HttpResponse:
+    """Deletar processo"""
+
+    process = get_object_or_404(Process, id=id)
+    process.delete()
+
+    return redirect('list-process')

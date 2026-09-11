@@ -9,7 +9,7 @@
     <!-- Tailwindcss -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="min-h-screen bg-gray-300">
+<body class="min-h-screen bg-gray-300 flex flex-col">
     <header class="bg-sky-950 text-gray-200 shadow-md">
         <!-- Titulo do sistema -->
         <div class="mx-auto w-full p-2 shadow-md text-center">
@@ -54,8 +54,14 @@
         </nav>
     </header>
 
-    <main class="mx-auto max-w-7xl px-4 py-6">
+    <main class="flex-1 mx-auto max-w-7xl px-4 py-6">
         {% block content %}{% endblock %}
     </main>
+
+    <footer>
+        <div class="p-2 bg-gray-500 text-center text-sm text-gray-200">
+            <p>&copy; SAG-GR 2026 - Developed by CB Leandro Santos</p>
+        </div>
+    </footer>
 </body>
 </html>

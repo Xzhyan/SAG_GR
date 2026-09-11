@@ -55,6 +55,34 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, 'process/steps/create.html', context)
 
 
+def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
+    """Tela para editar uma etapa"""
+
+    process = get_object_or_404(Process, id=process_id)
+
+    step = get_object_or_404(ProcessStep, id=step_id)
+
+    if request.method == 'POST':
+        form = StepForm(request.POST, instance=step)
+
+        if form.is_valid():
+            form.save()
+
+            return redirect('steps', id=process.id)
+
+    else:
+        form = StepForm(instance=step)
+
+    context = {
+        'form': form,
+        'process': process,
+        'step': step
+    }
+
+    return render(request, 'process/steps/update.html', context)
+
+
+
 def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
     """Deleta a etapa enviada no step_id"""
 

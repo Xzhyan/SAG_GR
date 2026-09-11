@@ -41,12 +41,12 @@
                             >
                                 Detalhado
                             </a>
-                            <a href=""
+                            <a href="{% url 'update-process' process.id %}"
                                 class="p-2 m-1 bg-green-700 hover:bg-green-600 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
                             >
                                 Editar
                             </a>
-                            <a href=""
+                            <a href="{% url 'delete-process' process.id %}"
                                 class="p-2 m-1 bg-red-700 hover:bg-red-600 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
                             >
                                 Deletar
