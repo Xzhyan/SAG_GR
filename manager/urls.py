@@ -1,18 +1,22 @@
 from django.urls import path
 
 # views
-from . import views
+from .views import general, department, member, process, step
 
 urlpatterns = [
-    path('', views.general_vision, name='general-vision'),
-    path('department/', views.department, name='department'),
-
-    # Processos
-    path('process/list/', views.list_process, name='list-process'),
-    path('process/create', views.create_process, name='create-process'),
-    path('process/steps/<int:id>/', views.steps, name='steps'),
-    path('process/steps/create/<int:id>/', views.create_step, name='create-step'),
+    path('', general.general_vision, name='general-vision'),
+    path('department/', department.department, name='department'),
 
     # Membros
-    path('members/create', views.create_member, name='create-member'),
+    path('members/create', member.create_member, name='create-member'),
+
+    # Processos
+    path('process/list/', process.list_process, name='list-process'),
+    path('process/create', process.create_process, name='create-process'),
+
+    # Processos/Etapas
+    path('process/steps/<int:id>/', step.steps, name='steps'),
+    path('process/steps/create/<int:id>/', step.create_step, name='create-step'),
+    path('process/steps/<int:process_id>/delete/<int:step_id>/', step.delete_step, name='delete-step'),
 ]
+
