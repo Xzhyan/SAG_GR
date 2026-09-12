@@ -4,4 +4,10 @@ from django.contrib.auth.forms import AuthenticationForm
 
 
 def user_login(request):
-    return render(request, 'users/login.html')
+    form = AuthenticationForm()
+
+    context = {
+        'form': form
+    }
+
+    return render(request, 'users/login.html', context)
