@@ -59,3 +59,5 @@ Usuários admin
  - edited_at
  - is_admin/is_staff
  - is_active
+
+

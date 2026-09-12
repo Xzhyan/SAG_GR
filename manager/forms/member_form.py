@@ -10,14 +10,12 @@ class MemberForm(forms.ModelForm):
         fields = [
             'role',
             'name',
-            'department',
             'function'
         ]
 
         labels = {
             'role': "Graduação/Cargo",
             'name': "Nome",
-            'department': "Seção/Departamento",
             'function': "Função"
         }
 
@@ -35,12 +33,6 @@ class MemberForm(forms.ModelForm):
                 }
             ),
 
-            'department': forms.Select(
-                attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md"
-                }
-            ),
-
             'function': forms.Select(
                 attrs={
                     'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md"
@@ -52,6 +44,4 @@ class MemberForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields['role'].empty_label = "selecione uma graduação/cargo"
-        self.fields['department'].empty_label = "selecione uma seção/departamento"
         self.fields['function'].empty_label = "selecione um gestor"
-

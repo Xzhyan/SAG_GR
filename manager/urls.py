@@ -6,9 +6,13 @@ from .views import general, department, member, process, step
 urlpatterns = [
     path('', general.general_vision, name='general-vision'),
     path('department/', department.department, name='department'),
+    path('department/update/', department.update_department, name='update-department'),
 
     # Membros
+    path('members/list/', member.list_member, name='list-member'),
     path('members/create', member.create_member, name='create-member'),
+    path('members/update/<int:id>', member.update_member, name='update-member'),
+    path('members/delete/<int:id>', member.delete_member, name='delete-member'),
 
     # Processos
     path('process/list/', process.list_process, name='list-process'),

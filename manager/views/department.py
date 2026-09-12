@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponse
 
 # models
@@ -8,6 +8,9 @@ from ..models import (
     Member,
     Process,
 )
+
+# forms
+from ..forms.department_form import DepartmentForm
 
 
 def department(request: HttpRequest) -> HttpResponse:
@@ -32,3 +35,28 @@ def department(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'manager/department.html', context)
+
+
+def update_department(request: HttpRequest) -> HttpResponse:
+    """Tela de editar o departamento"""
+
+    department = get_object_or_404(Department, manager_id=request.user)
+
+    if request.method == 'POST':
+        form = DepartmentForm(request.POST, instance=department)
+
+        if form.is_valid():
+            form.save()
+
+            return redirect('department')
+
+    else:
+        form = DepartmentForm(instance=department)
+
+    context = {
+        'form': form,
+        'department': department
+    }
+
+    return render(request, 'manager/update_department.html', context)
+
