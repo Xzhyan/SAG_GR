@@ -46,6 +46,8 @@ INSTALLED_APPS = [
 # Usuário personalizado
 AUTH_USER_MODEL = 'users.CustomUser'
 
+LOGIN_URL = 'user-login'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

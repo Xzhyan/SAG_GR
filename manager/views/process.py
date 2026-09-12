@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 
 # models
@@ -8,6 +9,7 @@ from ..models import Process
 from ..forms.process_form import ProcessForm
 
 
+@login_required
 def list_process(request: HttpRequest) -> HttpResponse:
     """Tela que lista os processos do departamento para gerenciamento"""
 
@@ -22,6 +24,7 @@ def list_process(request: HttpRequest) -> HttpResponse:
     return render(request, 'process/list.html', context)
 
 
+@login_required
 def create_process(request: HttpRequest) -> HttpResponse:
     """Tela para criar novo processo"""
 
@@ -39,6 +42,7 @@ def create_process(request: HttpRequest) -> HttpResponse:
     return render(request, 'process/create.html', {'form': form})
 
 
+@login_required
 def update_process(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de editar o processo"""
 
@@ -63,6 +67,7 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, 'process/update.html', context)
 
 
+@login_required
 def delete_process(request: HttpRequest, id: int) -> HttpResponse:
     """Deletar processo"""
 

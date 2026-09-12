@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 
 # models
@@ -8,6 +9,7 @@ from ..models import Process, ProcessStep
 from ..forms.step_form import StepForm
 
 
+@login_required
 def steps(request: HttpRequest, id: int) -> HttpResponse:
     """Tela das etapas do processo"""
 
@@ -23,6 +25,7 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, 'process/steps.html', context)
 
 
+@login_required
 def create_step(request: HttpRequest, id: int) -> HttpResponse:
     """Tela para criar etapa do processo"""
 
@@ -55,6 +58,7 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, 'process/steps/create.html', context)
 
 
+@login_required
 def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
     """Tela para editar uma etapa"""
 
@@ -82,7 +86,7 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
     return render(request, 'process/steps/update.html', context)
 
 
-
+@login_required
 def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
     """Deleta a etapa enviada no step_id"""
 

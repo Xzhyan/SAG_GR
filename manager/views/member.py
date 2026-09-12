@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 
 # models
@@ -8,6 +9,7 @@ from ..models import Member, Department
 from ..forms.member_form import MemberForm
 
 
+@login_required
 def list_member(request: HttpRequest) -> HttpResponse:
     """Tela que lista os membros"""
 
@@ -20,6 +22,7 @@ def list_member(request: HttpRequest) -> HttpResponse:
     return render(request, 'members/list.html', context)
 
 
+@login_required
 def create_member(request: HttpRequest) -> HttpResponse:
     """Tela para criar membro"""
 
@@ -42,6 +45,7 @@ def create_member(request: HttpRequest) -> HttpResponse:
     return render(request, 'members/create.html', {'form': form})
 
 
+@login_required
 def update_member(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de editar membro"""
 
@@ -66,6 +70,7 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, 'members/update.html', context)
 
 
+@login_required
 def delete_member(request: HttpRequest, id: int) -> HttpResponse:
     """Deleta o membro pelo id enviado"""
 

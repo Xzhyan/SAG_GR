@@ -1,13 +1,31 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login
-from django.contrib.auth.forms import AuthenticationForm
+from django.http import HttpRequest, HttpResponse
+from django.contrib.auth import login, logout
+from .forms import LoginForm
 
 
-def user_login(request):
-    form = AuthenticationForm()
+def user_login(request: HttpRequest) -> HttpResponse:
+    if request.method == 'POST':
+        form = LoginForm(request, data=request.POST)
+
+        if form.is_valid():
+            login(request, form.get_user())
+
+            return redirect('department')
+
+    else:
+        form = LoginForm()
 
     context = {
         'form': form
     }
 
     return render(request, 'users/login.html', context)
+
+
+def user_logout(request: HttpRequest) -> HttpResponse:
+    """Faz o logout do usuário"""
+
+    logout(request)
+
+    return redirect('user-login')

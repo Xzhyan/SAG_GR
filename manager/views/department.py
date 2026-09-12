@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 
 # models
@@ -13,6 +14,7 @@ from ..models import (
 from ..forms.department_form import DepartmentForm
 
 
+@login_required
 def department(request: HttpRequest) -> HttpResponse:
     """Tela das seções e departamentos"""
 
@@ -37,6 +39,7 @@ def department(request: HttpRequest) -> HttpResponse:
     return render(request, 'manager/department.html', context)
 
 
+@login_required
 def update_department(request: HttpRequest) -> HttpResponse:
     """Tela de editar o departamento"""
 
