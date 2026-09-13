@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
 # models
@@ -8,6 +9,7 @@ from ..models import (
     Department,
     Member,
     Process,
+    AuditLog,
 )
 
 # forms
@@ -49,9 +51,24 @@ def update_department(request: HttpRequest) -> HttpResponse:
         form = DepartmentForm(request.POST, instance=department)
 
         if form.is_valid():
-            form.save()
+            dpt_updated = form.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=Department.__name__,
+                object_id=dpt_updated.id,
+                changes={
+                    'name': dpt_updated.name,
+                    'description': dpt_updated.description
+                }
+            )
+
+            messages.success(request, "Departamento atualizado com sucesso!")
             return redirect('department')
+
+        else:
+            messages.error(request, "Erro ao atualizar o departamento!")
 
     else:
         form = DepartmentForm(instance=department)

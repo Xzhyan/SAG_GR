@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.http import HttpRequest, HttpResponse
 from django.contrib.auth import login, logout
+from django.contrib import messages
 from .forms import LoginForm
 
 
@@ -11,7 +12,12 @@ def user_login(request: HttpRequest) -> HttpResponse:
         if form.is_valid():
             login(request, form.get_user())
 
+            messages.success(request, "Acesso ao sistema autorizado!")
+
             return redirect('department')
+
+        else:
+            messages.error(request, "Acesso ao sistema negado!")
 
     else:
         form = LoginForm()

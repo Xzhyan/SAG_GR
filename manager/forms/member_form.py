@@ -40,6 +40,12 @@ class MemberForm(forms.ModelForm):
             )
         }
 
+        error_messages = {
+            'name': {
+                'unique': 'Já existe um membro com esse nome.'
+            }
+        }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 

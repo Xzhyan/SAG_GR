@@ -266,4 +266,3 @@ class AuditLog(models.Model):
     changes = models.JSONField()
 
     modified_at = models.DateTimeField(auto_now_add=True)
-

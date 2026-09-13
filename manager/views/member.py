@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
 # models
-from ..models import Member, Department
+from ..models import Member, Department, AuditLog
 
 # forms
 from ..forms.member_form import MemberForm
@@ -37,7 +38,21 @@ def create_member(request: HttpRequest) -> HttpResponse:
             member.department = deparment
             member.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Member.__name__,
+                object_id=member.id,
+                changes={
+                    'member_name': member.name
+                }
+            )
+
+            messages.success(request, "Membro adicionado com sucesso!")
             return redirect('list-member')
+
+        else:
+            messages.error(request, "Erro ao adicionar usuário!")
 
     else:
         form = MemberForm()
@@ -55,9 +70,27 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
         form = MemberForm(request.POST, instance=member)
 
         if form.is_valid():
-            form.save()
+            member = form.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Member.__name__,
+                object_id=member.id,
+                changes={
+                    'name': member.name,
+                    'department': str(member.department),
+                    'role': str(member.role),
+                    'function': str(member.function),
+                    'is_active': str(member.is_active)
+                }
+            )
+
+            messages.success(request, "Usuário atualizado com sucesso!")
             return redirect('list-member')
+
+        else:
+            messages.error(request, "Erro ao atualizar o usuário!")
 
     else:
         form = MemberForm(instance=member)
@@ -75,6 +108,18 @@ def delete_member(request: HttpRequest, id: int) -> HttpResponse:
     """Deleta o membro pelo id enviado"""
 
     member = get_object_or_404(Member, id=id)
+
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=Member.__name__,
+        object_id=member.id,
+        changes={
+            'member_name': member.name
+        }
+    )
+
     member.delete()
 
+    messages.success(request, "Membro deletado com sucesso!")
     return redirect('list-member')

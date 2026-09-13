@@ -1,9 +1,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
 # models
-from ..models import Process, ProcessStep
+from ..models import Process, ProcessStep, AuditLog
 
 # forms
 from ..forms.step_form import StepForm
@@ -44,7 +45,25 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
             step.order = process.steps.count() + 1
             step.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=ProcessStep.__name__,
+                object_id=step.id,
+                changes={
+                    'process': str(step.process),
+                    'order': str(step.order),
+                    'description': str(step.description),
+                    'department_involved': str(step.department_involved),
+                    'external_department': str(step.external_department)
+                }
+            )
+
+            messages.success(request, "Etapa criada com sucesso!")
             return redirect('steps', id=process.id)
+
+        else:
+            messages.error(request, "Erro ao criar etapa!")
 
     else:
         form = StepForm()
@@ -70,9 +89,27 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
         form = StepForm(request.POST, instance=step)
 
         if form.is_valid():
-            form.save()
+            step = form.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=ProcessStep.__name__,
+                object_id=step.id,
+                changes={
+                    'process': str(step.process),
+                    'order': str(step.order),
+                    'description': str(step.description),
+                    'department_involved': str(step.department_involved),
+                    'external_department': str(step.external_department)
+                }
+            )
+
+            messages.success(request, "Etapa atualizada com sucesso!")
             return redirect('steps', id=process.id)
+
+        else:
+            messages.error(request, "Erro ao atualizar a etapa!")
 
     else:
         form = StepForm(instance=step)
@@ -96,6 +133,20 @@ def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
         process_id=process_id
     )
 
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=ProcessStep.__name__,
+        object_id=step.id,
+        changes={
+            'process': str(step.process),
+            'order': str(step.order),
+            'description': str(step.description),
+            'department_involved': str(step.department_involved),
+            'external_department': str(step.external_department)
+        }
+    )
+
     process = step.process # antes de apagar obtem o processo
 
     step.delete()
@@ -108,4 +159,5 @@ def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
 
     ProcessStep.objects.bulk_update(steps, ['order'])
 
+    messages.success(request, "Etapa deleta com sucesso!")
     return redirect('steps', id=process.id)

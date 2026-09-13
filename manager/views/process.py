@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
 # models
-from ..models import Process
+from ..models import Process, AuditLog
 
 # forms
 from ..forms.process_form import ProcessForm
@@ -32,9 +33,26 @@ def create_process(request: HttpRequest) -> HttpResponse:
         form = ProcessForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            process = form.save()
 
-            return redirect('department')
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Process.__name__,
+                object_id=process.id,
+                changes={
+                    'process_name': process.name,
+                    'department': str(process.department),
+                    'owner': str(process.owner),
+                    'description': str(process.description)
+                }
+            )
+
+            messages.success(request, "Processo criado com sucesso!")
+            return redirect('list-process')
+
+        else:
+            messages.error(request, "Erro ao criar processo!")
 
     else:
         form = ProcessForm()
@@ -52,9 +70,26 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
         form = ProcessForm(request.POST, instance=process)
 
         if form.is_valid():
-            form.save()
+            process = form.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=Process.__name__,
+                object_id=process.id,
+                changes={
+                    'process_name': process.name,
+                    'department': str(process.department),
+                    'owner': str(process.owner),
+                    'description': str(process.description)
+                }
+            )
+
+            messages.success(request, "Processo atualizado com sucesso!")
             return redirect('list-process')
+
+        else:
+            messages.error(request, "Erro ao atualizar o processo!")
 
     else:
         form = ProcessForm(instance=process)
@@ -72,6 +107,21 @@ def delete_process(request: HttpRequest, id: int) -> HttpResponse:
     """Deletar processo"""
 
     process = get_object_or_404(Process, id=id)
+
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=Process.__name__,
+        object_id=process.id,
+        changes={
+            'process_name': process.name,
+            'department': str(process.department),
+            'owner': str(process.owner),
+            'description': str(process.description)
+        }
+    )
+
     process.delete()
 
+    messages.success(request, "Processo deletado com sucesso!")
     return redirect('list-process')
