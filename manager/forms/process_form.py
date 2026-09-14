@@ -9,14 +9,12 @@ class ProcessForm(forms.ModelForm):
         model = Process
         fields = [
             'name',
-            'department',
             'owner',
             'description'
         ]
 
         labels = {
             'name': "Nome",
-            'department': "Seção/Departamento",
             'description': "Descrição",
             'owner': "Gestor"
         }
@@ -26,12 +24,6 @@ class ProcessForm(forms.ModelForm):
                 attrs={
                     'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
                     'placeholder': "nome do processo"
-                }
-            ),
-
-            'department': forms.Select(
-                attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md"
                 }
             ),
 
@@ -52,5 +44,4 @@ class ProcessForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['department'].empty_label = "selecione um departamento"
         self.fields['owner'].empty_label = "selecione um gestor"

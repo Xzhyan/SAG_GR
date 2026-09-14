@@ -3,6 +3,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
+# exceptions
+from django.core.exceptions import PermissionDenied
+
 # models
 from ..models import (
     Organization,
@@ -19,6 +22,9 @@ from ..forms.department_form import DepartmentForm
 @login_required
 def department(request: HttpRequest) -> HttpResponse:
     """Tela das seções e departamentos"""
+
+    if not request.user.has_perm('manager.view_department'):
+        raise PermissionDenied()
 
     departments = Department.objects.filter(
         manager=request.user
@@ -44,6 +50,9 @@ def department(request: HttpRequest) -> HttpResponse:
 @login_required
 def update_department(request: HttpRequest) -> HttpResponse:
     """Tela de editar o departamento"""
+
+    if not request.user.has_perm('manager.change_department'):
+        raise PermissionDenied()
 
     department = get_object_or_404(Department, manager_id=request.user)
 

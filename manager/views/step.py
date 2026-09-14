@@ -3,6 +3,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
+# exceptions
+from django.core.exceptions import PermissionDenied
+
 # models
 from ..models import Process, ProcessStep, AuditLog
 
@@ -13,6 +16,9 @@ from ..forms.step_form import StepForm
 @login_required
 def steps(request: HttpRequest, id: int) -> HttpResponse:
     """Tela das etapas do processo"""
+
+    if not request.user.has_perm('manager.view_processstep'):
+        raise PermissionDenied()
 
     process = get_object_or_404(Process, pk=id)
     
@@ -29,6 +35,9 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
 @login_required
 def create_step(request: HttpRequest, id: int) -> HttpResponse:
     """Tela para criar etapa do processo"""
+
+    if not request.user.has_perm('manager.add_processstep'):
+        raise PermissionDenied()
 
     process = get_object_or_404(Process, id=id)
 
@@ -81,6 +90,9 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
 def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
     """Tela para editar uma etapa"""
 
+    if not request.user.has_perm('manager.change_processstep'):
+        raise PermissionDenied()
+
     process = get_object_or_404(Process, id=process_id)
 
     step = get_object_or_404(ProcessStep, id=step_id)
@@ -126,6 +138,9 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
 @login_required
 def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
     """Deleta a etapa enviada no step_id"""
+
+    if not request.user.has_perm('manager.delete_processstep'):
+        raise PermissionDenied()
 
     step = get_object_or_404(
         ProcessStep,

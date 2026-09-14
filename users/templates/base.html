@@ -1,5 +1,6 @@
 {% load django_browser_reload %}
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAG-GR</title>
 
+    <!-- Stylescss -->
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 
     <!-- Tailwindcss -->
@@ -17,7 +19,7 @@
     {% if messages %}
         <div class="fixed top-4 right-4 z-50 flex flex-col gap-2">
             {% for message in messages %}
-                <div
+                <div id="pop-up"
                     class="
                         font-semibold
                         bg-gray-950
@@ -39,7 +41,7 @@
         </div>
     {% endif %}
     
-    <header class="bg-sky-950 text-gray-200 shadow-md">
+    <header class="sticky top-0 z-40 bg-sky-950 text-gray-200 shadow-md">
         <!-- Titulo do sistema -->
         <div class="mx-auto w-full p-2 shadow-md text-center">
             <h1 class="font-semibold">
@@ -51,11 +53,13 @@
         <nav class="grid grid-cols-2 bg-gray-200 p-2 text-center shadow-md">
             <div class="ml-10">
                 <ul class="flex justify-start gap-2">
-                    <a href="{% url 'general-vision' %}"
-                        class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
-                    >
-                        Visão Geral
-                    </a>
+                    {% if perms.manager.view_organization %}
+                        <a href="{% url 'general-vision' %}"
+                            class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
+                        >
+                            Visão Geral
+                        </a>
+                    {% endif %}
 
                     <a href="{% url 'department' %}"
                         class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"

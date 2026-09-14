@@ -3,6 +3,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
+# exceptions
+from django.core.exceptions import PermissionDenied
+
 # models
 from ..models import Member, Department, AuditLog
 
@@ -13,6 +16,9 @@ from ..forms.member_form import MemberForm
 @login_required
 def list_member(request: HttpRequest) -> HttpResponse:
     """Tela que lista os membros"""
+
+    if not request.user.has_perm('manager.view_member'):
+        raise PermissionDenied()
 
     members = Member.objects.filter(department__manager=request.user)
 
@@ -27,10 +33,13 @@ def list_member(request: HttpRequest) -> HttpResponse:
 def create_member(request: HttpRequest) -> HttpResponse:
     """Tela para criar membro"""
 
-    deparment = get_object_or_404(Department, manager=request.user)
+    if not request.user.has_perm('manager.add_member'):
+        raise PermissionDenied()
 
     if request.method == 'POST':
         form = MemberForm(request.POST)
+
+        deparment = get_object_or_404(Department, manager=request.user)
 
         if form.is_valid():
             member = form.save(commit=False)
@@ -63,6 +72,9 @@ def create_member(request: HttpRequest) -> HttpResponse:
 @login_required
 def update_member(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de editar membro"""
+
+    if not request.user.has_perm('manager.change_member'):
+        raise PermissionDenied()
 
     member = get_object_or_404(Member, id=id)
 
@@ -106,6 +118,9 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
 @login_required
 def delete_member(request: HttpRequest, id: int) -> HttpResponse:
     """Deleta o membro pelo id enviado"""
+
+    if not request.user.has_perm('manager.delete_member'):
+        raise PermissionDenied()
 
     member = get_object_or_404(Member, id=id)
 

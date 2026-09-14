@@ -2,7 +2,9 @@ from django.shortcuts import render, redirect
 from django.http import HttpRequest, HttpResponse
 from django.contrib.auth import login, logout
 from django.contrib import messages
-from .forms import LoginForm
+
+# forms
+from .forms import LoginForm, RegisterForm
 
 
 def user_login(request: HttpRequest) -> HttpResponse:
@@ -35,3 +37,20 @@ def user_logout(request: HttpRequest) -> HttpResponse:
     logout(request)
 
     return redirect('user-login')
+
+
+def user_register(request: HttpRequest) -> HttpResponse:
+    """Tela de registro de usuário"""
+
+    if request.method == 'POST':
+        form = RegisterForm(request, data=request.POST)
+
+    else:
+        form = RegisterForm()
+
+    context = {
+        'form': form,
+    }
+
+    return render(request, 'users/register.html', context)
+    
