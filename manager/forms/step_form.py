@@ -14,7 +14,7 @@ class StepForm(forms.ModelForm):
         ]
 
         labels = {
-            'description': "Descrição",
+            'description': "Descrição da etapa",
             'department_involved': "Seção/Departamento envolvido",
             'external_department': "Organização externa envolvida"
         }
@@ -22,20 +22,20 @@ class StepForm(forms.ModelForm):
         widgets = {
             'description': forms.Textarea(
                 attrs={
-                    'class': "w-full text-md font-normal h-40 bg-gray-400 p-2 rounded-md shadow-md",
-                    'placeholder': "descreva como essa etapa é feita"
+                    'class': "col-span-3 w-full text-md font-normal h-15 bg-gray-400 p-2 rounded-md shadow-md",
+                    'placeholder': "descreva como essa etapa é feita... ex: o documento tal é enviado para tal lugar..."
                 }
             ),
 
             'department_involved': forms.Select(
                 attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md"
+                    'class': "w-full text-md font-normal h-15 bg-gray-400 p-2 rounded-md shadow-md"
                 }
             ),
 
             'external_department': forms.TextInput(
                 attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                    'class': "w-full text-md font-normal h-15 bg-gray-400 p-2 rounded-md shadow-md",
                     'placeholder': "nome de organização ou OM externa envolvida"
                 }
             )

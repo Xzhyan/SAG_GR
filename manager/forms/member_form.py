@@ -50,4 +50,4 @@ class MemberForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields['role'].empty_label = "selecione uma graduação/cargo"
-        self.fields['function'].empty_label = "selecione um gestor"
+        self.fields['function'].empty_label = "selecione uma função"

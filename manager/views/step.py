@@ -46,33 +46,55 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
     )
 
     if request.method == 'POST':
-        form = StepForm(request.POST)
+        index: int = 0
+        created_steps: list = []
 
-        if form.is_valid():
-            step = form.save(commit=False)
-            step.process = process
-            step.order = process.steps.count() + 1
-            step.save()
+        while f"step_{index}_description" in request.POST:
+            data = {
+                'description': request.POST.get(
+                    f"step_{index}_description"
+                ),
+                'department_involved': request.POST.get(
+                    f"step_{index}_department_involved"
+                ),
+                'external_department': request.POST.get(
+                    f"step_{index}_external_department"
+                ),
+            }
 
-            AuditLog.objects.create(
-                modified_by=request.user,
-                action=AuditLog.Action.CREATE,
-                model_name=ProcessStep.__name__,
-                object_id=step.id,
-                changes={
-                    'process': str(step.process),
-                    'order': str(step.order),
-                    'description': str(step.description),
-                    'department_involved': str(step.department_involved),
-                    'external_department': str(step.external_department)
-                }
-            )
+            form = StepForm(data)
 
-            messages.success(request, "Etapa criada com sucesso!")
-            return redirect('steps', id=process.id)
+            if form.is_valid():
+                step = form.save(commit=False)
+                step.process = process
+                step.order = process.steps.count() + 1
+                step.save()
 
-        else:
-            messages.error(request, "Erro ao criar etapa!")
+                created_steps.append(step) # salva na lista de etapas já criadas
+
+                AuditLog.objects.create(
+                    modified_by=request.user,
+                    action=AuditLog.Action.CREATE,
+                    model_name=ProcessStep.__name__,
+                    object_id=step.id,
+                    changes={
+                        'process': str(step.process),
+                        'order': str(step.order),
+                        'description': str(step.description),
+                        'department_involved': str(step.department_involved),
+                        'external_department': str(step.external_department)
+                    }
+                )
+
+            else:
+                messages.error(request, f"Erro ao criar etapa {index + 1}!")
+
+            index += 1 # segue a ordem númerica do indice/etapas
+
+        # depois de todas as etapas criadas ele redireciona
+        if created_steps:
+            messages.success(request, "Etapas criadas com sucesso!")
+            return redirect('steps', id=process.id)    
 
     else:
         form = StepForm()

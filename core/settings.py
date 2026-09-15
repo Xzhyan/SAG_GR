@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django_browser_reload',
     'users',
     'manager',
+    'risk',
 ]
 
 # Usuário personalizado
