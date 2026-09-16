@@ -24,7 +24,10 @@ def list_process(request: HttpRequest) -> HttpResponse:
         department__manager=request.user
     )
 
+    form = ProcessForm()
+
     context = {
+        'form': form,
         'processes': processes,
     }
 
