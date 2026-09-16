@@ -39,37 +39,57 @@ def create_process(request: HttpRequest) -> HttpResponse:
         raise PermissionDenied()
 
     if request.method == 'POST':
-        form = ProcessForm(request.POST)
-
         department = get_object_or_404(Department, manager=request.user)
+  
+        index: int = 0
+        created_processes: list = []
 
-        if form.is_valid():
-            process = form.save(commit=False)
+        while f"process_{index}_name" in request.POST:
+            data = {
+                'name': request.POST.get(
+                    f"process_{index}_name"
+                ),
+                'owner': request.POST.get(
+                    f"process_{index}_owner"
+                ),
+                'description': request.POST.get(
+                    f"process_{index}_description"
+                )
+            }
 
-            process.department = department
-            process.save()
+            form = ProcessForm(data, user=request.user)
 
-            AuditLog.objects.create(
-                modified_by=request.user,
-                action=AuditLog.Action.CREATE,
-                model_name=Process.__name__,
-                object_id=process.id,
-                changes={
-                    'process_name': process.name,
-                    'department': str(department.name),
-                    'owner': str(process.owner),
-                    'description': str(process.description)
-                }
-            )
+            if form.is_valid():
+                process = form.save(commit=False)
+                process.department = department
+                process.save()
 
+                created_processes.append(process)
+
+                AuditLog.objects.create(
+                    modified_by=request.user,
+                    action=AuditLog.Action.CREATE,
+                    model_name=Process.__name__,
+                    object_id=process.id,
+                    changes={
+                        'process_name': process.name,
+                        'department': str(department.name),
+                        'owner': str(process.owner),
+                        'description': str(process.description)
+                    }
+                )
+
+            else:
+                messages.error(request, "Erro ao criar processo!")
+
+            index += 1
+
+        if created_processes:
             messages.success(request, "Processo criado com sucesso!")
             return redirect('list-process')
 
-        else:
-            messages.error(request, "Erro ao criar processo!")
-
     else:
-        form = ProcessForm()
+        form = ProcessForm(user=request.user)
 
     return render(request, 'process/create.html', {'form': form})
 

@@ -22,7 +22,7 @@ class StepForm(forms.ModelForm):
         widgets = {
             'description': forms.Textarea(
                 attrs={
-                    'class': "col-span-3 w-full text-md font-normal h-15 bg-gray-400 p-2 rounded-md shadow-md",
+                    'class': "w-full text-md font-normal h-15 bg-gray-400 p-2 rounded-md shadow-md",
                     'placeholder': "descreva como essa etapa é feita... ex: o documento tal é enviado para tal lugar..."
                 }
             ),

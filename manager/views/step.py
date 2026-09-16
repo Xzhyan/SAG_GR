@@ -59,7 +59,7 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
                 ),
                 'external_department': request.POST.get(
                     f"step_{index}_external_department"
-                ),
+                )
             }
 
             form = StepForm(data)
