@@ -3,87 +3,83 @@
 {% block content %}
 
 <div class="flex flex-col gap-4">
-    <!-- Departamento -->
-    <div class="flex flex-col w-full bg-gray-200 rounded-md p-2 shadow-md">
-        <div class="grid grid-cols-2 items-center p-2">
-            <div class="p-2">
-                <h1 class="font-semibold">Seção/Departamento</h1>
-            </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <!-- Departamento -->
+        <div class="flex flex-col w-full bg-gray-200 rounded-md p-2 shadow-md">
+            <div class="grid grid-cols-2 items-center p-2">
+                <div class="p-2">
+                    <h1 class="font-semibold">Seção/Departamento</h1>
+                </div>
 
-            <div class="flex gap-6 justify-end">
-                <a href="{% url 'update-department' %}"
-                    class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md"
-                >
-                    Gerenciar
-                </a>
-            </div>
-        </div>
-
-        {% for department in departments %}
-            <div class="grid gap-2 text-sm shadow-md">
-                <!-- Informações básicas -->
-                <div class="flex flex-col gap-2">
-                    <div class="p-2 bg-gray-400 rounded-md">
-                        <span class="font-semibold">Nome:</span>
-                        <span>{{ department.name }}</span>
-                    </div>
-
-                    <div class="p-2 bg-gray-400 rounded-md">
-                        <span class="font-semibold">Descrição:</span>
-                        <span>{{ department.description }}</span>
-                    </div>
+                <div class="flex gap-6 justify-end">
+                    <a href="{% url 'update-department' %}"
+                        class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md"
+                    >
+                        Gerenciar
+                    </a>
                 </div>
             </div>
-        {% empty %}
-            <tr>
-                <td colspan="4" class="p-2 text-center text-gray-600">
-                    Nenhuma seção/departamento encontrado.
-                </td>
-            </tr>
-        {% endfor %}
-    </div>
-    
-    <!-- Membros -->
-    <div class="flex flex-col w-full bg-gray-200 rounded-md p-2 shadow-md">
-        <div class="grid grid-cols-2 items-center p-2">
-            <div class="p-2">
-                <h1 class="font-semibold">Membros</h1>
-            </div>
 
-            <div class="flex gap-6 justify-end">
-                <a href="{% url 'list-member' %}"
-                    class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md"
-                >
-                    Gerenciar
-                </a>
-            </div>
+            {% if department %}
+                <div class="grid gap-2 text-sm shadow-md">
+                    <!-- Informações básicas -->
+                    <div class="flex flex-col gap-2">
+                        <div class="p-2 bg-gray-400 rounded-md">
+                            <span class="font-semibold">Nome:</span>
+                            <span>{{ department.name }}</span>
+                        </div>
+
+                        <div class="p-2 bg-gray-400 rounded-md">
+                            <span class="font-semibold">Descrição:</span>
+                            <span>{{ department.description }}</span>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
         </div>
+        
+        <!-- Membros -->
+        <div class="flex flex-col w-full bg-gray-200 rounded-md p-2 shadow-md">
+            <div class="grid grid-cols-2 items-center p-2">
+                <div class="p-2">
+                    <h1 class="font-semibold">Membros</h1>
+                </div>
 
-        <table class="w-full text-center">
-            <thead>
-                <tr class="bg-gray-700 text-sm font-semibold text-white">
-                    <th class="px-2 py-1">Graduação</th>
-                    <th class="px-2 py-1">Nome</th>
-                    <th class="px-2 py-1">Função</th>
-                </tr>
-            </thead>
+                <div class="flex gap-6 justify-end">
+                    <a href="{% url 'list-member' %}"
+                        class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md"
+                    >
+                        Gerenciar
+                    </a>
+                </div>
+            </div>
 
-            <tbody class="bg-gray-400">
-                {% for member in members %}
-                    <tr class="border-b border-gray-700 hover:bg-gray-300 transition">
-                        <td class="px-2 py-1">{{ member.role }}</td>
-                        <td class="px-2 py-1">{{ member.name }}</td>
-                        <td class="px-2 py-1">{{ member.function }}</td>
+            <table class="w-full text-center">
+                <thead>
+                    <tr class="bg-gray-700 text-sm font-semibold text-white">
+                        <th class="px-2 py-1">Graduação/Cargo</th>
+                        <th class="px-2 py-1">Nome</th>
+                        <th class="px-2 py-1">Função</th>
                     </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="4" class="p-2 text-center text-gray-600">
-                            Nenhum membro encontrado
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+
+                <tbody class="bg-gray-400">
+                    {% for member in members %}
+                        <tr class="border-b border-gray-700 hover:bg-gray-300 transition">
+                            <td class="px-2 py-1">{{ member.role }}</td>
+                            <td class="px-2 py-1">{{ member.name }}</td>
+                            <td class="px-2 py-1">{{ member.function }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="p-2 text-center text-gray-600">
+                                Nenhum membro encontrado
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <!-- Processos -->

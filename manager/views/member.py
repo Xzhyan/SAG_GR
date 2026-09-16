@@ -20,9 +20,40 @@ def list_member(request: HttpRequest) -> HttpResponse:
     if not request.user.has_perm('manager.view_member'):
         raise PermissionDenied()
 
+    if request.method == 'POST':
+        form = MemberForm(request.POST)
+
+        department = get_object_or_404(Department, manager=request.user)
+
+        if form.is_valid():
+            member = form.save(commit=False)
+
+            member.department = department
+            member.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Member.__name__,
+                object_id=member.id,
+                changes={
+                    'member_name': member.name
+                }
+            )
+
+            messages.success(request, "Membro adicionado com sucesso!")
+            return redirect('list-member')
+
+        else:
+            messages.error(request, "Erro ao adicionar usuário!")
+
+    else:
+        form = MemberForm()
+
     members = Member.objects.filter(department__manager=request.user)
 
     context = {
+        'form': form,
         'members': members
     }
 

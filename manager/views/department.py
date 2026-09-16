@@ -26,20 +26,18 @@ def department(request: HttpRequest) -> HttpResponse:
     if not request.user.has_perm('manager.view_department'):
         raise PermissionDenied()
 
-    departments = Department.objects.filter(
-        manager=request.user
-    )
+    department = get_object_or_404(Department, manager=request.user)
 
     members = Member.objects.filter(
-        department__in=departments
+        department=department
     )
 
     processes = Process.objects.filter(
-        department__in=departments
+        department=department
     )
 
     context = {
-        'departments': departments,
+        'department': department,
         'members': members,
         'processes': processes
     }
