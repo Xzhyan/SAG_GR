@@ -1,129 +1,109 @@
 {% extends 'base.html' %}
 
 {% block content %}
-
-<div class="flex flex-col gap-4">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+<div class="w-full flex flex-col mt-2 gap-2">
+    <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-2">
         <!-- Departamento -->
-        <div class="flex flex-col w-full bg-gray-200 rounded-md p-2 shadow-md">
-            <div class="grid grid-cols-2 items-center p-2">
-                <div class="p-2">
-                    <h1 class="font-semibold">Seção/Departamento</h1>
-                </div>
-
-                <div class="flex gap-6 justify-end">
-                    <a href="{% url 'update-department' %}"
-                        class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md"
-                    >
-                        Gerenciar
-                    </a>
-                </div>
-            </div>
-
-            {% if department %}
-                <div class="grid gap-2 text-sm shadow-md">
-                    <!-- Informações básicas -->
-                    <div class="flex flex-col gap-2">
-                        <div class="p-2 bg-gray-400 rounded-md">
-                            <span class="font-semibold">Nome:</span>
-                            <span>{{ department.name }}</span>
-                        </div>
-
-                        <div class="p-2 bg-gray-400 rounded-md">
-                            <span class="font-semibold">Descrição:</span>
-                            <span>{{ department.description }}</span>
-                        </div>
-                    </div>
-                </div>
-            {% endif %}
-        </div>
-        
-        <!-- Membros -->
-        <div class="flex flex-col w-full bg-gray-200 rounded-md p-2 shadow-md">
-            <div class="grid grid-cols-2 items-center p-2">
-                <div class="p-2">
-                    <h1 class="font-semibold">Membros</h1>
-                </div>
-
-                <div class="flex gap-6 justify-end">
-                    <a href="{% url 'list-member' %}"
-                        class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md"
-                    >
-                        Gerenciar
-                    </a>
-                </div>
-            </div>
-
-            <table class="w-full text-center">
-                <thead>
-                    <tr class="bg-gray-700 text-sm font-semibold text-white">
-                        <th class="px-2 py-1">Graduação/Cargo</th>
-                        <th class="px-2 py-1">Nome</th>
-                        <th class="px-2 py-1">Função</th>
-                    </tr>
-                </thead>
-
-                <tbody class="bg-gray-400">
-                    {% for member in members %}
-                        <tr class="border-b border-gray-700 hover:bg-gray-300 transition">
-                            <td class="px-2 py-1">{{ member.role }}</td>
-                            <td class="px-2 py-1">{{ member.name }}</td>
-                            <td class="px-2 py-1">{{ member.function }}</td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="4" class="p-2 text-center text-gray-600">
-                                Nenhum membro encontrado
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- Processos -->
-    <div class="flex flex-col w-full bg-gray-200 rounded-md p-2 shadow-md">
-        <div class="grid grid-cols-2 items-center p-2">
-            <div class="p-2">
-                <h1 class="font-semibold">Processos</h1>
-            </div>
-
-            <div class="flex gap-6 justify-end">
-                <a href="{% url 'list-process' %}"
-                    class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md"
+        <div class="flex flex-col gap-2 md:col-span-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+            <div class="flex items-center justify-between">
+                <h1 class="font-semibold">Seção/Departamento</h1>
+                
+                <a href="{% url 'update-department' %}"
+                    class="w-25 text-center bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                 >
                     Gerenciar
                 </a>
             </div>
+
+            <div class="flex flex-col gap-2">
+                <span class="bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                    {{ department.name }}
+                </span>
+
+                <span class="bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                    {{ department.description }}
+                </span>
+            </div>
         </div>
+        
 
-        <table class="w-full text-center">
-            <thead>
-                <tr class="bg-gray-700 text-sm font-semibold text-white">
-                    <th class="px-2 py-1">Nome do processo</th>
-                    <th class="px-2 py-1">Gestor</th>
-                    <th class="px-2 py-1">Descrição</th>
-                </tr>
-            </thead>
+        <!-- Lista de membros -->
+        <div class="flex flex-col gap-2 md:col-span-3 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+            <div class="flex items-center justify-between">
+                <h1 class="font-semibold">Lista de membros</h1>
+                
+                <a href="{% url 'list-member' %}"
+                    class="w-25 text-center bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Gerenciar
+                </a>
+            </div>
 
-            <tbody class="bg-gray-400">
-                {% for process in processes %}
-                    <tr class="border-b border-gray-700 hover:bg-gray-300 transition">
-                        <td class="px-2 py-1">{{ process.name }}</td>
-                        <td class="px-2 py-1">{{ process.owner.role }} {{ process.owner }}</td>
-                        <td class="px-2 py-1">{{ process.description }}</td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="4" class="p-2 text-center text-gray-600">
-                            Nenhuma processo cadastrado.
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+            <div>
+                <table class="w-full table-fixed text-center">
+                    <thead>
+                        <tr class="bg-gray-700 text-sm text-gray-200">
+                            <th class="font-semibold p-1">Graduação</th>
+                            <th class="font-semibold p-1">Nome</th>
+                            <th class="font-semibold p-1">Função</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="bg-gray-500">
+                        {% for member in members %}
+                            <tr class="border-b border-gray-700 hover:bg-gray-400 transition">
+                                <td class="px-2 py-1 break-words">{{ member.role }}</td>
+                                <td class="px-2 py-1 break-words">{{ member.name }}</td>
+                                <td class="px-2 py-1 break-words">{{ member.function }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de processos -->
+    <div class="w-full">
+        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+            <div class="flex items-center justify-between">
+                <h1 class="font-semibold">Lista de processos</h1>
+                
+                <a href="{% url 'update-department' %}"
+                    class="w-25 text-center bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Gerenciar
+                </a>
+            </div>
+
+            <div>
+                <table class="w-full table-fixed text-center">
+                    <colgroup>
+                        <col class="w-52">
+                        <col class="w-52">
+                        <col>
+                    </colgroup>
+
+                    <thead>
+                        <tr class="bg-gray-700 text-sm text-gray-200">
+                            <th class="font-semibold p-1">Nome do processo</th>
+                            <th class="font-semibold p-1">Gestor</th>
+                            <th class="font-semibold p-1">Descrição</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="bg-gray-500">
+                        {% for process in processes %}
+                            <tr class="border-b border-gray-700 hover:bg-gray-400 transition">
+                                <td class="px-2 py-1 break-words">{{ process.name }}</td>
+                                <td class="px-2 py-1 break-words">{{ process.owner.role }} {{ process.owner.name }}</td>
+                                <td class="px-2 py-1 break-words">{{ process.description }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>
-
 {% endblock %}

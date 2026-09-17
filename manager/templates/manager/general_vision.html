@@ -1,73 +1,71 @@
 {% extends 'base.html' %}
 
 {% block content %}
-
-<div class="w-full bg-gray-200 rounded-md p-2">
-    <h2 class="text-center p-2 font-semibold">
-        Organização
-    </h2>
-
-
-    <div class="grid grid-cols-3 gap-2 text-sm">
-        <!-- Informações básicas -->
-        <div class="flex flex-col gap-2">
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Nome:</span>
-                <span>{{ org.name }}</span>
-            </div>
-
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Sigla:</span>
-                <span>{{ org.acronym }}</span>
-            </div>
-
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Código:</span>
-                <span>{{ org.code }}</span>
-            </div>
-
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Vínculo:</span>
-                <span>{{ org.linked }}</span>
-            </div>
+<div class="w-full flex flex-col mt-2 gap-2">
+    <div class="w-full bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+        <div class="p-2">
+            <h1 class="font-semibold">Organização</h1>
         </div>
 
-        <!-- Dados de contato e outros -->
-        <div class="flex flex-col gap-2">
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">CNPJ:</span>
-                <span>{{ org.cnpj }}</span>
-            </div>
+        {% if org %}
+            <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-2">
+                <div class="flex flex-col gap-2">
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Nome:</span>
+                        <span>{{ org.name }}</span>
+                    </div>
 
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">E-mail:</span>
-                <span>{{ org.email }}</span>
-            </div>
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Sigla:</span>
+                        <span>{{ org.acronym }}</span>
+                    </div>
 
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Contato:</span>
-                <span>{{ org.phone }}</span>
-            </div>
-        </div>
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Código:</span>
+                        <span>{{ org.code }}</span>
+                    </div>
 
-        <!-- Dados de localidade -->
-        <div class="flex flex-col gap-2">
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Endereço:</span>
-                <span>{{ org.address }}</span>
-            </div>
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Vínculo:</span>
+                        <span>{{ org.linked }}</span>
+                    </div>
+                </div>
 
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Cidade:</span>
-                <span>{{ org.city }}</span>
-            </div>
+                <div class="flex flex-col gap-2">
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">CNPJ:</span>
+                        <span>{{ org.cnpj }}</span>
+                    </div>
 
-            <div class="p-2 bg-gray-400 rounded-md">
-                <span class="font-semibold">Estado:</span>
-                <span>{{ org.state }}</span>
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">E-mail:</span>
+                        <span>{{ org.email }}</span>
+                    </div>
+
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Contato:</span>
+                        <span>{{ org.phone }}</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Endereço:</span>
+                        <span>{{ org.address }}</span>
+                    </div>
+
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Cidade:</span>
+                        <span>{{ org.city }}</span>
+                    </div>
+
+                    <div class="flex gap-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        <span class="font-semibold">Estado:</span>
+                        <span>{{ org.state }}</span>
+                    </div>
+                </div>
             </div>
-        </div>
+        {% endif %}
     </div>
 </div>
-
 {% endblock %}

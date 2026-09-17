@@ -8,13 +8,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAG-GR</title>
 
-    <!-- Stylescss -->
+    <!-- Styles CSS -->
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 
     <!-- Tailwindcss -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="min-h-screen bg-gray-300 flex flex-col">
+<body class="flex flex-col min-h-screen bg-gray-200">
     <!-- Pop-up de alertas do sistema -->
     {% if messages %}
         <div class="fixed top-4 right-4 z-50 flex flex-col gap-2">
@@ -40,45 +40,42 @@
             {% endfor %}
         </div>
     {% endif %}
-    
-    <header class="sticky top-0 z-40 bg-sky-950 text-gray-200 shadow-md">
-        <!-- Titulo do sistema -->
-        <div class="mx-auto w-full p-2 shadow-md text-center">
-            <h1 class="font-semibold">
-                SAG GR - Sistema Auxiliar de Gestão e Gestão de Riscos
-            </h1>
+
+    <!-- Cabeçalho -->
+    <header class="flex flex-col sticky top-0 z-40">
+        <!-- Titulo -->
+        <div class="w-full bg-sky-950 shadow-md p-2 font-semibold text-center text-gray-200">
+            <h1>SAG GR - Sistema Auxiliar de Gestão e Gestão de Riscos</h1>
         </div>
 
         <!-- Navegação -->
-        <nav class="grid grid-cols-2 bg-gray-200 p-2 text-center shadow-md">
-            <div class="ml-10">
-                <ul class="flex justify-start gap-2">
-                    {% if perms.manager.view_organization %}
-                        <a href="{% url 'general-vision' %}"
-                            class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
-                        >
-                            Visão Geral
-                        </a>
-                    {% endif %}
+        <nav class="grid grid-cols-1 md:grid-cols-2 gap-2 bg-gray-300 border-b border-gray-500 p-2">
+            <div class="flex justify-start">
+                <ul class="flex gap-2">
+                    <a href="{% url 'general-vision' %}"
+                        class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    >
+                        Visão Geral
+                    </a>
 
                     <a href="{% url 'department' %}"
-                        class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
+                        class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                     >
-                        Seção/Departamento
+                        Seção
                     </a>
 
                     <a href="{% url 'list-process' %}"
-                        class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
+                        class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                     >
                         Processos
                     </a>
                 </ul>
             </div>
 
-            <div class="mr-10">
-                <ul class="flex justify-end gap-2">
+            <div class="flex justify-end">
+                <ul class="flex gap-2">
                     <a href="{% url 'user-logout' %}"
-                        class="bg-sky-800 hover:bg-sky-600 transition p-2 rounded-md shadow-md"
+                        class="bg-red-600 border border-gray-200 hover:bg-red-500 transition px-4 py-2 rounded-md shadow-md"
                     >
                         Sair
                     </a>
@@ -87,18 +84,16 @@
         </nav>
     </header>
 
-    <main class="flex-1 mx-auto max-w-7xl px-4 py-6">
+    <main class="flex-1 w-full mx-auto max-w-7xl">
         {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <div class="p-2 bg-gray-500 text-center text-sm text-gray-200">
-            <p>&copy; SAG-GR 2026 - Developed by CB Leandro Santos</p>
-        </div>
+    <footer class="mt-2 p-2 bg-gray-400 text-center text-sm border-t border-gray-500">
+        <p>&copy; SAG-GR 2026 - Developed by CB Leandro Santos</p>
     </footer>
 </body>
 <script>
-    // Fader
+    // Fade-out das mensagens de alerta
     setTimeout(() => {
         const popup = document.getElementById("pop-up");
 

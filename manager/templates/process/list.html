@@ -1,64 +1,62 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="flex flex-col gap-4">
+<div class="w-full flex flex-col mt-2 gap-2">
     <!-- Lista de processos -->
-    <div class="flex flex-col gap-2 bg-gray-200 rounded-md p-2 shadow-md text-center">
-        <h1 class="font-semibold">Lista de processos da Seção/Departamento</h1>
+    <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+        <h1 class="font-semibold">Lista de processos</h1>
 
-        <table>
+        <table class="w-full table-fixed text-center">
             <thead>
-                <tr class="bg-gray-700 text-sm font-semibold text-white shadow-md">
-                    <th class="px-2 py-1">Nome</th>
-                    <th class="px-2 py-1">Gestor</th>
-                    <th class="px-2 py-1">Descrição</th>
-                    <th class="px-2 py-1">Ação</th>
+                <tr class="bg-gray-700 text-sm text-gray-200">
+                    <th class="font-semibold p-1">Nome do processo</th>
+                    <th class="font-semibold p-1">Gestor</th>
+                    <th class="font-semibold p-1">Descrição</th>
+                    <th class="font-semibold p-1">Ações</th>
                 </tr>
             </thead>
 
-            <tbody class="bg-gray-400">
+            <tbody class="bg-gray-500">
                 {% for process in processes %}
-                    <tr class="border-b border-gray-700 hover:bg-gray-300 transition">
-                        <td class="px-2 py-1">{{ process.name }}</td>
-                        <td class="px-2 py-1">{{ process.owner.role }} {{ process.owner.name }}</td>
-                        <td class="px-2 py-1">{{ process.description }}</td>
-                        <td class="flex px-2 py-1 justify-center">
+                    <tr class="border-b border-gray-700 hover:bg-gray-400 transition">
+                        <td class="px-2 py-1 break-words">{{ process.name }}</td>
+                        <td class="px-2 py-1 break-words">{{ process.owner.role }} {{ process.owner.name }}</td>
+                        <td class="px-2 py-1 break-words">{{ process.description }}</td>
+                        <td class="flex px-2 py-1 justify-center gap-2">
                             <a href="{% url 'steps' process.id %}"
-                                class="w-26 p-2 m-1 bg-blue-600 hover:bg-blue-400 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
+                                class="w-30 text-white bg-blue-700 border border-gray-400 hover:bg-blue-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
                             >
                                 Ver etapas
                             </a>
+        
                             <a href="{% url 'update-process' process.id %}"
-                                class="w-26 p-2 m-1 bg-green-700 hover:bg-green-600 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
+                                class="w-22 text-white bg-green-700 border border-gray-400 hover:bg-green-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
                             >
                                 Editar
                             </a>
+
                             <a href="{% url 'delete-process' process.id %}"
-                                class="w-26 p-2 m-1 bg-red-700 hover:bg-red-600 text-center text-white rounded-md shadow-md font-semibold cursor-pointer transition"
+                                class="w-22 text-white bg-red-700 border border-gray-400 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
                             >
                                 Deletar
                             </a>
-                        </td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="4" class="p-2 text-center text-gray-600">
-                            Nenhum processo cadastrado
                         </td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
-
-    <!-- Novo Processo -->
-    <div class="bg-gray-200 rounded-md p-2 shadow-md">
+    
+    <!-- Form para adicionar novo processo -->
+    <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
         <h1 class="text-center font-semibold">Adicionar novo processo</h1>
 
         <form method="POST"
             class="flex flex-col items-center gap-2"
         >
-            <div class="text-sm font-semibold grid grid-cols-7 gap-2">
+            {% csrf_token %}
+
+            <div class="w-full grid grid-cols-1 md:grid-cols-8 gap-2 font-semibold">
                 <div class="col-span-2">
                     {{ form.name.label_tag }}
                     {{ form.name }}
@@ -71,7 +69,7 @@
                     {{ form.owner.errors }}
                 </div>
 
-                <div class="col-span-3">
+                <div class="col-span-4">
                     {{ form.description.label_tag }}
                     {{ form.description }}
                     {{ form.description.errors }}
@@ -80,7 +78,7 @@
 
             <div>
                 <button type="submit"
-                    class="mx-auto w-50 bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md cursor-pointer"
+                    class="w-50 text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
                 >
                     Adicionar
                 </button>

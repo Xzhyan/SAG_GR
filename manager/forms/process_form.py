@@ -22,20 +22,20 @@ class ProcessForm(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(
                 attrs={
-                    'class': "w-full p-2 h-10 text-md font-normal bg-gray-400 rounded-md shadow-md",
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "nome do processo"
                 }
             ),
 
             'owner': forms.Select(
                 attrs={
-                    'class': "w-full p-2 h-10 text-md font-normal bg-gray-400 rounded-md shadow-md"
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
                 }
             ),
 
             'description': forms.Textarea(
                 attrs={
-                    'class': "w-full p-2 h-10 text-md font-normal bg-gray-400 rounded-md shadow-md",
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "descreva o processo..."
                 }
             )

@@ -1,32 +1,48 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<div class="w-2xl mx-auto flex flex-col mt-2 p-2 gap-4 bg-gray-300 border border-gray-500 rounded-md shadow-md">
+    <a href="{% url 'list-process' %}"
+        class="font-semibold text-blue-900"
+    >
+        Voltar
+    </a>
 
-<div class="flex flex-col gap-4">
-    <!-- Editar processo -->
-    <div class="flex flex-col w-full items-center bg-gray-200 rounded-md p-2 shadow-md">
-        <a href="{% url 'list-process' %}"
-            class="font-semibold text-blue-700 p-2"
-        >
-            Voltar
-        </a>
-        
-        <h1 class="p-2">Editar processo: <b>{{ process.name }}</b></h1>
-
-        <form method="POST"
-            class="font-semibold text-sm flex flex-col gap-2 p-2 w-lg bg-gray-300 rounded-md shadow-md"
-        >
-            {% csrf_token %}
-
-            {{ form.as_p }}
-
-            <button type="submit"
-                class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md cursor-pointer"    
-            >
-                Salvar
-            </button>
-        </form>
+    <div class="flex gap-2 justify-center">
+        <span>Editando:</span>
+        <span class="font-semibold">{{ process.name }}</span>
     </div>
-</div>
 
+    <form method="POST"
+        class="flex flex-col gap-2 font-semibold"
+    >
+        {% csrf_token %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-semibold">
+                <div>
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </div>
+
+                <div>
+                    {{ form.owner.label_tag }}
+                    {{ form.owner }}
+                    {{ form.owner.errors }}
+                </div>
+            </div>
+
+            <div class="col-span-3">
+                {{ form.description.label_tag }}
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+        <button type="submit"
+            class="w-50 text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+        >
+            Salvar
+        </button>
+    </form>
+</div>
 {% endblock %}

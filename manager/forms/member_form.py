@@ -22,20 +22,20 @@ class MemberForm(forms.ModelForm):
         widgets = {
             'role': forms.Select(
                 attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md"
+                    'class': "w-full font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
                 }
             ),
 
             'name': forms.TextInput(
                 attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                    'class': "w-full font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "nome do membro"
                 }
             ),
 
             'function': forms.Select(
                 attrs={
-                    'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md"
+                    'class': "w-full font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
                 }
             )
         }
