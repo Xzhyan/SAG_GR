@@ -20,7 +20,7 @@ def list_member(request: HttpRequest) -> HttpResponse:
     if not request.user.has_perm('manager.view_member'):
         raise PermissionDenied()
 
-    if request.method == 'POST':
+    if request.method == 'POST': # Trata o form de criação tbm
         form = MemberForm(request.POST)
 
         department = get_object_or_404(Department, manager=request.user)
@@ -58,46 +58,6 @@ def list_member(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'members/list.html', context)
-
-
-@login_required
-def create_member(request: HttpRequest) -> HttpResponse:
-    """Tela para criar membro"""
-
-    if not request.user.has_perm('manager.add_member'):
-        raise PermissionDenied()
-
-    if request.method == 'POST':
-        form = MemberForm(request.POST)
-
-        deparment = get_object_or_404(Department, manager=request.user)
-
-        if form.is_valid():
-            member = form.save(commit=False)
-
-            member.department = deparment
-            member.save()
-
-            AuditLog.objects.create(
-                modified_by=request.user,
-                action=AuditLog.Action.CREATE,
-                model_name=Member.__name__,
-                object_id=member.id,
-                changes={
-                    'member_name': member.name
-                }
-            )
-
-            messages.success(request, "Membro adicionado com sucesso!")
-            return redirect('list-member')
-
-        else:
-            messages.error(request, "Erro ao adicionar usuário!")
-
-    else:
-        form = MemberForm()
-
-    return render(request, 'members/create.html', {'form': form})
 
 
 @login_required

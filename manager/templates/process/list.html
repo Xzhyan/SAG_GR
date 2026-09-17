@@ -52,21 +52,35 @@
     </div>
 
     <!-- Novo Processo -->
-    <div class="flex flex-col gap-2 w-full items-center bg-gray-200 rounded-md p-2 shadow-md">
-        <h1 class="font-semibold">Adicionar novo processo</h1>
+    <div class="bg-gray-200 rounded-md p-2 shadow-md">
+        <h1 class="text-center font-semibold">Adicionar novo processo</h1>
 
         <form method="POST"
-            class="flex flex-col font-semibold text-sm items-center gap-2"
+            class="flex flex-col items-center gap-2"
         >
-            {% csrf_token %}
+            <div class="text-sm font-semibold grid grid-cols-7 gap-2">
+                <div class="col-span-2">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </div>
 
-            <div class="flex gap-2">
-                {{ form.as_p }}
+                <div class="col-span-2">
+                    {{ form.owner.label_tag }}
+                    {{ form.owner }}
+                    {{ form.owner.errors }}
+                </div>
+
+                <div class="col-span-3">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
             </div>
 
             <div>
                 <button type="submit"
-                    class="w-50 bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md cursor-pointer"    
+                    class="mx-auto w-50 bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md cursor-pointer"
                 >
                     Adicionar
                 </button>

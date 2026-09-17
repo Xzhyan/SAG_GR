@@ -24,7 +24,37 @@ def list_process(request: HttpRequest) -> HttpResponse:
         department__manager=request.user
     )
 
-    form = ProcessForm()
+    if request.method == 'POST': # Trata o form de criação tbm
+        department = get_object_or_404(Department, manager=request.user)
+
+        form = ProcessForm(request.POST)
+
+        if form.is_valid():
+            process = form.save(commit=False)
+            process.department = department
+            process.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Process.__name__,
+                object_id=process.id,
+                changes={
+                    'process_name': process.name,
+                    'department': str(department.name),
+                    'owner': str(process.owner),
+                    'description': str(process.description)
+                }
+            )
+
+            messages.success(request, "Processo adicionado com sucesso!")
+            return redirect('list-process')
+
+        else:
+            messages.error(request, "Houve um problema ao adicionar o processo!")
+
+    else:
+        form = ProcessForm()
 
     context = {
         'form': form,
@@ -32,69 +62,6 @@ def list_process(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'process/list.html', context)
-
-
-@login_required
-def create_process(request: HttpRequest) -> HttpResponse:
-    """Tela para criar novo processo"""
-
-    if not request.user.has_perm('manager.add_process'):
-        raise PermissionDenied()
-
-    if request.method == 'POST':
-        department = get_object_or_404(Department, manager=request.user)
-  
-        index: int = 0
-        created_processes: list = []
-
-        while f"process_{index}_name" in request.POST:
-            data = {
-                'name': request.POST.get(
-                    f"process_{index}_name"
-                ),
-                'owner': request.POST.get(
-                    f"process_{index}_owner"
-                ),
-                'description': request.POST.get(
-                    f"process_{index}_description"
-                )
-            }
-
-            form = ProcessForm(data, user=request.user)
-
-            if form.is_valid():
-                process = form.save(commit=False)
-                process.department = department
-                process.save()
-
-                created_processes.append(process)
-
-                AuditLog.objects.create(
-                    modified_by=request.user,
-                    action=AuditLog.Action.CREATE,
-                    model_name=Process.__name__,
-                    object_id=process.id,
-                    changes={
-                        'process_name': process.name,
-                        'department': str(department.name),
-                        'owner': str(process.owner),
-                        'description': str(process.description)
-                    }
-                )
-
-            else:
-                messages.error(request, "Erro ao criar processo!")
-
-            index += 1
-
-        if created_processes:
-            messages.success(request, "Processo criado com sucesso!")
-            return redirect('list-process')
-
-    else:
-        form = ProcessForm(user=request.user)
-
-    return render(request, 'process/create.html', {'form': form})
 
 
 @login_required

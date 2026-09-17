@@ -10,16 +10,13 @@ urlpatterns = [
 
     # Membros
     path('members/list/', member.list_member, name='list-member'),
-    path('members/create', member.create_member, name='create-member'),
     path('members/update/<int:id>', member.update_member, name='update-member'),
     path('members/delete/<int:id>', member.delete_member, name='delete-member'),
 
     # Processos
     path('process/list/', process.list_process, name='list-process'),
-    path('process/create', process.create_process, name='create-process'),
     path('process/update/<int:id>/', process.update_process, name='update-process'),
     path('process/delete/<int:id>/', process.delete_process, name='delete-process'),
-
 
     # Processos/Etapas
     path('process/steps/<int:id>/', step.steps, name='steps'),
