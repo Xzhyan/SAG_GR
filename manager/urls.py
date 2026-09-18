@@ -20,7 +20,6 @@ urlpatterns = [
 
     # Processos/Etapas
     path('process/steps/<int:id>/', step.steps, name='steps'),
-    path('process/steps/create/<int:id>/', step.create_step, name='create-step'),
     path('process/steps/<int:process_id>/update/<int:step_id>/', step.update_step, name='update-step'),
     path('process/steps/<int:process_id>/delete/<int:step_id>/', step.delete_step, name='delete-step'),
 ]

@@ -22,28 +22,11 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
 
     process = get_object_or_404(Process, pk=id)
     
-    steps = ProcessStep.objects.filter(process_id = id)
+    steps = ProcessStep.objects.filter(process=process).order_by('order')
 
-    context = {
-        'process': process,
-        'steps': steps
-    }
-
-    return render(request, 'process/steps.html', context)
-
-
-@login_required
-def create_step(request: HttpRequest, id: int) -> HttpResponse:
-    """Tela para criar etapa do processo"""
-
-    if not request.user.has_perm('manager.add_processstep'):
-        raise PermissionDenied()
-
-    process = get_object_or_404(Process, id=id)
-
-    steps = ProcessStep.objects.filter(
-        process=process
-    )
+    # step order
+    last_step = steps.last()
+    next_order = last_step.order + 1 if last_step else 1
 
     if request.method == 'POST':
         index: int = 0
@@ -102,11 +85,11 @@ def create_step(request: HttpRequest, id: int) -> HttpResponse:
     context = {
         'form': form,
         'process': process,
-        'steps': steps
+        'steps': steps,
+        'next_order': next_order
     }
 
-    return render(request, 'process/steps/create.html', context)
-
+    return render(request, 'process/steps/list.html', context)
 
 @login_required
 def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
