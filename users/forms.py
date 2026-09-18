@@ -7,7 +7,7 @@ class LoginForm(AuthenticationForm):
         label="Usuário",
         widget=forms.TelInput(
             attrs={
-                'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                 'placeholder': "digite o nome de usuário"
             }
         )
@@ -17,7 +17,7 @@ class LoginForm(AuthenticationForm):
         label="Senha",
         widget=forms.PasswordInput(
             attrs={
-                'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                 'placeholder': "digite e senha de acesso"
             }
         )
@@ -29,7 +29,7 @@ class RegisterForm(UserCreationForm):
         label="Usuário",
         widget=forms.TelInput(
             attrs={
-                'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                 'placeholder': "digite o nome de usuário"
             }
         )
@@ -39,7 +39,7 @@ class RegisterForm(UserCreationForm):
         label="Senha",
         widget=forms.PasswordInput(
             attrs={
-                'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                 'placeholder': "digite e senha de acesso"
             }
         )
@@ -49,7 +49,7 @@ class RegisterForm(UserCreationForm):
         label="Confirme a senha",
         widget=forms.PasswordInput(
             attrs={
-                'class': "w-full text-md font-normal bg-gray-400 p-2 rounded-md shadow-md",
+                'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                 'placeholder': "digite a mesma senha"
             }
         )
