@@ -1,32 +1,30 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<div class="w-full max-w-2xl mx-auto flex flex-col mt-2 p-2 gap-4 bg-gray-300 border border-gray-500 rounded-md shadow-md">
+    <a href="{% url 'steps' process.id %}"
+        class="font-semibold text-blue-900"
+    >
+        Voltar
+    </a>
 
-<div class="flex flex-col gap-4">
-    <!-- Editar etapa -->
-    <div class="flex flex-col w-full items-center bg-gray-200 rounded-md p-2 shadow-md">
-        <a href="{% url 'steps' process.id %}"
-            class="font-semibold text-blue-700 p-2"
-        >
-            Voltar
-        </a>
-        
-        <h1 class="p-2">Editar etapa: <b>{{ step.order }}</b></h1>
-
-        <form method="POST"
-            class="font-semibold text-sm flex flex-col gap-2 p-2 w-lg bg-gray-300 rounded-md shadow-md"
-        >
-            {% csrf_token %}
-
-            {{ form.as_p }}
-
-            <button type="submit"
-                class="bg-blue-600 hover:bg-blue-400 font-semibold text-white transition px-4 py-2 rounded-md shadow-md cursor-pointer"    
-            >
-                Salvar
-            </button>
-        </form>
+    <div class="flex gap-2 items-center justify-center">
+        <span>Editando etapa:</span>
+        <span class="font-semibold">{{ step.order }}</span>
     </div>
-</div>
 
+    <form method="POST"
+        class="flex flex-col gap-2 font-semibold"
+    >
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit"
+            class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+        >
+            Salvar
+        </button>
+    </form>
+</div>
 {% endblock %}

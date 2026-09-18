@@ -50,7 +50,7 @@
                     </tr>
                 {% empty %}
                     <tr>
-                        <td class="px-2 py-1 break-words">
+                        <td colspan="5" class="px-2 py-1 text-center">
                             Nenhuma etapa cadastrada para este processo.
                         </td>
                     </tr>
@@ -70,7 +70,7 @@
             
             <div id="steps-container" data-next-order="{{ next_order }}" class="">
                 <div class="step w-full grid grid-cols-1 md:grid-cols-10 gap-2 font-semibold space-y-10">
-                    <div class="md:col-span-1 flex items-center">
+                    <div class="md:col-span-1 flex items-center justify-center">
                         <span class="step-number bg-gray-200 rounded-md shadow-md border border-gray-400 px-4 py-2">
                             Etapa: {{ next_order }}
                         </span>
@@ -111,7 +111,7 @@
 
             <div>
                 <button type="submit"
-                    class="w-50 text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
                 >
                     Adicionar tudo
                 </button>
@@ -144,7 +144,7 @@
 
             const externalDepartment = step.querySelector(
                 '[name$="external_department"]'
-            )
+            );
             
             // Proximo numero da ordem de etapas
             const stepNumber = step.querySelector(".step-number");
