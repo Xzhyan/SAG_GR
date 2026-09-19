@@ -1,11 +1,11 @@
 {% extends 'users/base.html' %}
 
 {% block content %}
-<div class="w-full max-w-lg mx-auto flex flex-col mt-2 p-2 gap-4 bg-gray-300 border border-gray-500 rounded-md shadow-md">
+<div class="w-full max-w-lg mx-auto flex flex-col mt-20 p-2 gap-4 bg-gray-300 border border-gray-500 rounded-md shadow-md">
     <h1 class="p-2 font-semibold text-center">Acesso ao sistema</h1>
 
     <form method="POST"
-        class="flex flex-col gap-2 font-semibold"
+        class="flex flex-col gap-4 font-semibold text-sm"
     >
         {% csrf_token %}
 

@@ -101,6 +101,10 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
     else:
         form = ProcessForm(instance=process)
 
+        form.fields['description'].widget.attrs.update({
+            'class': 'w-full h-28 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none'
+        })
+
     context = {
         'form': form,
         'process': process
