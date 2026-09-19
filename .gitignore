@@ -3,7 +3,7 @@
 # =======================
 
 # Banco de Dados do sistema
-# database/
+database/*.sqlite3
 
 # tailwindcss.exe
 tailwindcss.exe
