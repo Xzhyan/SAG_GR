@@ -107,25 +107,4 @@
         </form>
     </div>
 </div>
-<script>
-    // Elementos principais
-    const input = document.getElementById("search");
-    const table = document.getElementById("table");
-
-    const lines = table.querySelectorAll('tbody tr')
-
-    input.addEventListener('input', function() {
-        const search = input.value.toLowerCase();
-
-        lines.forEach(function (line) {
-            const text = line.textContent.toLowerCase();
-
-            if (text.includes(search)) {
-                line.style.display = '';
-            } else {
-                line.style.display = 'none';
-            }
-        });
-    });
-</script>
 {% endblock %}

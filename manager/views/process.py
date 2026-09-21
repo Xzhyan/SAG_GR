@@ -54,7 +54,7 @@ def list_process(request: HttpRequest) -> HttpResponse:
             messages.error(request, "Houve um problema ao adicionar o processo!")
 
     else:
-        form = ProcessForm()
+        form = ProcessForm(user=request.user)
 
     context = {
         'form': form,

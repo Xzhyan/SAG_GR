@@ -37,7 +37,11 @@ def list_member(request: HttpRequest) -> HttpResponse:
                 model_name=Member.__name__,
                 object_id=member.id,
                 changes={
-                    'member_name': member.name
+                    'name': member.name,
+                    'department': str(member.department),
+                    'role': str(member.role),
+                    'function': str(member.function),
+                    'is_active': str(member.is_active)
                 }
             )
 
@@ -121,7 +125,11 @@ def delete_member(request: HttpRequest, id: int) -> HttpResponse:
         model_name=Member.__name__,
         object_id=member.id,
         changes={
-            'member_name': member.name
+            'name': member.name,
+            'department': str(member.department),
+            'role': str(member.role),
+            'function': str(member.function),
+            'is_active': str(member.is_active)
         }
     )
 

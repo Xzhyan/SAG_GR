@@ -26,7 +26,12 @@ def department(request: HttpRequest) -> HttpResponse:
     if not request.user.has_perm('manager.view_department'):
         raise PermissionDenied()
 
-    department = get_object_or_404(Department, manager=request.user)
+    try: # caso o usuário não tenha um departamento vinculado, dps vou trocar a pagina de redirect
+        department = Department.objects.get(manager=request.user)
+
+    except Department.DoesNotExist:
+        messages.info(request, "Seu usuário não esta vinculado a uma Seção/Departamento")
+        return redirect('user-login')
 
     members = Member.objects.filter(
         department=department

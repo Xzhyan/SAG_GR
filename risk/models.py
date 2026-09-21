@@ -2,7 +2,7 @@ from django.db import models
 from users.models import TimeStampedModel
 
 # manager model
-from manager.models import Process
+from manager.models import Department, Process
 
 
 class Risk(TimeStampedModel, models.Model):
@@ -14,6 +14,12 @@ class Risk(TimeStampedModel, models.Model):
         MEDIUM = 'medium', "Médiano"
         HIGH = 'high', "Alto"
         VERY_HIGH = 'veryhigh', "Muito Alto"
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.CASCADE,
+        related_name="risks"
+    )
 
     process = models.ForeignKey(
         Process,
