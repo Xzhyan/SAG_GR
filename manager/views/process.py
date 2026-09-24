@@ -20,10 +20,6 @@ def list_process(request: HttpRequest) -> HttpResponse:
     if not request.user.has_perm('manager.view_process'):
         raise PermissionDenied()
 
-    processes = Process.objects.filter(
-        department__manager=request.user
-    )
-
     if request.method == 'POST': # Trata o form de criação tbm
         department = get_object_or_404(Department, manager=request.user)
 
@@ -55,6 +51,10 @@ def list_process(request: HttpRequest) -> HttpResponse:
 
     else:
         form = ProcessForm(user=request.user)
+
+    processes = Process.objects.filter(
+        department__manager=request.user
+    )
 
     context = {
         'form': form,
@@ -105,12 +105,18 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
             'class': 'w-full h-28 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none'
         })
 
+    processes = Process.objects.filter(
+        department__manager=request.user
+    )
+
     context = {
         'form': form,
-        'process': process
+        'processes': processes,
+        'process': process,
+        'editing': True,
     }
 
-    return render(request, 'process/update.html', context)
+    return render(request, 'process/list.html', context)
 
 
 @login_required

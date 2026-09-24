@@ -2,13 +2,95 @@
 
 {% block content %}
 <div class="w-full flex flex-col mt-2 gap-2">
+    <!-- Form para adicionar novas etapas -->
+    <div
+        class="form-step flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-hidden transition-all duration-1000 ease-in-out
+            {% if not editing %}
+                max-h-0 opacity-0 -translate-y-2 pointer-events-none p-0
+            {% else %}
+                max-h-[500px] opacity-100 translate-y-0
+            {% endif %}"
+        data-editing="{% if editing %}true{% else %}false{% endif %}"
+    >
+        <div class="flex justify-between">
+            <h1 class="font-semibold">Adicionar novas etapas</h1>
+
+            <a href="{% url 'steps' process.id %}"
+                class="w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+            >
+                Cancelar
+            </a>
+        </div>
+
+        <form method="POST"
+            class="flex flex-col items-center gap-2 text-sm"
+        >
+            {% csrf_token %}
+            
+            <div id="{% if editing %}form-div{% else %}steps-container{% endif %}" data-next-order="{{ next_order }}" class="">
+                <div class="step w-full grid grid-cols-1 md:grid-cols-10 gap-2 font-semibold">
+                    <div class="md:col-span-1 flex items-center justify-center">
+                        <span class="step-number bg-gray-200 rounded-md shadow-md border border-gray-400 px-4 py-2">
+                            Etapa: {% if editing %}{{ form.order }}{% else %}{{ next_order }}{% endif %}
+                        </span>
+                    </div>
+
+                    <div class="md:col-span-6">
+                        {{ form.description.label_tag }}
+                        {{ form.description }}
+                        {{ form.description.errors }}
+                    </div>
+
+                    <div class="md:col-span-3">
+                        {{ form.department_involved.label_tag }}
+                        {{ form.department_involved }}
+                        {{ form.department_involved.errors }}
+
+                        {{ form.external_department.label_tag }}
+                        {{ form.external_department }}
+                        {{ form.external_department.errors }}
+                    </div>
+                </div>
+            </div>
+
+            {% if not editing %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <button type="button" id="add-step"
+                        class="text-white cursor-pointer mx-auto text-center bg-green-800 border border-gray-200 hover:bg-green-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    >
+                        +
+                    </button>
+
+
+                    <button type="button" id="remove-step"
+                        class="text-white cursor-pointer mx-auto text-center bg-red-800 border border-gray-200 hover:bg-red-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    >
+                        -
+                    </button>
+                </div>
+            {% endif %}
+
+            <div>
+                <button type="submit"
+                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    {% if editing %}
+                        Salvar
+                    {% else %}
+                        Adicionar tudo
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+
     <!-- Lista de etapas do processo -->
     <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
         <div class="flex justify-between">
             <h1 class="p-2">Etapas do processo: <b>{{ process.name }}</b></h1>
 
-            <button onclick="document.getElementById('form-div').scrollIntoView({ behavior: 'smooth' })"
-                class="text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+            <button type="button"
+                class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
             >
                 Adicionar novas estapas
             </button>
@@ -35,7 +117,7 @@
                         <td class="px-2 py-1">
                             <div class="flex flex-wrap justify-center items-center gap-2">
                                 <a href="{% url 'update-step' process.id step.id %}"
-                                    class="text-white bg-green-700 border border-gray-400 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
+                                    class="toggle-button text-white bg-green-700 border border-gray-400 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
                                 >
                                     Editar
                                 </a>
@@ -58,69 +140,9 @@
             </tbody>
         </table>
     </div>
-    
-    <!-- Form para adicionar novas etapas -->
-    <div id="form-div" class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-        <h1 class="text-center font-semibold">Adicionar novas etapas</h1>
-
-        <form method="POST"
-            class="flex flex-col items-center gap-2 text-sm"
-        >
-            {% csrf_token %}
-            
-            <div id="steps-container" data-next-order="{{ next_order }}" class="">
-                <div class="step w-full grid grid-cols-1 md:grid-cols-10 gap-2 font-semibold space-y-10">
-                    <div class="md:col-span-1 flex items-center justify-center">
-                        <span class="step-number bg-gray-200 rounded-md shadow-md border border-gray-400 px-4 py-2">
-                            Etapa: {{ next_order }}
-                        </span>
-                    </div>
-
-                    <div class="md:col-span-6">
-                        {{ form.description.label_tag }}
-                        {{ form.description }}
-                        {{ form.description.errors }}
-                    </div>
-
-                    <div class="md:col-span-3">
-                        {{ form.department_involved.label_tag }}
-                        {{ form.department_involved }}
-                        {{ form.department_involved.errors }}
-
-                        {{ form.external_department.label_tag }}
-                        {{ form.external_department }}
-                        {{ form.external_department.errors }}
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                <button type="button" id="add-step"
-                    class="text-white cursor-pointer mx-auto text-center bg-green-800 border border-gray-200 hover:bg-green-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                >
-                    +
-                </button>
-
-
-                <button type="button" id="remove-step"
-                    class="text-white cursor-pointer mx-auto text-center bg-red-800 border border-gray-200 hover:bg-red-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                >
-                    -
-                </button>
-            </div>
-
-            <div>
-                <button type="submit"
-                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                >
-                    Adicionar tudo
-                </button>
-            </div>
-        </form>
-    </div>
 </div>
 <script>
-    // elementos principais
+    // Função que controla a inserção de várias etapas
     const container = document.getElementById("steps-container");
     const addButton = document.getElementById("add-step");
     const removeButton = document.getElementById("remove-step");
@@ -190,5 +212,52 @@
     });
 
     updateStepName(); // inicia alterando os indices
+
+
+    // Efeito de drop no form
+    const toggleButtons = document.querySelectorAll(".toggle-button");
+    const formStep = document.querySelector(".form-step");
+
+    if (formStep) {
+        toggleButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                formStep.classList.toggle("max-h-0");
+                formStep.classList.toggle("opacity-0");
+                formStep.classList.toggle("-translate-y-2");
+                formStep.classList.toggle("pointer-events-none");
+
+                formStep.classList.toggle("max-h-[500px]");
+                formStep.classList.toggle("opacity-100");
+                formStep.classList.toggle("translate-y-0");
+
+            });
+
+        });
+
+        const editing = formStep.dataset.editing === "true";
+
+        if (editing) {
+            formStep.classList.remove("max-h-[500px]");
+            formStep.classList.remove("opacity-100");
+            formStep.classList.remove("translate-y-0");
+
+            formStep.classList.add("max-h-0");
+            formStep.classList.add("opacity-0");
+            formStep.classList.add("-translate-y-2");
+
+            requestAnimationFrame(() => {
+                formStep.classList.remove("max-h-0");
+                formStep.classList.remove("opacity-0");
+                formStep.classList.remove("-translate-y-2");
+
+                formStep.classList.add("max-h-[500px]");
+                formStep.classList.add("opacity-100");
+                formStep.classList.add("translate-y-0");
+
+            });
+        }
+    }
 </script>
 {% endblock %}
