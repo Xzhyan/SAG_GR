@@ -146,73 +146,76 @@
     const container = document.getElementById("steps-container");
     const addButton = document.getElementById("add-step");
     const removeButton = document.getElementById("remove-step");
-    const initialOrder = Number(container.dataset.nextOrder);
+    
 
-    // função para reorganizar as etapas
-    function updateStepName() {
-        const steps = container.querySelectorAll(".step");
+    if (container && addButton && removeButton) {
+        const initialOrder = Number(container.dataset.nextOrder);
 
-        steps.forEach((step, index) => {
-            step.dataset.step = index; // guarda o indice na propria div
+        // função para reorganizar as etapas
+        function updateStepName() {
+            const steps = container.querySelectorAll(".step");
 
-            // pega os campos
-            const description = step.querySelector(
-                '[name$="description"]'
-            );
+            steps.forEach((step, index) => {
+                step.dataset.step = index; // guarda o indice na propria div
 
-            const department = step.querySelector(
-                '[name$="department_involved"]'
-            );
+                // pega os campos
+                const description = step.querySelector(
+                    '[name$="description"]'
+                );
 
-            const externalDepartment = step.querySelector(
-                '[name$="external_department"]'
-            );
-            
-            // Proximo numero da ordem de etapas
-            const stepNumber = step.querySelector(".step-number");
-            stepNumber.textContent = `Etapa: ${initialOrder + index}`;
+                const department = step.querySelector(
+                    '[name$="department_involved"]'
+                );
 
-            // Altera os nomes
-            description.name = `step_${index}_description`;
-            department.name = `step_${index}_department_involved`;
-            externalDepartment.name = `step_${index}_external_department`;
-        });
-    }
+                const externalDepartment = step.querySelector(
+                    '[name$="external_department"]'
+                );
+                
+                // Proximo numero da ordem de etapas
+                const stepNumber = step.querySelector(".step-number");
+                stepNumber.textContent = `Etapa: ${initialOrder + index}`;
 
-    // Botão para adicionar
-    addButton.addEventListener("click", function() {
-        const firstStep = container.querySelector(".step"); // pega a primeira etapa como modelo
-
-        const newStep = firstStep.cloneNode(true); // faz a cópia
-
-        // limpa os campos da cópia
-        newStep.querySelectorAll("input, textarea, select").forEach(field => {
-            field.value = "";
-        });
-
-        container.appendChild(newStep); // adiciona a nova etapa
-        
-        updateStepName(); // reorganiza todas as etapas
-    });
-
-    // Botão para remover
-    removeButton.addEventListener("click", function() {
-        const steps = container.querySelectorAll(".step"); // pega todas as etapas
-
-        // para evitar que o form fique sem etapa
-        if (steps.length <=1) {
-            return;
+                // Altera os nomes
+                description.name = `step_${index}_description`;
+                department.name = `step_${index}_department_involved`;
+                externalDepartment.name = `step_${index}_external_department`;
+            });
         }
 
-        // obtem a ultima step e remove
-        const lastStep = steps[steps.length - 1];
-        lastStep.remove();
+        // Botão para adicionar
+        addButton.addEventListener("click", function() {
+            const firstStep = container.querySelector(".step"); // pega a primeira etapa como modelo
 
-        updateStepName(); // reorganiza novamente
-    });
+            const newStep = firstStep.cloneNode(true); // faz a cópia
 
-    updateStepName(); // inicia alterando os indices
+            // limpa os campos da cópia
+            newStep.querySelectorAll("input, textarea, select").forEach(field => {
+                field.value = "";
+            });
 
+            container.appendChild(newStep); // adiciona a nova etapa
+            
+            updateStepName(); // reorganiza todas as etapas
+        });
+
+        // Botão para remover
+        removeButton.addEventListener("click", function() {
+            const steps = container.querySelectorAll(".step"); // pega todas as etapas
+
+            // para evitar que o form fique sem etapa
+            if (steps.length <=1) {
+                return;
+            }
+
+            // obtem a ultima step e remove
+            const lastStep = steps[steps.length - 1];
+            lastStep.remove();
+
+            updateStepName(); // reorganiza novamente
+        });
+
+        updateStepName(); // inicia alterando os indices
+    }
 
     // Efeito de drop no form
     const toggleButtons = document.querySelectorAll(".toggle-button");
