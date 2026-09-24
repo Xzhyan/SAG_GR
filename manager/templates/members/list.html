@@ -4,9 +4,9 @@
 <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-2 mt-2">
     <!-- Lista dos membros -->
     <div class="md:col-span-3 flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
-        <h1 class="font-semibold">Lista de membros</h1>
+        <h1 class="font-semibold">Membros da Seção</h1>
 
-        <table class="w-full table-fixed text-center">
+        <table class="w-full table-fixed text-center text-sm">
             <thead>
                 <tr class="bg-gray-700 text-sm text-gray-200">
                     <th class="font-semibold p-1">Nome</th>
@@ -18,7 +18,7 @@
             <tbody class="bg-gray-500">
                 {% for member in members %}
                     <tr class="border-b border-gray-700 hover:bg-gray-400 transition">
-                        <td class="px-2 py-1 break-words">{{ member.name }}</td>
+                        <td class="px-2 py-1 break-words">{{ member.role }} {{ member.name }}</td>
                         <td class="px-2 py-1 break-words">{{ member.function }}</td>
                         <td class="px-2 py-1">
                             <div class="flex flex-wrap items-center justify-center gap-2">
@@ -54,7 +54,7 @@
                 </a>
             {% else %}
                 <h2 class="font-semibold">
-                    Adicionar membro
+                    Adicionar novo membro
                 </h2>
             {% endif %}
         </div>

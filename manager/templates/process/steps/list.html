@@ -87,7 +87,7 @@
     <!-- Lista de etapas do processo -->
     <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
         <div class="flex justify-between">
-            <h1 class="p-2">Etapas do processo: <b>{{ process.name }}</b></h1>
+            <h1 class="p-2"><i>(Passo-a-passo)</i> Etapas do processo: <b class="font-semibold">{{ process.name }}</b></h1>
 
             <button type="button"
                 class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
@@ -97,6 +97,14 @@
         </div>
 
         <table class="w-full table-fixed text-center text-sm">
+            <colgroup>
+                <col class="w-[5%]">
+                <col class="w-[40%]">
+                <col class="w-[20%]">
+                <col class="w-[20%]">
+                <col class="w-[15%]">
+            </colgroup>
+        
             <thead>
                 <tr class="bg-gray-700 text-sm text-gray-200">
                     <th class="font-semibold p-1">Etapa</th>

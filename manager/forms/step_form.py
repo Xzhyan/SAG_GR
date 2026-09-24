@@ -14,8 +14,8 @@ class StepForm(forms.ModelForm):
         ]
 
         labels = {
-            'description': "Descrição da etapa",
-            'department_involved': "Seção/Departamento envolvido",
+            'description': "Descrição",
+            'department_involved': "Seção interna envolvido",
             'external_department': "Organização externa envolvida"
         }
 
@@ -23,7 +23,7 @@ class StepForm(forms.ModelForm):
             'description': forms.Textarea(
                 attrs={
                     'class': "w-full h-28 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-                    'placeholder': "descreva como essa etapa é feita... ex: o documento tal é enviado para tal lugar..."
+                    'placeholder': "descreva os detalhes dessa etapa. ex: O novo Plano de Gestão da 15ª Bda Inf Mec é análisado para posteriormente...."
                 }
             ),
 
@@ -36,7 +36,7 @@ class StepForm(forms.ModelForm):
             'external_department': forms.TextInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-                    'placeholder': "nome de organização ou OM externa envolvida"
+                    'placeholder': "nome da organização ou OM externa envolvida"
                 }
             )
         }
@@ -44,7 +44,7 @@ class StepForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['department_involved'].empty_label = "selecione uma seção/departamento envolvido"
+        self.fields['department_involved'].empty_label = "nenhuma seção envolvida"
 
 
 
@@ -61,8 +61,8 @@ class UpdateStepForm(forms.ModelForm):
         ]
 
         labels = {
-            'description': "Descrição da etapa",
-            'department_involved': "Seção/Departamento envolvido",
+            'description': "Descrição",
+            'department_involved': "Seção interna envolvido",
             'external_department': "Organização externa envolvida"
         }
 
@@ -76,7 +76,7 @@ class UpdateStepForm(forms.ModelForm):
             'description': forms.Textarea(
                 attrs={
                     'class': "w-full h-28 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-                    'placeholder': "descreva como essa etapa é feita... ex: o documento tal é enviado para tal lugar..."
+                    'placeholder': "descreva os detalhes dessa etapa. ex: O novo Plano de Gestão da 15ª Bda Inf Mec é análisado para posteriormente...."
                 }
             ),
 
@@ -89,7 +89,7 @@ class UpdateStepForm(forms.ModelForm):
             'external_department': forms.TextInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-                    'placeholder': "nome de organização ou OM externa envolvida"
+                    'placeholder': "nome da organização ou OM externa envolvida"
                 }
             )
         }
@@ -99,4 +99,4 @@ class UpdateStepForm(forms.ModelForm):
 
         self.fields['order'].disabled = True
 
-        self.fields['department_involved'].empty_label = "selecione uma seção/departamento envolvido"
+        self.fields['department_involved'].empty_label = "nenhuma seção envolvida"
