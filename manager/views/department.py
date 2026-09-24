@@ -82,3 +82,24 @@ def department(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'manager/department.html', context)
+
+
+def full_vision(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela de visão geral da seção/departamento selecionado"""
+
+    department = get_object_or_404(Department, pk=id)
+
+    processes = Process.objects.filter(department=department)
+
+    members = Member.objects.filter(department=department)
+
+
+    context = {
+        'department': department,
+        'processes': processes,
+        'process_count': len(processes),
+        'members': members,
+        'members_count': len(members),
+    }
+
+    return render(request, 'manager/full_vision.html', context)

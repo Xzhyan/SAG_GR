@@ -6,6 +6,7 @@ from .views import general, department, member, process, step
 urlpatterns = [
     path('', general.general_vision, name='general-vision'),
     path('department/', department.department, name='department'),
+    path('department/full/<int:id>/', department.full_vision, name='full-vision'),
 
     # Membros
     path('members/list/', member.list_member, name='list-member'),
