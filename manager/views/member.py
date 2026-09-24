@@ -37,7 +37,11 @@ def list_member(request: HttpRequest) -> HttpResponse:
                 model_name=Member.__name__,
                 object_id=member.id,
                 changes={
-                    'member_name': member.name
+                    'name': member.name,
+                    'department': str(member.department),
+                    'role': str(member.role),
+                    'function': str(member.function),
+                    'is_active': str(member.is_active)
                 }
             )
 
@@ -67,7 +71,7 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
     if not request.user.has_perm('manager.change_member'):
         raise PermissionDenied()
 
-    member = get_object_or_404(Member, id=id)
+    member = get_object_or_404(Member, id=id, department__manager=request.user)
 
     if request.method == 'POST':
         form = MemberForm(request.POST, instance=member)
@@ -98,12 +102,16 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
     else:
         form = MemberForm(instance=member)
 
+    members = Member.objects.filter(department__manager=request.user)
+
     context = {
         'form': form,
-        'member': member
+        'member': member,
+        'members': members,
+        'editing': True
     }
 
-    return render(request, 'members/update.html', context)
+    return render(request, 'members/list.html', context)
 
 
 @login_required
@@ -121,7 +129,11 @@ def delete_member(request: HttpRequest, id: int) -> HttpResponse:
         model_name=Member.__name__,
         object_id=member.id,
         changes={
-            'member_name': member.name
+            'name': member.name,
+            'department': str(member.department),
+            'role': str(member.role),
+            'function': str(member.function),
+            'is_active': str(member.is_active)
         }
     )
 

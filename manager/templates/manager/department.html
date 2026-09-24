@@ -4,29 +4,61 @@
 <div class="w-full flex flex-col mt-2 gap-2">
     <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-2">
         <!-- Departamento -->
-        <div class="flex flex-col gap-2 md:col-span-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+        <div class="department flex flex-col gap-2 md:col-span-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
             <div class="flex items-center justify-between">
                 <h1 class="font-semibold">Seção/Departamento</h1>
-                
-                <a href="{% url 'update-department' %}"
-                    class="w-28 text-center bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+
+                <button type="button"
+                    class="toggle-button w-28 text-center bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
                 >
                     Gerenciar
-                </a>
+                </button>
             </div>
 
             <div class="flex flex-col gap-2 text-sm">
-                <span class="bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
-                    {{ department.name }}
-                </span>
+                {% if department %}
+                    <span class="bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        {{ department.name }}
+                    </span>
 
-                <span class="bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
-                    {{ department.description }}
-                </span>
+                    <span class="bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        {{ department.description }}
+                    </span>
+                {% else %}
+                    <span class="bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                        Usuário sem Seção/Departamento
+                    </span>
+                {% endif %}
             </div>
         </div>
-        
 
+        <!-- Form de editar departamento -->
+        <div class="form-update hidden flex flex-col gap-2 md:col-span-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+            <div class="flex items-center justify-between">
+                <h1 class="font-semibold">Editando Seção/Departamento</h1>
+
+                <button type="button"
+                    class="toggle-button w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+                >
+                    Cancelar
+                </button>
+            </div>
+            
+            <form method="POST"
+                class="flex flex-col gap-2 text-sm"
+            >
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit"
+                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Salvar
+                </button>
+            </form>
+        </div>
+        
         <!-- Lista de membros -->
         <div class="flex flex-col gap-2 md:col-span-3 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
             <div class="flex items-center justify-between">
@@ -68,6 +100,10 @@
         <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
             <div class="flex items-center justify-between">
                 <h1 class="font-semibold">Lista de processos</h1>
+
+                <input type="search" placeholder="procurar processo..." id="search"
+                    class="w-full max-w-sm p-2 bg-gray-200 rounded-md border border-gray-400 outline-none"
+                >
                 
                 <a href="{% url 'list-process' %}"
                     class="w-28 text-center bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
@@ -77,7 +113,7 @@
             </div>
 
             <div>
-                <table class="w-full table-fixed text-center text-sm">
+                <table id="table" class="w-full table-fixed text-center text-sm">
                     <colgroup>
                         <col class="w-52">
                         <col class="w-52">
@@ -106,4 +142,16 @@
         </div>
     </div>
 </div>
+<script>
+    const toggleButtons = document.querySelectorAll(".toggle-button");
+    const formUpdate = document.querySelector(".form-update");
+    const department = document.querySelector(".department");
+
+    toggleButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            department.classList.toggle("hidden");
+            formUpdate.classList.toggle("hidden");
+        });
+    });
+</script>
 {% endblock %}

@@ -234,7 +234,7 @@ class ProcessStep(TimeStampedModel, models.Model):
             )
         ]
 
-    def __str__(self) -> int:
+    def __str__(self) -> str:
         return str(self.order)
 
 

@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+# models
+from .models import Risk
+
+admin.site.register(Risk)

@@ -10,7 +10,7 @@ from django.core.exceptions import PermissionDenied
 from ..models import Process, ProcessStep, AuditLog
 
 # forms
-from ..forms.step_form import StepForm
+from ..forms.step_form import StepForm, UpdateStepForm
 
 
 @login_required
@@ -21,12 +21,6 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
         raise PermissionDenied()
 
     process = get_object_or_404(Process, pk=id)
-    
-    steps = ProcessStep.objects.filter(process=process).order_by('order')
-
-    # step order
-    last_step = steps.last()
-    next_order = last_step.order + 1 if last_step else 1
 
     if request.method == 'POST':
         index: int = 0
@@ -70,7 +64,7 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
                 )
 
             else:
-                messages.error(request, f"Erro ao criar etapa {index + 1}!")
+                messages.error(request, f"Erro ao criar etapa {index + 1}: {form.errors}!")
 
             index += 1 # segue a ordem númerica do indice/etapas
 
@@ -81,6 +75,12 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
 
     else:
         form = StepForm()
+
+    steps = ProcessStep.objects.filter(process=process).order_by('order')
+
+    # step order
+    last_step = steps.last()
+    next_order = last_step.order + 1 if last_step else 1
 
     context = {
         'form': form,
@@ -103,7 +103,7 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
     step = get_object_or_404(ProcessStep, id=step_id)
 
     if request.method == 'POST':
-        form = StepForm(request.POST, instance=step)
+        form = UpdateStepForm(request.POST, instance=step)
 
         if form.is_valid():
             step = form.save()
@@ -129,15 +129,24 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
             messages.error(request, "Erro ao atualizar a etapa!")
 
     else:
-        form = StepForm(instance=step)
+        form = UpdateStepForm(instance=step)
+
+    steps = ProcessStep.objects.filter(process=process).order_by('order')
+
+    # step order
+    last_step = steps.last()
+    next_order = last_step.order + 1 if last_step else 1
 
     context = {
         'form': form,
         'process': process,
-        'step': step
+        'step': step,
+        'steps': steps,
+        'next_order': next_order,
+        'editing': True,
     }
 
-    return render(request, 'process/steps/update.html', context)
+    return render(request, 'process/steps/list.html', context)
 
 
 @login_required

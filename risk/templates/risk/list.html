@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="w-full flex flex-col mt-2 gap-2">
+    <!-- Lista de processos -->
+    <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+        <div class="flex justify-between">
+            <h1 class="font-semibold p-2">Lista de Riscos</h1>
+
+            <input type="search" placeholder="procurar processo..." id="search"
+                class="w-full max-w-sm p-2 bg-gray-200 rounded-md border border-gray-400 outline-none"
+            >
+
+            <button type="button"
+                onclick="document.getElementById('form-div').scrollIntoView({ behavior: 'smooth' })"
+                class="text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+            >
+                Adicionar novo risco
+            </button>
+        </div>
+
+        <table id="table" class="w-full table-fixed text-center text-sm">
+            <colgroup>
+                <col class="w-24">
+                <col>
+                <col class="w-96">
+                <col class="w-40">
+                <col>
+            </colgroup>
+
+            <thead>
+                <tr class="bg-gray-700 text-sm text-gray-200">
+                    <th class="font-semibold p-1">Nr. Risco</th>
+                    <th class="font-semibold p-1">Processo afetado</th>
+                    <th class="font-semibold p-1">Descrição</th>
+                    <th class="font-semibold p-1">Nível do risco</th>
+                    <th class="font-semibold p-1">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody class="bg-gray-500">
+                {% for risk in risks %}
+                    <tr class="border-b border-gray-700 hover:bg-gray-400 transition">
+                        <td class="px-2 py-1 break-words">{{ risk.order }}</td>
+                        <td class="px-2 py-1 break-words">{{ risk.process }}</td>
+                        <td class="px-2 py-1 break-words">{{ risk.description }}</td>
+                        <td class="px-2 py-1 break-words">{{ risk.get_level_display }}</td>
+                        <td class="px-2 py-1">
+                            <div class="flex flex-wrap justify-center items-center gap-2">
+                                <a href="{% url 'update-risk' risk.id %}"
+                                    class="text-white bg-green-700 border border-gray-400 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
+                                >
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'delete-risk' risk.id %}"
+                                    class="text-white bg-red-700 border border-gray-400 hover:bg-red-600 transition p-2 rounded-md shadow-md font-semibold"
+                                >
+                                    Deletar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-2 py-1 text-center">
+                            Nenhum risco cadastrado.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Form para adicionar novo processo -->
+    <div id="form-div" class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <h1 class="text-center font-semibold">Adicionar novo risco</h1>
+
+        <form method="POST"
+            class="flex flex-col items-center gap-2 text-sm"
+        >
+            {% csrf_token %}
+
+            <div class="w-full grid grid-cols-1 md:grid-cols-8 gap-2 font-semibold">
+                <div class="md:col-span-2">
+                    {{ form.process.label_tag }}
+                    {{ form.process }}
+                    {{ form.process.errors }}
+                </div>
+
+                <div class="md:col-span-4">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
+
+                <div class="md:col-span-2">
+                    {{ form.level.label_tag }}
+                    {{ form.level }}
+                    {{ form.level.errors }}
+                </div>
+            </div>
+
+            <div>
+                <button type="submit"
+                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Adicionar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

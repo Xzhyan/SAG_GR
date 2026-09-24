@@ -23,37 +23,23 @@ from ..forms.department_form import DepartmentForm
 def department(request: HttpRequest) -> HttpResponse:
     """Tela das seções e departamentos"""
 
-    if not request.user.has_perm('manager.view_department'):
+    # permissões
+    perm_list: list = [
+        'manager.view_department',
+        'manager.view_updatedepartment'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
-    department = get_object_or_404(Department, manager=request.user)
+    try: # verifica se o usuário tem departamento vinculado
+        department = Department.objects.get(manager=request.user)
 
-    members = Member.objects.filter(
-        department=department
-    )
+    except Department.DoesNotExist:
+        messages.info(request, "Seu usuário não esta vinculado a uma Seção/Departamento")
+        return redirect('user-login')
 
-    processes = Process.objects.filter(
-        department=department
-    )
-
-    context = {
-        'department': department,
-        'members': members,
-        'processes': processes
-    }
-
-    return render(request, 'manager/department.html', context)
-
-
-@login_required
-def update_department(request: HttpRequest) -> HttpResponse:
-    """Tela de editar o departamento"""
-
-    if not request.user.has_perm('manager.change_department'):
-        raise PermissionDenied()
-
-    department = get_object_or_404(Department, manager_id=request.user)
-
+    # tratamento do form de atualizar seção
     if request.method == 'POST':
         form = DepartmentForm(request.POST, instance=department)
 
@@ -80,10 +66,19 @@ def update_department(request: HttpRequest) -> HttpResponse:
     else:
         form = DepartmentForm(instance=department)
 
+    members = Member.objects.filter(
+        department=department
+    )
+
+    processes = Process.objects.filter(
+        department=department
+    )
+
     context = {
         'form': form,
-        'department': department
+        'department': department,
+        'members': members,
+        'processes': processes
     }
 
-    return render(request, 'manager/update_department.html', context)
-
+    return render(request, 'manager/department.html', context)
