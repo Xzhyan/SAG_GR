@@ -15,6 +15,7 @@
     --color-red-800: oklch(44.4% 0.177 26.899);
     --color-red-900: oklch(39.6% 0.141 25.723);
     --color-yellow-500: oklch(79.5% 0.184 86.047);
+    --color-yellow-600: oklch(68.1% 0.162 75.834);
     --color-green-600: oklch(62.7% 0.194 149.214);
     --color-green-700: oklch(52.7% 0.154 150.069);
     --color-green-800: oklch(44.8% 0.119 151.328);
@@ -64,6 +65,8 @@
     --font-weight-normal: 400;
     --font-weight-semibold: 600;
     --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -271,17 +274,11 @@
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
+  .mt-10 {
+    margin-top: calc(var(--spacing) * 10);
+  }
   .mt-20 {
     margin-top: calc(var(--spacing) * 20);
-  }
-  .ml-1 {
-    margin-left: var(--spacing);
-  }
-  .ml-2 {
-    margin-left: calc(var(--spacing) * 2);
-  }
-  .ml-10 {
-    margin-left: calc(var(--spacing) * 10);
   }
   .block {
     display: block;
@@ -297,6 +294,9 @@
   }
   .table {
     display: table;
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
   }
   .h-11 {
     height: calc(var(--spacing) * 11);
@@ -316,6 +316,9 @@
   .min-h-screen {
     min-height: 100vh;
   }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
   .w-8 {
     width: calc(var(--spacing) * 8);
   }
@@ -325,32 +328,17 @@
   .w-28 {
     width: calc(var(--spacing) * 28);
   }
-  .w-32 {
-    width: calc(var(--spacing) * 32);
-  }
   .w-40 {
     width: calc(var(--spacing) * 40);
   }
   .w-42 {
     width: calc(var(--spacing) * 42);
   }
-  .w-46 {
-    width: calc(var(--spacing) * 46);
-  }
-  .w-52 {
-    width: calc(var(--spacing) * 52);
-  }
   .w-96 {
     width: calc(var(--spacing) * 96);
   }
-  .w-98 {
-    width: calc(var(--spacing) * 98);
-  }
   .w-\[5\%\] {
     width: 5%;
-  }
-  .w-\[10\%\] {
-    width: 10%;
   }
   .w-\[15\%\] {
     width: 15%;
@@ -361,20 +349,8 @@
   .w-\[25\%\] {
     width: 25%;
   }
-  .w-\[30\%\] {
-    width: 30%;
-  }
   .w-\[40\%\] {
     width: 40%;
-  }
-  .w-\[45\%\] {
-    width: 45%;
-  }
-  .w-\[50\%\] {
-    width: 50%;
-  }
-  .w-\[55\%\] {
-    width: 55%;
   }
   .w-\[60\%\] {
     width: 60%;
@@ -384,9 +360,6 @@
   }
   .w-full {
     width: 100%;
-  }
-  .max-w-2xl {
-    max-width: var(--container-2xl);
   }
   .max-w-7xl {
     max-width: var(--container-7xl);
@@ -423,9 +396,6 @@
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
-  .grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .flex-col {
     flex-direction: column;
   }
@@ -453,23 +423,40 @@
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
-  .gap-14 {
-    gap: calc(var(--spacing) * 14);
-  }
-  :where(.space-y-10 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 10) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 10) * calc(1 - var(--tw-space-y-reverse)));
-  }
   .overflow-hidden {
     overflow: hidden;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
   }
   .rounded-md {
     border-radius: var(--radius-md);
   }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
+  }
+  .border-1 {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-3 {
+    border-style: var(--tw-border-style);
+    border-width: 3px;
+  }
+  .border-4 {
+    border-style: var(--tw-border-style);
+    border-width: 4px;
   }
   .border-t {
     border-top-style: var(--tw-border-style);
@@ -497,35 +484,14 @@
   .border-green-600 {
     border-color: var(--color-green-600);
   }
-  .border-red-200 {
-    border-color: var(--color-red-200);
-  }
-  .border-red-500 {
-    border-color: var(--color-red-500);
-  }
   .border-red-600 {
     border-color: var(--color-red-600);
   }
   .border-red-800 {
     border-color: var(--color-red-800);
   }
-  .border-red-900 {
-    border-color: var(--color-red-900);
-  }
-  .border-sky-500 {
-    border-color: var(--color-sky-500);
-  }
-  .border-sky-800 {
-    border-color: var(--color-sky-800);
-  }
-  .border-sky-900 {
-    border-color: var(--color-sky-900);
-  }
-  .border-stone-200 {
-    border-color: var(--color-stone-200);
-  }
-  .bg-blue-600 {
-    background-color: var(--color-blue-600);
+  .border-yellow-600 {
+    border-color: var(--color-yellow-600);
   }
   .bg-blue-700 {
     background-color: var(--color-blue-700);
@@ -539,26 +505,14 @@
   .bg-gray-300 {
     background-color: var(--color-gray-300);
   }
-  .bg-gray-300\/9 {
-    background-color: color-mix(in srgb, oklch(87.2% 0.01 258.338) 9%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-gray-300) 9%, transparent);
-    }
-  }
   .bg-gray-400 {
     background-color: var(--color-gray-400);
   }
   .bg-gray-500 {
     background-color: var(--color-gray-500);
   }
-  .bg-gray-600 {
-    background-color: var(--color-gray-600);
-  }
   .bg-gray-700 {
     background-color: var(--color-gray-700);
-  }
-  .bg-gray-900 {
-    background-color: var(--color-gray-900);
   }
   .bg-gray-950 {
     background-color: var(--color-gray-950);
@@ -569,30 +523,6 @@
   .bg-green-800 {
     background-color: var(--color-green-800);
   }
-  .bg-red-300 {
-    background-color: var(--color-red-300);
-  }
-  .bg-red-300\/8 {
-    background-color: color-mix(in srgb, oklch(80.8% 0.114 19.571) 8%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-300) 8%, transparent);
-    }
-  }
-  .bg-red-300\/90 {
-    background-color: color-mix(in srgb, oklch(80.8% 0.114 19.571) 90%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-300) 90%, transparent);
-    }
-  }
-  .bg-red-300\/100 {
-    background-color: var(--color-red-300);
-  }
-  .bg-red-300\/900 {
-    background-color: color-mix(in srgb, oklch(80.8% 0.114 19.571) 900%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-300) 900%, transparent);
-    }
-  }
   .bg-red-600 {
     background-color: var(--color-red-600);
   }
@@ -602,86 +532,11 @@
   .bg-red-800 {
     background-color: var(--color-red-800);
   }
-  .bg-red-800\/50 {
-    background-color: color-mix(in srgb, oklch(44.4% 0.177 26.899) 50%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-800) 50%, transparent);
-    }
-  }
-  .bg-red-800\/90 {
-    background-color: color-mix(in srgb, oklch(44.4% 0.177 26.899) 90%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-800) 90%, transparent);
-    }
-  }
-  .bg-red-900 {
-    background-color: var(--color-red-900);
-  }
-  .bg-red-900\/90 {
-    background-color: color-mix(in srgb, oklch(39.6% 0.141 25.723) 90%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-900) 90%, transparent);
-    }
-  }
-  .bg-red-900\/900 {
-    background-color: color-mix(in srgb, oklch(39.6% 0.141 25.723) 900%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-900) 900%, transparent);
-    }
-  }
-  .bg-sky-300 {
-    background-color: var(--color-sky-300);
-  }
-  .bg-sky-300\/1 {
-    background-color: color-mix(in srgb, oklch(82.8% 0.111 230.318) 1%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-sky-300) 1%, transparent);
-    }
-  }
-  .bg-sky-300\/5 {
-    background-color: color-mix(in srgb, oklch(82.8% 0.111 230.318) 5%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-sky-300) 5%, transparent);
-    }
-  }
-  .bg-sky-300\/8 {
-    background-color: color-mix(in srgb, oklch(82.8% 0.111 230.318) 8%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-sky-300) 8%, transparent);
-    }
-  }
-  .bg-sky-300\/9 {
-    background-color: color-mix(in srgb, oklch(82.8% 0.111 230.318) 9%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-sky-300) 9%, transparent);
-    }
-  }
-  .bg-sky-300\/10 {
-    background-color: color-mix(in srgb, oklch(82.8% 0.111 230.318) 10%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-sky-300) 10%, transparent);
-    }
-  }
-  .bg-sky-400 {
-    background-color: var(--color-sky-400);
-  }
-  .bg-sky-600 {
-    background-color: var(--color-sky-600);
-  }
   .bg-sky-900 {
     background-color: var(--color-sky-900);
   }
   .bg-sky-950 {
     background-color: var(--color-sky-950);
-  }
-  .bg-stone-200 {
-    background-color: var(--color-stone-200);
-  }
-  .bg-stone-500 {
-    background-color: var(--color-stone-500);
-  }
-  .bg-stone-600 {
-    background-color: var(--color-stone-600);
   }
   .p-0 {
     padding: 0px;
@@ -716,29 +571,19 @@
   .text-justify {
     text-align: justify;
   }
-  .text-2xl {
-    font-size: var(--text-2xl);
-    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
   }
   .text-4xl {
     font-size: var(--text-4xl);
     line-height: var(--tw-leading, var(--text-4xl--line-height));
   }
-  .text-6xl {
-    font-size: var(--text-6xl);
-    line-height: var(--tw-leading, var(--text-6xl--line-height));
-  }
-  .text-lg {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
-  }
   .text-sm {
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
-  }
-  .text-xl {
-    font-size: var(--text-xl);
-    line-height: var(--tw-leading, var(--text-xl--line-height));
   }
   .font-normal {
     --tw-font-weight: var(--font-weight-normal);
@@ -754,23 +599,8 @@
   .text-blue-600 {
     color: var(--color-blue-600);
   }
-  .text-blue-900 {
-    color: var(--color-blue-900);
-  }
   .text-gray-200 {
     color: var(--color-gray-200);
-  }
-  .text-gray-500 {
-    color: var(--color-gray-500);
-  }
-  .text-gray-600 {
-    color: var(--color-gray-600);
-  }
-  .text-gray-700 {
-    color: var(--color-gray-700);
-  }
-  .text-gray-800 {
-    color: var(--color-gray-800);
   }
   .text-green-600 {
     color: var(--color-green-600);
@@ -783,12 +613,6 @@
   }
   .text-yellow-500 {
     color: var(--color-yellow-500);
-  }
-  .uppercase {
-    text-transform: uppercase;
-  }
-  .italic {
-    font-style: italic;
   }
   .underline {
     text-decoration-line: underline;
@@ -830,9 +654,6 @@
     outline-style: none;
   }
   @media (hover: hover) {
-    .hover\:bg-blue-500:hover {
-      background-color: var(--color-blue-500);
-    }
     .hover\:bg-blue-600:hover {
       background-color: var(--color-blue-600);
     }
@@ -863,14 +684,8 @@
     .hover\:bg-red-700:hover {
       background-color: var(--color-red-700);
     }
-    .hover\:bg-sky-500:hover {
-      background-color: var(--color-sky-500);
-    }
     .hover\:bg-sky-800:hover {
       background-color: var(--color-sky-800);
-    }
-    .hover\:bg-stone-500:hover {
-      background-color: var(--color-stone-500);
     }
   }
   @media (width >= 48rem) {
@@ -898,6 +713,9 @@
     .md\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+    .md\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
     .md\:grid-cols-5 {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
@@ -923,11 +741,6 @@
   initial-value: 0;
 }
 @property --tw-translate-z {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-space-y-reverse {
   syntax: "*";
   inherits: false;
   initial-value: 0;
@@ -1025,7 +838,6 @@
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
-      --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-font-weight: initial;
       --tw-shadow: 0 0 #0000;
