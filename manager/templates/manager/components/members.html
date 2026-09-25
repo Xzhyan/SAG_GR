@@ -1,0 +1,18 @@
+<div class="bg-gray-300 border-3 border-yellow-600 rounded-md shadow-md p-2">
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Função</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in members %}
+                <tr>
+                    <td>{{ member.name }}</td>
+                    <td>{{ member.function }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

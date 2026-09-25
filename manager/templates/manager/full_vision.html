@@ -5,122 +5,186 @@
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 
         <!-- Seção -->
-        <div class="grid grid-cols-1 gap-2 md:grid-cols-6 border-4 border-blue-600 p-2 rounded-xl shadow-md">
-            <div class="flex items-center justify-center md:col-span-1">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    width="60"
-                    height="60"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
+        <div class="flex flex-col gap-2">
+            <div class="flex flex-col items-center justify-center gap-2 border-3 border-blue-600 p-2 rounded-xl shadow-md">
+                <div class="flex items-center justify-center md:col-span-1">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="60"
+                        height="60"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
 
-                    <rect x="9" y="3" width="6" height="4" rx="1"/>
+                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                        
+                        <rect x="3" y="17" width="6" height="4" rx="1"/>
+                        <rect x="15" y="17" width="6" height="4" rx="1"/>
+
+                        <path d="M12 7v5"/>
+                        <path d="M6 17v-3h12v3"/>
+                        <path d="M12 12v2"/>
+                    </svg>
+                </div>
+
+                <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
+                    <span class="font-semibold">{{ department.name }}</span>
                     
-                    <rect x="3" y="17" width="6" height="4" rx="1"/>
-                    <rect x="15" y="17" width="6" height="4" rx="1"/>
-
-                    <path d="M12 7v5"/>
-                    <path d="M6 17v-3h12v3"/>
-                    <path d="M12 12v2"/>
-                </svg>
+                    <p class="text-sm">{{ department.description }}</p>
+                </div>
             </div>
 
-            <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
-                <span class="font-semibold">{{ department.name }}</span>
-                
-                <p class="text-sm">{{ department.description }}</p>
+            <div class="flex flex-col gap-2 border-3 border-blue-600 hover:bg-gray-300 cursor-pointer p-2 rounded-xl shadow-md">
+                <span>Usuário gestor: <b class="font-semibold">{{ department.manager }}</b></span>
             </div>
+
+            <button class="border-3 border-blue-600 bg-blue-500 hover:bg-blue-400 font-semibold cursor-pointer p-2 rounded-xl shadow-md">
+                Detalhado
+            </button>
         </div>
 
         <!-- Processos -->
-        <div class="grid grid-cols-1 gap-2 md:grid-cols-6 border-4 border-green-600 p-2 rounded-xl shadow-md">
-            <div class="flex items-center justify-center md:col-span-1">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    width="60"
-                    height="60"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
+        <div class="flex flex-col gap-2">
+            <div class="flex flex-col items-center justify-center gap-2 border-3 border-green-600 p-2 rounded-xl shadow-md">
+                <div class="flex items-center justify-center md:col-span-1">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="60"
+                        height="60"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
 
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <path d="M14 2v6h6"/>
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6"/>
 
-                    <path d="M8 13h5"/>
-                    <path d="M8 17h3"/>
+                        <path d="M8 13h5"/>
+                        <path d="M8 17h3"/>
 
-                    <path d="M12 11h7"/>
-                    <path d="m16 8 3 3-3 3"/>
-                </svg>
+                        <path d="M12 11h7"/>
+                        <path d="m16 8 3 3-3 3"/>
+                    </svg>
+                </div>
+
+                <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
+                    <span>Processos</span>
+                    <span class="text-4xl">{{ process_count }}</span>
+                </div>
             </div>
 
-            <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
-                <span>Processos</span>
-                <span class="text-4xl">{{ process_count }}</span>
+            <div class="flex flex-col gap-2 border-3 border-yellow-600 hover:bg-gray-300 cursor-pointer p-2 rounded-xl shadow-md">
+                <h2 class="text-center text-sm font-semibold">Processos por membro</h2>
+
+                {% for member in count_process_per_member %}
+                    <span>{{ member.role }} {{ member.name }}: <b class="font-semibold">{{ member.process_count }}</b></span>
+                {% endfor %}
             </div>
+
+            <button class="border-3 border-green-600 bg-green-500 hover:bg-green-400 font-semibold cursor-pointer p-2 rounded-xl shadow-md">
+                Detalhado
+            </button>
         </div>
 
         <!-- Membros -->
-        <div class="grid grid-cols-1 gap-2 md:grid-cols-6 border-4 border-yellow-600 p-2 rounded-xl shadow-md">
-            <div class="flex items-center justify-center md:col-span-1">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    width="60"
-                    height="60"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
+        <div class="flex flex-col gap-2">
+            <div class="flex flex-col items-center justify-center gap-2 border-3 border-yellow-600 p-2 rounded-xl shadow-md">
+                <div class="flex items-center justify-center md:col-span-1">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="60"
+                        height="60"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
 
-                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
 
-                    <circle cx="9" cy="10" r="2.5"/>
-                    <path d="M5.5 17a3.5 3.5 0 0 1 7 0"/>
+                        <circle cx="9" cy="10" r="2.5"/>
+                        <path d="M5.5 17a3.5 3.5 0 0 1 7 0"/>
 
-                    <path d="M15" y="9" />
-                    <path d="M15 9h3"/>
-                    <path d="M15 13h3"/>
-                    <path d="M15 17h2"/>
-                </svg>
+                        <path d="M15" y="9" />
+                        <path d="M15 9h3"/>
+                        <path d="M15 13h3"/>
+                        <path d="M15 17h2"/>
+                    </svg>
+                </div>
+
+                <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
+                    <span>Membros</span>
+                    <span class="text-4xl">{{ members_count }}</span>
+                </div>
             </div>
 
-            <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
-                <span>Membros</span>
-                <span class="text-4xl">{{ members_count }}</span>
+            <div class="flex flex-col gap-2 border-3 border-yellow-600 hover:bg-gray-300 cursor-pointer p-2 rounded-xl shadow-md">
+                <h2 class="text-center text-sm font-semibold">Membros por função</h2>
+                
+                {% for item in member_func_counts %}
+                    <span>{{ item.function__name }}: <b class="font-semibold">{{ item.total }}</b></span>
+                {% endfor %}
             </div>
+
+            <button class="border-3 border-yellow-600 bg-yellow-500 font-semibold hover:bg-yellow-400 cursor-pointer p-2 rounded-xl shadow-md">
+                Detalhado
+            </button>
         </div>
 
         <!-- Riscos -->
-        <div class="grid grid-cols-1 gap-2 md:grid-cols-6 border-4 border-red-800 p-2 rounded-xl shadow-md">
-            <div class="flex items-center justify-center md:col-span-1">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    width="60"
-                    height="60"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
+        <div class="flex flex-col gap-2">
+            <div class="flex flex-col items-center justify-center gap-2 border-3 border-red-700 p-2 rounded-xl shadow-md">
+                <div class="flex items-center justify-center md:col-span-1">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="60"
+                        height="60"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
 
-                    <path d="M10.3 3.8L2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.8a2 2 0 0 0-3.4 0z"/>
+                        <path d="M10.3 3.8L2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.8a2 2 0 0 0-3.4 0z"/>
 
-                    <path d="M12 9v4"/>
-                    <path d="M12 17h.01"/>
-                </svg>
+                        <path d="M12 9v4"/>
+                        <path d="M12 17h.01"/>
+                    </svg>
+                </div>
+
+                <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
+                    <span>Riscos</span>
+                    <span class="text-4xl">{{ risks_count }}</span>
+                </div>
             </div>
 
-            <div class="flex flex-col items-center justify-center md:col-span-5 text-center">
-                <span>Riscos</span>
-                <span class="text-4xl">{{ risks_count }}</span>
+            <div class="flex flex-col gap-2 border-3 border-red-700 p-2 rounded-xl shadow-md">
+                <h2 class="text-center text-sm font-semibold">Riscos por nível</h2>
+
+                <span>Muito alto: <b class="font-semibold">{{ risk_levels.very_high }}</b></span>
+                <span>Alto: <b class="font-semibold">{{ risk_levels.high }}</b></span>
+                <span>Médio: <b class="font-semibold">{{ risk_levels.medium }}</b></span>
+                <span>Baixo: <b class="font-semibold">{{ risk_levels.low }}</b></span>
+                <span>Muito baixo: <b class="font-semibold">{{ risk_levels.very_low }}</b></span>
             </div>
+
+            <button class="border-3 border-red-700 bg-red-600 hover:bg-red-500 font-semibold cursor-pointer p-2 rounded-xl shadow-md">
+                Detalhado
+            </button>
         </div>
+    </div>
+
+    <!-- Processos -->
+    <div>
+        {% include 'manager/components/processes.html' %}
+    </div>
+
+    <!-- Membros -->
+    <div>
+        {% include 'manager/components/members.html' %}
     </div>
 </div>
 {% endblock %}
