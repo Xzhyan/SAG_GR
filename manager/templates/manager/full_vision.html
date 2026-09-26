@@ -36,11 +36,11 @@
                 </div>
             </div>
 
-            <div class="flex flex-col gap-2 border-3 border-blue-600 hover:bg-gray-300 cursor-pointer p-2 rounded-xl shadow-md">
+            <div class="flex flex-col gap-2 border-3 border-blue-600 cursor-pointer p-2 rounded-xl shadow-md">
                 <span>Usuário gestor: <b class="font-semibold">{{ department.manager }}</b></span>
             </div>
 
-            <button class="border-3 border-blue-600 bg-blue-500 hover:bg-blue-400 font-semibold cursor-pointer p-2 rounded-xl shadow-md">
+            <button class="border-3 border-blue-600 bg-blue-500 hover:bg-blue-400 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md">
                 Detalhado
             </button>
         </div>
@@ -76,7 +76,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-col gap-2 border-3 border-yellow-600 hover:bg-gray-300 cursor-pointer p-2 rounded-xl shadow-md">
+            <div class="flex flex-col gap-2 border-3 border-green-600 cursor-pointer p-2 rounded-xl shadow-md">
                 <h2 class="text-center text-sm font-semibold">Processos por membro</h2>
 
                 {% for member in count_process_per_member %}
@@ -84,7 +84,7 @@
                 {% endfor %}
             </div>
 
-            <button class="border-3 border-green-600 bg-green-500 hover:bg-green-400 font-semibold cursor-pointer p-2 rounded-xl shadow-md">
+            <button class="border-3 border-green-600 bg-green-500 hover:bg-green-400 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md">
                 Detalhado
             </button>
         </div>
@@ -121,7 +121,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-col gap-2 border-3 border-yellow-600 hover:bg-gray-300 cursor-pointer p-2 rounded-xl shadow-md">
+            <div class="flex flex-col gap-2 border-3 border-yellow-600 cursor-pointer p-2 rounded-xl shadow-md">
                 <h2 class="text-center text-sm font-semibold">Membros por função</h2>
                 
                 {% for item in member_func_counts %}
@@ -129,7 +129,7 @@
                 {% endfor %}
             </div>
 
-            <button class="border-3 border-yellow-600 bg-yellow-500 font-semibold hover:bg-yellow-400 cursor-pointer p-2 rounded-xl shadow-md">
+            <button class="border-3 border-yellow-600 bg-yellow-500 font-semibold hover:bg-yellow-400 transition cursor-pointer p-2 rounded-xl shadow-md">
                 Detalhado
             </button>
         </div>
@@ -171,7 +171,7 @@
                 <span>Muito baixo: <b class="font-semibold">{{ risk_levels.very_low }}</b></span>
             </div>
 
-            <button class="border-3 border-red-700 bg-red-600 hover:bg-red-500 font-semibold cursor-pointer p-2 rounded-xl shadow-md">
+            <button class="border-3 border-red-700 bg-red-600 hover:bg-red-500 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md">
                 Detalhado
             </button>
         </div>
