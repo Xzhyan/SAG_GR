@@ -1,16 +1,26 @@
-<div class="bg-gray-300 border-3 border-yellow-600 rounded-md shadow-md p-2">
-    <table>
+<div class="w-full flex flex-col gap-2 border-3 border-yellow-600 rounded-md shadow-md p-2">
+    <div class="flex items-center justify-between">
+        <h2 class="ml-2 font-semibold">Membros da seção</h2>
+
+        <input type="search" placeholder="procurar membro..." data-table="members-table"
+            class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
+        >
+    </div>
+
+    <table id="members-table" class="w-full table-fixed text-center text-sm">
         <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Função</th>
+            <tr class="bg-gray-700 text-gray-200">
+                <th class="font-semibold p-1">Graduação</th>
+                <th class="font-semibold p-1">Nome</th>
+                <th class="font-semibold p-1">Função</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody class="bg-gray-500">
             {% for member in members %}
-                <tr>
-                    <td>{{ member.name }}</td>
-                    <td>{{ member.function }}</td>
+                <tr class="border-b border-gray-700 hover:bg-gray-400 transition">
+                    <td class="px-2 py-1 break-words">{{ member.role }}</td>
+                    <td class="px-2 py-1 break-words">{{ member.name }}</td>
+                    <td class="px-2 py-1 break-words">{{ member.function }}</td>
                 </tr>
             {% endfor %}
         </tbody>

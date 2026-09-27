@@ -72,8 +72,8 @@
         <div class="flex justify-between">
             <h1 class="font-semibold p-2">Processos da Seção</h1>
 
-            <input type="search" placeholder="procurar processo..." id="search"
-                class="w-full max-w-sm p-2 bg-gray-200 rounded-md border border-gray-400 outline-none"
+            <input type="search" placeholder="procurar processo..." data-table="process-table"
+                class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
             >
 
             <button type="button"
@@ -83,7 +83,7 @@
             </button>
         </div>
 
-        <table id="table" class="w-full table-fixed text-center text-sm">
+        <table id="process-table" class="w-full table-fixed text-center text-sm">
             <colgroup>
                 <col class="w-[20%]">
                 <col class="w-[15%]">
