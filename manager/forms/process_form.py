@@ -36,7 +36,7 @@ class ProcessForm(forms.ModelForm):
             'description': forms.Textarea(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-                    'placeholder': "descreva o processo..."
+                    'placeholder': "descreva brevemente o processo... ex: Mapear todos os processos gerenciais da OM"
                 }
             )
         }
