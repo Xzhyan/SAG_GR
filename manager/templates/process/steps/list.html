@@ -4,7 +4,7 @@
 <div class="w-full flex flex-col mt-2 gap-2">
     <!-- Form para adicionar novas etapas -->
     <div
-        class="form-step flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-hidden transition-all duration-1000 ease-in-out
+        class="form-step flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-y-auto transition-all duration-1000 ease-in-out
             {% if not editing %}
                 max-h-0 opacity-0 -translate-y-2 pointer-events-none p-0
             {% else %}
@@ -86,8 +86,12 @@
 
     <!-- Lista de etapas do processo -->
     <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
-        <div class="flex justify-between">
-            <h1 class="p-2">Etapas do processo: <b>{{ process.name }}</b></h1>
+        <div class="flex items-center justify-between">
+            <h1 class="p-2">Etapas de: <b class="font-semibold">{{ process.name }}</b></h1>
+
+            <input type="search" placeholder="procurar etapa..." data-table="steps-table"
+                class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
+            >
 
             <button type="button"
                 class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
@@ -96,7 +100,15 @@
             </button>
         </div>
 
-        <table class="w-full table-fixed text-center text-sm">
+        <table id="steps-table" class="w-full table-fixed text-center text-sm">
+            <colgroup>
+                <col class="w-[5%]">
+                <col class="w-[40%]">
+                <col class="w-[20%]">
+                <col class="w-[20%]">
+                <col class="w-[15%]">
+            </colgroup>
+        
             <thead>
                 <tr class="bg-gray-700 text-sm text-gray-200">
                     <th class="font-semibold p-1">Etapa</th>

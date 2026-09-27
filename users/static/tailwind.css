@@ -317,9 +317,12 @@
   }
   .w-42 {
     width: calc(var(--spacing) * 42);
+<<<<<<< HEAD
   }
   .w-52 {
     width: calc(var(--spacing) * 52);
+=======
+>>>>>>> check
   }
   .w-96 {
     width: calc(var(--spacing) * 96);

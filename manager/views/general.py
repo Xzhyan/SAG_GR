@@ -6,7 +6,7 @@ from django.http import HttpRequest, HttpResponse
 from django.core.exceptions import PermissionDenied
 
 # models
-from ..models import Organization
+from ..models import Organization, Department
 
 
 @login_required
@@ -18,8 +18,11 @@ def general_vision(request: HttpRequest) -> HttpResponse:
 
     org = get_object_or_404(Organization)
 
+    departments = Department.objects.all()
+
     context = {
         'org': org,
+        'departments': departments
     }
 
     return render(request, 'manager/general_vision.html', context)

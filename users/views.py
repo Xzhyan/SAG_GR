@@ -37,20 +37,3 @@ def user_logout(request: HttpRequest) -> HttpResponse:
     logout(request)
 
     return redirect('user-login')
-
-
-# def user_register(request: HttpRequest) -> HttpResponse:
-#     """Tela de registro de usuário"""
-
-#     if request.method == 'POST':
-#         form = RegisterForm(request, data=request.POST)
-
-#     else:
-#         form = RegisterForm()
-
-#     context = {
-#         'form': form,
-#     }
-
-#     return render(request, 'users/register.html', context)
-    

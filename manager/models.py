@@ -149,8 +149,7 @@ class Member(TimeStampedModel, models.Model):
     """Modelo dos membros"""
 
     name = models.CharField(
-        max_length=150,
-        unique=True
+        max_length=150
     )
 
     department = models.ForeignKey(

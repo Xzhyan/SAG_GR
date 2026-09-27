@@ -14,7 +14,7 @@ class MemberForm(forms.ModelForm):
         ]
 
         labels = {
-            'role': "Graduação/Cargo",
+            'role': "Graduação",
             'name': "Nome",
             'function': "Função"
         }
@@ -49,5 +49,5 @@ class MemberForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['role'].empty_label = "selecione uma graduação/cargo"
+        self.fields['role'].empty_label = "selecione uma graduação"
         self.fields['function'].empty_label = "selecione uma função"
