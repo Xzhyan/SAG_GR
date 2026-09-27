@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="w-full flex flex-col mt-8 gap-2">
+    <div class="md:max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div class="flex flex-col gap-2 p-2 bg-gray-300 border border-gray-500 rounded-md shadow-md">
+            <div class="flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    width="60"
+                    height="60"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+
+                </svg>
+            </div>
+
+            <!-- Usuário -->
+            <div class="flex flex-col gap-2 text-sm">
+                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                    Seu usuário: <b class="font-semibold">{{ user.username }}</b>
+                </span>
+                
+                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                    Nível de acesso: <b class="font-semibold">{{ user.get_role_display }}</b>
+                </span>
+                
+                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                    Gestor da seção: <b class="font-semibold">{{ department.name }}</b>
+                </span>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="flex flex-col gap-2 p-2 bg-gray-300 border border-gray-500 rounded-md shadow-md">
+            <h2 class="font-semibold p-2 text-center">Alterar a senha de acesso</h2>
+            
+            <form method="POST"
+                class="flex flex-col gap-2 font-semibold text-sm"
+            >
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit"
+                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Salvar
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

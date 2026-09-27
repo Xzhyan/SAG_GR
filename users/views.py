@@ -1,10 +1,13 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponse
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib import messages
 
+# manager models
+from manager.models import Department
+
 # forms
-from .forms import LoginForm, RegisterForm
+from .forms import LoginForm, RegisterForm, NewPasswordChangeForm
 
 
 def user_login(request: HttpRequest) -> HttpResponse:
@@ -37,3 +40,33 @@ def user_logout(request: HttpRequest) -> HttpResponse:
     logout(request)
 
     return redirect('user-login')
+
+def profile(request: HttpRequest) -> HttpResponse:
+    """Tela do perfil do usuário"""
+
+    if request.method == 'POST':
+        form = NewPasswordChangeForm(request.user, request.POST)
+
+        if form.is_valid():
+            user = form.save()
+
+            update_session_auth_hash(request, user)
+
+            messages.success(request, "Senha alterada com sucesso!")
+            return redirect('profile')
+
+        else:
+            messages.error(request, "Erro ao alterar a senha!")
+
+    else:
+        form = NewPasswordChangeForm(request.user)
+
+    department = get_object_or_404(Department, manager=request.user)
+
+    context = {
+        'form': form,
+        'user': request.user,
+        'department': department
+    }
+
+    return render(request, 'users/perfil.html', context)
