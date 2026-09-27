@@ -17,7 +17,15 @@ from ..forms.member_form import MemberForm
 def list_member(request: HttpRequest) -> HttpResponse:
     """Tela que lista os membros"""
 
-    if not request.user.has_perm('manager.view_member'):
+    # permissões
+    perm_list: list = [
+        'manager.add_member',
+        'manager.change_member',
+        'manager.delete_member',
+        'manager.view_member'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
     if request.method == 'POST': # Trata o form de criação tbm

@@ -17,7 +17,15 @@ from ..forms.process_form import ProcessForm
 def list_process(request: HttpRequest) -> HttpResponse:
     """Tela que lista os processos do departamento para gerenciamento"""
 
-    if not request.user.has_perm('manager.view_process'):
+    # permissões
+    perm_list: list = [
+        'manager.add_process',
+        'manager.change_process',
+        'manager.delete_process',
+        'manager.view_process'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
     if request.method == 'POST': # Trata o form de criação tbm

@@ -17,7 +17,15 @@ from ..forms.step_form import StepForm, UpdateStepForm
 def steps(request: HttpRequest, id: int) -> HttpResponse:
     """Tela das etapas do processo"""
 
-    if not request.user.has_perm('manager.view_processstep'):
+    # permissões
+    perm_list: list = [
+        'manager.add_processstep',
+        'manager.change_processstep',
+        'manager.delete_processstep',
+        'manager.view_processteps'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
     process = get_object_or_404(Process, pk=id)
