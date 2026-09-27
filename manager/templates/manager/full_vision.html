@@ -40,9 +40,9 @@
                 <span>Usuário gestor: <b class="font-semibold">{{ department.manager }}</b></span>
             </div>
 
-            <button class="border-3 border-blue-600 bg-blue-500 hover:bg-blue-400 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md">
+            <!-- <button class="border-3 border-blue-600 bg-blue-500 hover:bg-blue-400 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md">
                 Detalhado
-            </button>
+            </button> -->
         </div>
 
         <!-- Processos -->
@@ -84,7 +84,9 @@
                 {% endfor %}
             </div>
 
-            <button class="border-3 border-green-600 bg-green-500 hover:bg-green-400 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md">
+            <button data-target="process"
+                class="content-toggle border-3 border-green-600 bg-green-500 hover:bg-green-400 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md"
+            >
                 Detalhado
             </button>
         </div>
@@ -108,7 +110,6 @@
                         <circle cx="9" cy="10" r="2.5"/>
                         <path d="M5.5 17a3.5 3.5 0 0 1 7 0"/>
 
-                        <path d="M15" y="9" />
                         <path d="M15 9h3"/>
                         <path d="M15 13h3"/>
                         <path d="M15 17h2"/>
@@ -129,7 +130,9 @@
                 {% endfor %}
             </div>
 
-            <button class="border-3 border-yellow-600 bg-yellow-500 font-semibold hover:bg-yellow-400 transition cursor-pointer p-2 rounded-xl shadow-md">
+            <button data-target="members"
+                class="content-toggle border-3 border-yellow-600 bg-yellow-500 font-semibold hover:bg-yellow-400 transition cursor-pointer p-2 rounded-xl shadow-md"
+            >
                 Detalhado
             </button>
         </div>
@@ -171,20 +174,51 @@
                 <span>Muito baixo: <b class="font-semibold">{{ risk_levels.very_low }}</b></span>
             </div>
 
-            <button class="border-3 border-red-700 bg-red-600 hover:bg-red-500 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md">
+            <button data-target="risks"
+                class="content-toggle border-3 border-red-700 bg-red-600 hover:bg-red-500 font-semibold transition cursor-pointer p-2 rounded-xl shadow-md"
+            >
                 Detalhado
             </button>
         </div>
     </div>
 
     <!-- Processos -->
-    <div>
+    <div id="process" class="max-h-0 opacity-0 overflow-hidden transition-all duration-500">
         {% include 'manager/components/processes.html' %}
     </div>
 
     <!-- Membros -->
-    <div>
+    <div id="members" class="max-h-0 opacity-0 overflow-hidden transition-all duration-500">
         {% include 'manager/components/members.html' %}
     </div>
 </div>
+<script>
+    // Mostrar e ocultar conteúdos
+    const buttons = document.querySelectorAll(".content-toggle");
+    
+    buttons.forEach(function (button) {
+        const target = button.dataset.target;
+        const content = document.getElementById(target);
+        const closeButton = content.querySelector(".content-close");
+
+        // Botão de abrir
+        button.addEventListener("click", function () {
+            content.classList.remove("max-h-0", "opacity-0");
+            content.classList.add("max-h-[2000px]", "opacity-100");
+
+            setTimeout(function () {
+                content.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                }); 
+            }, 100);
+        });
+
+        // Botão de fechar
+        closeButton.addEventListener("click", function () {
+            content.classList.remove("max-h-[2000px]", "opacity-100");
+            content.classList.add("max-h-0", "opacity-0");
+        });
+    });
+</script>
 {% endblock %}
