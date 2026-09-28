@@ -11,7 +11,15 @@ from manager.models import Department
 from .forms import LoginForm, RegisterForm, NewPasswordChangeForm
 
 
+def home(request: HttpRequest) -> HttpResponse:
+    """Tela inicial"""
+
+    return render(request, 'users/home.html')
+
+
 def user_login(request: HttpRequest) -> HttpResponse:
+    """Tela de acesso ao sistema"""
+
     if request.method == 'POST':
         form = LoginForm(request, data=request.POST)
 

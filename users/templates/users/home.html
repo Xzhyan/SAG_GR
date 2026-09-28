@@ -1,0 +1,31 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+<div class="w-full flex flex-col mt-10 gap-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 text-center">
+            <h2 class="font-semibold p-2 text-xl">Bem-vindo ao sistema</h2>
+
+            <h3 class="font-semibold p-2 text-lg">Objetivos</h3>
+
+            <p>1. Auxiliar no controle interno das seções da OM.</p>
+            <p>2. Faciliar o mapeamento de processos internos das seções.</p>
+            <p>3. Identificar a composição das seções e suas respectivas funções.</p>
+            <p>4. Automalizar a Gestão de Riscos e relatórios internos.</p>
+
+            <a href="{% url 'user-login' %}"
+                class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+            >
+                Acessar
+            </a>
+        </div>
+
+        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 text-center">
+            <h2 class="font-semibold p-2 text-xl">Ainda não tem acesso?</h2>
+
+            <h3 class="font-semibold p-2 text-lg">Registre-se aqui</h3>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
