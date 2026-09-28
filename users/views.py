@@ -16,9 +16,13 @@ def user_login(request: HttpRequest) -> HttpResponse:
         form = LoginForm(request, data=request.POST)
 
         if form.is_valid():
-            login(request, form.get_user())
+            user = form.get_user()
+            login(request, user)
 
             messages.success(request, "Acesso ao sistema autorizado!")
+
+            if user.role == 'auditor':
+                return redirect('general-vision')
 
             return redirect('department')
 
@@ -64,7 +68,11 @@ def profile(request: HttpRequest) -> HttpResponse:
     else:
         form = NewPasswordChangeForm(request.user)
 
-    department = get_object_or_404(Department, manager=request.user)
+    if request.user.role != 'auditor':
+        department = get_object_or_404(Department, manager=request.user)
+
+    else:
+        department = {'name': "sem seção"}
 
     context = {
         'form': form,
@@ -72,4 +80,4 @@ def profile(request: HttpRequest) -> HttpResponse:
         'department': department
     }
 
-    return render(request, 'users/perfil.html', context)
+    return render(request, 'users/profile.html', context)

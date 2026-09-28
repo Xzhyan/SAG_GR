@@ -76,11 +76,19 @@
                 class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
             >
 
-            <button type="button"
-                class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-            >
-                Adicionar novo processo
-            </button>
+            {% if editing %}
+                <a href="{% url 'list-process' %}"
+                    class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Adicionar novo processo
+                </a>
+            {% else %}
+                <button type="button"
+                    class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Adicionar novo processo
+                </button>
+            {% endif %}
         </div>
 
         <table id="process-table" class="w-full table-fixed text-center text-sm">

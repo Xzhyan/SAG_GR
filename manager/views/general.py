@@ -57,8 +57,11 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
         'manager.view_organization',
         'manager.view_process',
         'manager.view_processstep',
-        'manager.view_risk',
+        'risk.view_risk',
     ]
+
+    for perm in perm_list:
+        print(perm, request.user.has_perm(perm))
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()

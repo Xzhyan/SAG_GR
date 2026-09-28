@@ -93,11 +93,19 @@
                 class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
             >
 
-            <button type="button"
-                class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-            >
-                Adicionar novas estapas
-            </button>
+            {% if editing %}
+                <a href="{% url 'steps' process.id %}"
+                    class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Adicionar novas estapas
+                </a>
+            {% else %}
+                <button type="button"
+                    class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Adicionar novas estapas
+                </button>
+            {% endif %}
         </div>
 
         <table id="steps-table" class="w-full table-fixed text-center text-sm">

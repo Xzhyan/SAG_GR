@@ -76,13 +76,19 @@ def list_process(request: HttpRequest) -> HttpResponse:
 def update_process(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de editar o processo"""
 
-    if not request.user.has_perm('manager.change_process'):
+    # permissões
+    perm_list: list = [
+        'manager.change_process',
+        'manager.view_process'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
     process = get_object_or_404(Process, id=id)
 
     if request.method == 'POST':
-        form = ProcessForm(request.POST, instance=process)
+        form = ProcessForm(user=request.user, request=request.POST, instance=process)
 
         if form.is_valid():
             process = form.save()
@@ -107,7 +113,7 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
             messages.error(request, "Erro ao atualizar o processo!")
 
     else:
-        form = ProcessForm(instance=process)
+        form = ProcessForm(user=request.user, instance=process)
 
         form.fields['description'].widget.attrs.update({
             'class': 'w-full h-28 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none'

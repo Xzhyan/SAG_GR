@@ -22,7 +22,7 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
         'manager.add_processstep',
         'manager.change_processstep',
         'manager.delete_processstep',
-        'manager.view_processteps'
+        'manager.view_processstep'
     ]
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
@@ -103,7 +103,15 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
 def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResponse:
     """Tela para editar uma etapa"""
 
-    if not request.user.has_perm('manager.change_processstep'):
+    # permissões
+    perm_list: list = [
+        'manager.add_processstep',
+        'manager.change_processstep',
+        'manager.delete_processstep',
+        'manager.view_processstep'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
     process = get_object_or_404(Process, id=process_id)

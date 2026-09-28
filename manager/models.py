@@ -96,10 +96,10 @@ class Organization(TimeStampedModel, models.Model):
 class Department(TimeStampedModel, models.Model):
     """Modelo dos departamentos/setores da organização"""
 
-    manager = models.ForeignKey(
+    manager = models.OneToOneField(
         User,
         on_delete=models.PROTECT,
-        related_name="departments"
+        related_name="department"
     )
 
     name = models.CharField(
