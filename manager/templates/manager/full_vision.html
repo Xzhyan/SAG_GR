@@ -194,7 +194,6 @@
 
     <!-- Riscos -->
     <div id="risks" class="max-h-0 opacity-0 overflow-hidden transition-all duration-500">
-        aaa
     </div>
 </div>
 <script>
@@ -220,10 +219,12 @@
         });
 
         // Botão de fechar
-        closeButton.addEventListener("click", function () {
-            content.classList.remove("max-h-[2000px]", "opacity-100");
-            content.classList.add("max-h-0", "opacity-0");
-        });
+        if (closeButton) {
+            closeButton.addEventListener("click", function () {
+                content.classList.remove("max-h-[2000px]", "opacity-100");
+                content.classList.add("max-h-0", "opacity-0");
+            });
+        }
     });
 </script>
 {% endblock %}

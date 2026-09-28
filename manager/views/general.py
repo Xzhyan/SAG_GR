@@ -70,7 +70,7 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     department = get_object_or_404(Department, pk=id)
 
     # Processos
-    processes = Process.objects.filter(department=department)
+    processes = Process.objects.filter(department=department).prefetch_related('steps')
 
     # Membros
     members = Member.objects.filter(department=department)
