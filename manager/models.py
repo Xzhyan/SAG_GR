@@ -107,7 +107,9 @@ class Department(TimeStampedModel, models.Model):
     manager = models.OneToOneField(
         User,
         on_delete=models.PROTECT,
-        related_name="department"
+        related_name="department",
+        null=True,
+        blank=True
     )
 
     name = models.CharField(
