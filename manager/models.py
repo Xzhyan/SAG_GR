@@ -1,9 +1,17 @@
 from django.conf import settings
 from django.db import models
-from users.models import TimeStampedModel
 
 # Modelo do usuário
 User = settings.AUTH_USER_MODEL
+
+
+
+class TimeStampedModel(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
 
 
 class Organization(TimeStampedModel, models.Model):

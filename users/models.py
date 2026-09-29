@@ -4,6 +4,8 @@ from __future__ import annotations
 from django.db import models
 from django.contrib.auth.models import BaseUserManager, AbstractBaseUser, PermissionsMixin
 
+# Department model
+from manager.models import Department
 
 class CustomUserManager(BaseUserManager):
     def create_user(self, username: str, role: str, password: str | None = None) -> CustomUser:
@@ -71,3 +73,30 @@ class CustomUser(TimeStampedModel, AbstractBaseUser, PermissionsMixin):
 
     def __str__(self) -> str:
         return self.username
+
+
+class AccessRequest(TimeStampedModel, models.Model):
+    """Modelo de requisição de acesso ao sistema"""
+
+    # class Function(models.TextChoices):
+    #     MANAGER = "manager", "Gestor"
+    #     RISK_MANAGER = "risk_manager", "Gestor de Riscos"
+
+    user = models.ForeignKey(
+        CustomUser,
+        on_delete=models.CASCADE,
+        related_name="accessrequests"
+    )
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.CASCADE,
+        related_name="accessrequests"
+    )
+
+    # function = models.CharField(
+    #     max_length=200,
+    #     null=False
+    # )
+    
+    is_active = models.BooleanField(default=True)

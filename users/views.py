@@ -8,7 +8,7 @@ from django.contrib import messages
 from manager.models import Department
 
 # forms
-from .forms import LoginForm, RegisterForm, NewPasswordChangeForm
+from .forms import LoginForm, RegisterForm, NewPasswordChangeForm, AccessRequestForm
 
 
 def home(request: HttpRequest) -> HttpResponse:
@@ -29,10 +29,7 @@ def user_login(request: HttpRequest) -> HttpResponse:
 
             messages.success(request, "Acesso ao sistema autorizado!")
 
-            if user.role == 'auditor':
-                return redirect('general-vision')
-
-            return redirect('department')
+            return redirect('home')
 
         else:
             messages.error(request, "Acesso ao sistema negado!")
@@ -45,6 +42,31 @@ def user_login(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'users/login.html', context)
+
+
+def user_register(request: HttpRequest) -> HttpResponse:
+    """Tela de registro no sistema"""
+
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+
+            messages.success(request, "Usuário registrado com sucesso!")
+            return redirect('user-login')
+
+        else:
+            messages.error(request, "Erro ao registrar usuário!")
+
+    else:
+        form = RegisterForm()
+
+    context = {
+        'form': form,
+    }
+
+    return render(request, 'users/register.html', context)
 
 
 def user_logout(request: HttpRequest) -> HttpResponse:
@@ -60,32 +82,50 @@ def profile(request: HttpRequest) -> HttpResponse:
     """Tela do perfil do usuário"""
 
     if request.method == 'POST':
-        form = NewPasswordChangeForm(request.user, request.POST)
+        form_name = request.POST.get('form_name')
 
-        if form.is_valid():
-            user = form.save()
+        if form_name == 'department':
+            form = AccessRequestForm(request.POST)
 
-            update_session_auth_hash(request, user)
+            if form.is_valid():
+                access = form.save(commit=False)
+                access.user = request.user
+                access.save()
 
-            messages.success(request, "Senha alterada com sucesso!")
-            return redirect('profile')
+                messages.success(request, "Solicitação enviada! Aguarde a autorização...")
+                return redirect('profile')
 
-        else:
-            messages.error(request, "Erro ao alterar a senha!")
+            else:
+                messages.error(request, "Erro ao enviar a solicitação!")
+
+        if form_name == 'changepass':
+
+            form = NewPasswordChangeForm(request.user, request.POST)
+
+            if form.is_valid():
+                user = form.save()
+
+                update_session_auth_hash(request, user)
+
+                messages.success(request, "Senha alterada com sucesso!")
+                return redirect('profile')
+
+            else:
+                messages.error(request, "Erro ao alterar a senha!")
 
     else:
         form = NewPasswordChangeForm(request.user)
+        form_access = AccessRequestForm()
 
-    if request.user.role != 'auditor':
-        department = get_object_or_404(Department, manager=request.user)
-
-    else:
-        department = {'name': "sem seção"}
+    # Seção do usuário logado
+    department = Department.objects.filter(manager=request.user).first()
 
     context = {
         'form': form,
+        'form_access': form_access,
         'user': request.user,
         'department': department
     }
 
     return render(request, 'users/profile.html', context)
+

@@ -2,9 +2,9 @@
 
 {% block content %}
 <div class="w-full flex flex-col mt-8 gap-2">
-    <div class="md:max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-2">
-        <div class="flex flex-col gap-2 p-2 bg-gray-300 border border-gray-500 rounded-md shadow-md">
-            <div class="flex items-center justify-center">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-6 items-center justify-center bg-gray-300 border-3 border-sky-900 rounded-md shadow-md">
+            <div class="md:col-span-2 flex items-center justify-center p-2">
                 <svg xmlns="http://www.w3.org/2000/svg"
                     width="60"
                     height="60"
@@ -21,8 +21,7 @@
                 </svg>
             </div>
 
-            <!-- Usuário -->
-            <div class="flex flex-col gap-2 text-sm">
+            <div class="md:col-span-4 flex flex-col gap-2 p-2">
                 <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
                     Seu usuário: <b class="font-semibold">{{ user.username }}</b>
                 </span>
@@ -30,30 +29,48 @@
                 <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
                     Nível de acesso: <b class="font-semibold">{{ user.get_role_display }}</b>
                 </span>
-                
-                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
-                    Gestor da seção: <b class="font-semibold">{{ department.name }}</b>
-                </span>
             </div>
         </div>
 
-        <!-- Form -->
-        <div class="flex flex-col gap-2 p-2 bg-gray-300 border border-gray-500 rounded-md shadow-md">
-            <h2 class="font-semibold p-2 text-center">Alterar a senha de acesso</h2>
-            
-            <form method="POST"
-                class="flex flex-col gap-2 font-semibold text-sm"
-            >
-                {% csrf_token %}
-                {{ form.as_p }}
-
-                <button type="submit"
-                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+        <div class="flex flex-col items-center justify-center p-2 bg-gray-300 border-3 border-gray-600 rounded-md shadow-md">
+            {% if department %}
+                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                    Gestor da seção: <b class="font-semibold">{{ department.name }}</b>
+                </span>
+            {% else %}
+                <form method="POST"
+                    class="w-full flex flex-col gap-2 p-2 border-3 border-red-600 rounded-md shadow-md font-semibold"
                 >
-                    Salvar
-                </button>
-            </form>
+                    <h3 class="font-semibold text-red-600">Você não tem seção, solicite acesso para gerenciar uma:</h3>
+
+                    {% csrf_token %}
+                    {{ form_access.as_p }}
+
+                    <button type="submit" name="form_name" value="department"
+                        class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    >
+                        Solicitar
+                    </button>
+                </form>
+            {% endif %}
         </div>
+    </div>
+
+    <div class="flex flex-col mx-auto gap-2 p-2 bg-gray-300 border-3 border-sky-900 rounded-md shadow-md">
+        <h2 class="font-semibold p-2 text-center">Alterar a senha de acesso</h2>
+        
+        <form method="POST"
+            class="flex flex-col gap-2 font-semibold text-sm"
+        >
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" name="form_name" value="changepass"
+                class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+            >
+                Salvar
+            </button>
+        </form>
     </div>
 </div>
 {% endblock %}

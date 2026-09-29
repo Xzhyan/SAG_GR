@@ -3,7 +3,7 @@ from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import UserCreationForm
 
 # models
-from .models import CustomUser
+from .models import CustomUser, AccessRequest
 
 
 class CustomUserCreationForm(UserCreationForm):
@@ -58,3 +58,5 @@ class CustomUserAdmin(UserAdmin):
             )
         }),
     )
+
+admin.site.register(AccessRequest)

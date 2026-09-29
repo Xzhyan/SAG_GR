@@ -1,5 +1,11 @@
 from django import forms
+from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, PasswordChangeForm
+
+User = get_user_model() # CustomUser model
+
+# models
+from .models import AccessRequest
 
 
 class LoginForm(AuthenticationForm):
@@ -25,6 +31,10 @@ class LoginForm(AuthenticationForm):
 
 
 class RegisterForm(UserCreationForm):
+    class Meta:
+        model = User
+        fields = ('username',)
+
     username = forms.CharField(
         label="Usuário",
         widget=forms.TelInput(
@@ -86,3 +96,26 @@ class NewPasswordChangeForm(PasswordChangeForm):
             }
         )
     )
+
+
+class AccessRequestForm(forms.ModelForm):
+    """Form da requisição de acesso"""
+
+    class Meta:
+        model = AccessRequest
+        fields = ['department']
+
+        labels = {'department': "Seção"}
+
+        widgets = {
+            'department': forms.Select(
+                attrs={
+                    'class': "w-full font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                }
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['department'].empty_label = "selecione a sua seção"
