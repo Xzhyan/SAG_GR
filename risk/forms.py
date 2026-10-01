@@ -10,60 +10,101 @@ class RiskForm(forms.ModelForm):
 
     pass
 
-    # class Meta:
-    #     model = Risk
-    #     fields = [
-    #         'process',
-    #         'description',
-    #         'level'
-    #     ]
+    class Meta:
+        model = Risk
+        fields = [
+            'process',
+            'objective',
+            'inherent_risk',
+            'source_risk',
+            'vulnerability',
+            'consequence',
+            'preventive_control',
+            'detection_control'
+        ]
 
-    #     labels = {
-    #         'process': "Processo afetado",
-    #         'description': "Descrição do risco",
-    #         'level': "Nível do risco"
-    #     }
+        labels = {
+            'process': "Processo afetado",
+            'objective': "Objetivo do Processo",
+            'inherent_risk': "Descrição do Risco",
+            'source_risk': "Fonte do Risco",
+            'vulnerability': "Vulnerabilidade",
+            'consequence': "Consequência",
+            'preventive_control': "Controle Preventivo",
+            'detection_control': "Controle de Detecção"
+        }
 
-    #     widgets = {
-    #         'process': forms.Select(
-    #             attrs={
-    #                 'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
-    #             }
-    #         ),
+        widgets = {
+            'process': forms.Select(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
+                }
+            ),
 
-    #         'description': forms.Textarea(
-    #             attrs={
-    #                 'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-    #                 'placeholder': "Descreva qual risco pode ocorrer nesse processo... Ex: Voltar documento por erros de digitação."
-    #             }
-    #         ),
+            'objective': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "etapa em que o risco acontece..."
+                }
+            ),
 
-    #         'level': forms.Select(
-    #             attrs={
-    #                 'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
-    #             }
-    #         )
-    #     }
+            'inherent_risk': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "descrição do risco..."
+                }
+            ),
 
-    # def __init__(self, *args, user=None, **kwargs):
-    #     super().__init__(*args, **kwargs)
+            'source_risk': forms.Select(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
+                }
+            ),
 
-    #     self.fields['process'].empty_label = "selecione um processo"
+            'vulnerability': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "descrição do que pode causar esse risco..."
+                }
+            ),
 
-    #     self.fields['level'].choices = [
-    #         ('', "selecione um nível"),
-    #         *list(self.fields['level'].choices)[1:],
-    #     ]
+            'consequence': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "qual a consequência se o risco acontecer"
+                }
+            ),
 
-    #     if user:
-    #         department = Department.objects.filter(
-    #             manager=user
-    #         ).first()
+            'preventive_control': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "de que forma o risco pode ser evitado..."
+                }
+            ),
 
-    #         if department:
-    #             self.fields['process'].queryset = Process.objects.filter(
-    #                 department=department
-    #             )
+            'detection_control': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "oque pode ser feito para verificar se o risco pode acontecer"
+                }
+            ),
+        }
 
-    #         else:
-    #             self.fields['process'].queryset = Process.objects.none()
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['process'].empty_label = "selecione um processo"
+        self.fields['source_risk'].empty_label = "selecione uma fonte"
+
+        if user:
+            department = Department.objects.filter(
+                manager=user
+            ).first()
+
+            if department:
+                self.fields['process'].queryset = Process.objects.filter(
+                    department=department
+                )
+
+            else:
+                self.fields['process'].queryset = Process.objects.none()

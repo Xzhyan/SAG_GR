@@ -91,13 +91,13 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     risks = Risk.objects.filter(department=department)
 
     # Contagem de riscos por nível
-    risk_levels = risks.aggregate(
-        very_low=Count('id', filter=Q(level=Risk.Level.VERY_LOW)),
-        low=Count('id', filter=Q(level=Risk.Level.LOW)),
-        medium=Count('id', filter=Q(level=Risk.Level.MEDIUM)),
-        high=Count('id', filter=Q(level=Risk.Level.HIGH)),
-        very_high=Count('id', filter=Q(level=Risk.Level.VERY_HIGH))
-    )
+    # risk_levels = risks.aggregate(
+    #     very_low=Count('id', filter=Q(level=Risk.Level.VERY_LOW)),
+    #     low=Count('id', filter=Q(level=Risk.Level.LOW)),
+    #     medium=Count('id', filter=Q(level=Risk.Level.MEDIUM)),
+    #     high=Count('id', filter=Q(level=Risk.Level.HIGH)),
+    #     very_high=Count('id', filter=Q(level=Risk.Level.VERY_HIGH))
+    # )
 
 
     context = {
@@ -110,7 +110,7 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
         'member_func_counts': member_func_counts,
         'risks': risks,
         'risks_count': len(risks),
-        'risk_levels': risk_levels,
+        # 'risk_levels': risk_levels,
     }
 
     return render(request, 'manager/full_vision.html', context)
