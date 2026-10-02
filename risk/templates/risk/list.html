@@ -19,6 +19,12 @@
                     Adicionar novo risco
                 {% endif %}
             </h1>
+
+            <a href="{% url 'list-risk' %}"
+                class="w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+            >
+                Cancelar
+            </a>
         </div>
 
         <form method="POST"
