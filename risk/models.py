@@ -1,19 +1,40 @@
 from django.db import models
-from users.models import TimeStampedModel
 
 # manager model
 from manager.models import Department, Process
 
 
+class TimeStampedModel(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
+class SourceRisk(TimeStampedModel, models.Model):
+    """Modelo das fontes de risco"""
+
+    name = models.TextField(
+        max_length=100,
+        null=False,
+        blank=False
+    )
+
+    description = models.TextField(
+        max_length=200,
+        null=False,
+        blank=False
+    )
+
+    def __str__(self):
+        return self.name
+
+
 class Risk(TimeStampedModel, models.Model):
     """Modelo de Risco"""
 
-    class Level(models.TextChoices):
-        VERY_LOW = 'verylow', "Muito Baixo"
-        LOW = 'low', "Baixo"
-        MEDIUM = 'medium', "Médiano"
-        HIGH = 'high', "Alto"
-        VERY_HIGH = 'veryhigh', "Muito Alto"
+    order = models.PositiveIntegerField()
 
     department = models.ForeignKey(
         Department,
@@ -27,14 +48,30 @@ class Risk(TimeStampedModel, models.Model):
         related_name="risks"
     )
 
-    order = models.PositiveIntegerField()
+    # Em que etapa do processo o risco ocorre
+    objective = models.TextField(max_length=200)
 
-    description = models.TextField(max_length=500)
+    # Definição do risco propriamente dito
+    inherent_risk = models.TextField(max_length=500)
 
-    level = models.CharField(
-        max_length=12,
-        choices=Level.choices
+    # Qual a fonte causadora do risco
+    source_risk = models.ForeignKey(
+        SourceRisk,
+        on_delete=models.PROTECT,
+        related_name="risks"
     )
+
+    # Definição do que pode causar esse risco
+    vulnerability = models.TextField(max_length=500)
+
+    # Definição da consequência se o risco acontecer
+    consequence = models.TextField(max_length=500)
+
+    # Definição sobre o que pode ser feito para prevenir que o risco ocorra
+    preventive_control = models.TextField(max_length=500)
+
+    # Definicação do que pode ser feito para detectar o risco
+    detection_control = models.TextField(max_length=500)
 
     class Meta:
         constraints = [
@@ -45,4 +82,4 @@ class Risk(TimeStampedModel, models.Model):
         ]
 
     def __str__(self) -> str:
-        return str(self.order)
+        return self.inherent_risk

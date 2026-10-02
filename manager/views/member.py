@@ -89,7 +89,7 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
 
             AuditLog.objects.create(
                 modified_by=request.user,
-                action=AuditLog.Action.CREATE,
+                action=AuditLog.Action.UPDATE,
                 model_name=Member.__name__,
                 object_id=member.id,
                 changes={
@@ -138,10 +138,7 @@ def delete_member(request: HttpRequest, id: int) -> HttpResponse:
         object_id=member.id,
         changes={
             'name': member.name,
-            'department': str(member.department),
-            'role': str(member.role),
-            'function': str(member.function),
-            'is_active': str(member.is_active)
+            'department': str(member.department)
         }
     )
 

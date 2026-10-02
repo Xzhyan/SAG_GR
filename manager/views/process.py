@@ -88,7 +88,7 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
     process = get_object_or_404(Process, id=id)
 
     if request.method == 'POST':
-        form = ProcessForm(user=request.user, request=request.POST, instance=process)
+        form = ProcessForm(user=request.user, data=request.POST, instance=process)
 
         if form.is_valid():
             process = form.save()
@@ -150,8 +150,6 @@ def delete_process(request: HttpRequest, id: int) -> HttpResponse:
         changes={
             'process_name': process.name,
             'department': str(process.department),
-            'owner': str(process.owner),
-            'description': str(process.description)
         }
     )
 
