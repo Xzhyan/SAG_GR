@@ -85,7 +85,7 @@ class RiskForm(forms.ModelForm):
             'detection_control': forms.TextInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-                    'placeholder': "oque pode ser feito para verificar se o risco pode acontecer"
+                    'placeholder': "oque pode ser feito para detectar o risco..."
                 }
             ),
         }

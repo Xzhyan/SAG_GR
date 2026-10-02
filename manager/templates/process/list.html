@@ -3,14 +3,13 @@
 {% block content %}
 <div class="w-full flex flex-col mt-2 gap-2">
     <!-- Form para adicionar novo processo -->
-    <div
+    <div data-editing="{% if editing %}true{% else %}false{% endif %}"
         class="form-process flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-hidden transition-all duration-1000 ease-in-out
             {% if not editing %}
                 max-h-0 opacity-0 -translate-y-2 pointer-events-none p-0
             {% else %}
                 max-h-[500px] opacity-100 translate-y-0
             {% endif %}"
-        data-editing="{% if editing %}true{% else %}false{% endif %}"
     >
         <div class="flex items-center justify-between">
             <h1 class="font-semibold">

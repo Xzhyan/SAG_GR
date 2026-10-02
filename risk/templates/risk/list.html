@@ -3,12 +3,21 @@
 {% block content %}
 <div class="w-full flex flex-col mt-2 gap-2">
     <!-- Form para adicionar novo processo -->
-    <div
-        class="form-process flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2"
+    <div data-editing="{% if editing %}true{% else %}false{% endif %}"
+        class="form-risk flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-hidden transition-all duration-1000 ease-in-out
+            {% if not editing %}
+                max-h-0 opacity-0 -translate-y-2 pointer-events-none p-0
+            {% else %}
+                max-h-[500px] opacity-100 translate-y-0
+            {% endif %}"
     >
         <div class="flex items-center justify-between">
             <h1 class="font-semibold">
-                Adicionar novo risco
+                {% if editing %}
+                    Editando: <b>{{ risk.name }}</b>
+                {% else %}
+                    Adicionar novo risco
+                {% endif %}
             </h1>
         </div>
 
@@ -78,7 +87,11 @@
                 <button type="submit"
                     class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
                 >
-                    Adicionar
+                    {% if editing %}
+                        Salvar
+                    {% else %}
+                        Adicionar
+                    {% endif %}
                 </button>
             </div>
         </form>
@@ -87,18 +100,149 @@
     <!-- Lista de riscos -->
     <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
         <div class="flex justify-between">
-            <h1 class="font-semibold p-2">Tabela de Riscos</h1>
+            <h2 class="font-semibold p-2">Tabela de Riscos</h2>
 
             <input type="search" placeholder="procurar risco..." data-table="risk-table"
                 class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
             >
 
-            <button type="button"
-                class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-            >
-                Adicionar novo risco
-            </button>
+            {% if editing %}
+                <a href="{% url 'list-risk' %}"
+                    class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Adicionar novo risco
+                </a>
+            {% else %}
+                <button type="button"
+                    class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Adicionar novo risco
+                </button>
+            {% endif %}
         </div>
+
+        <!-- Tabela de Riscos -->
+        {% for process in process_risks %}
+            <div class="flex flex-col gap-2 border-3 border-red-700 rounded-md shadow-md p-2">
+                <h2>Processo: <b class="font-semibold">{{ process.name }}</b></h2>
+
+                {% for risk in process.risks.all %}
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-sm">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col border border-gray-500 shadow-md">
+                                <h3 class="bg-gray-400 p-1 font-semibold">Objetivos do processo</h3>
+                                
+                                <p class="bg-gray-200 p-1">{{ risk.objective }}</p>
+                            </div>
+
+                            <div class="flex flex-col border border-gray-500 shadow-md">
+                                <h3 class="bg-gray-400 p-1 font-semibold">Risco inerente</h3>
+                                
+                                <p class="bg-gray-200 p-1">{{ risk.inherent_risk }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col border border-gray-500 shadow-md">
+                                <h3 class="bg-gray-400 p-1 font-semibold">Fonte do risco</h3>
+                                
+                                <p class="bg-gray-200 p-1">{{ risk.source_risk }}</p>
+                            </div>
+
+                            <div class="flex flex-col border border-gray-500 shadow-md">
+                                <h3 class="bg-gray-400 p-1 font-semibold">Vulnerabilidade</h3>
+                                
+                                <p class="bg-gray-200 p-1">{{ risk.vulnerability }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col border border-gray-500 shadow-md">
+                                <h3 class="bg-gray-400 p-1 font-semibold">Consequência</h3>
+                                
+                                <p class="bg-gray-200 p-1">{{ risk.consequence }}</p>
+                            </div>
+
+                            <div class="flex flex-col border border-gray-500 shadow-md">
+                                <h3 class="bg-gray-400 p-1 font-semibold">Controle preventivo</h3>
+                                
+                                <p class="bg-gray-200 p-1">{{ risk.preventive_control }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col border border-gray-500 shadow-md">
+                                <h3 class="bg-gray-400 p-1 font-semibold">Controle de detecção</h3>
+                                
+                                <p class="bg-gray-200 p-1">{{ risk.detection_control }}</p>
+                            </div>
+
+                            <div class="flex h-full gap-2 items-center justify-center">
+                                <a href="{% url 'update-risk' risk.id %}"
+                                    class="text-white bg-green-700 border border-gray-400 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semiboldtext-white bg-green-700 border border-gray-400 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
+                                >
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'delete-risk' risk.id %}"
+                                    class="text-white bg-red-700 border border-gray-400 hover:bg-red-600 transition p-2 rounded-md shadow-md font-semibold"
+                                >
+                                    Deletar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-red-700">
+                {% endfor %}
+            </div>
+        {% endfor %}
     </div>
 </div>
+<script>
+    const toggleButtons = document.querySelectorAll(".toggle-button");
+    const formRisk = document.querySelector(".form-risk");
+
+    if (formRisk) {
+        toggleButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                formRisk.classList.toggle("max-h-0");
+                formRisk.classList.toggle("opacity-0");
+                formRisk.classList.toggle("-translate-y-2");
+                formRisk.classList.toggle("pointer-events-none");
+
+                formRisk.classList.toggle("max-h-[500px]");
+                formRisk.classList.toggle("opacity-100");
+                formRisk.classList.toggle("translate-y-0");
+
+            });
+
+        });
+
+        const editing = formRisk.dataset.editing === "true";
+
+        if (editing) {
+            formRisk.classList.remove("max-h-[500px]");
+            formRisk.classList.remove("opacity-100");
+            formRisk.classList.remove("translate-y-0");
+
+            formRisk.classList.add("max-h-0");
+            formRisk.classList.add("opacity-0");
+            formRisk.classList.add("-translate-y-2");
+
+            requestAnimationFrame(() => {
+                formRisk.classList.remove("max-h-0");
+                formRisk.classList.remove("opacity-0");
+                formRisk.classList.remove("-translate-y-2");
+
+                formRisk.classList.add("max-h-[500px]");
+                formRisk.classList.add("opacity-100");
+                formRisk.classList.add("translate-y-0");
+
+            });
+        }
+    }
+</script>
 {% endblock %}
