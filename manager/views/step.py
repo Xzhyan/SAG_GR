@@ -185,10 +185,7 @@ def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
         object_id=step.id,
         changes={
             'process': str(step.process),
-            'order': str(step.order),
             'description': str(step.description),
-            'department_involved': str(step.department_involved),
-            'external_department': str(step.external_department)
         }
     )
 

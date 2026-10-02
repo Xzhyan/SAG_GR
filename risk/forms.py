@@ -8,8 +8,6 @@ from manager.models import Department, Process
 class RiskForm(forms.ModelForm):
     """Form para adicionar Risco"""
 
-    pass
-
     class Meta:
         model = Risk
         fields = [

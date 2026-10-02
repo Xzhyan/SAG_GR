@@ -82,4 +82,4 @@ class Risk(TimeStampedModel, models.Model):
         ]
 
     def __str__(self) -> str:
-        return str(self.order)
+        return self.inherent_risk
