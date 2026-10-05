@@ -9,6 +9,7 @@ from django.core.files.storage import default_storage
 
 # models
 from .models import Document
+from manager.models import Department
 
 
 def documents(request: HttpRequest) -> HttpResponse:
@@ -30,8 +31,11 @@ def documents(request: HttpRequest) -> HttpResponse:
 
             file_path = f"users/{request.user.username}/{upload_file.name}"
 
+            department = Department.objects.get(manager=request.user)
+
             document = Document(
                 user = request.user,
+                department = department,
                 name = upload_file.name
             )
             document.file.save(file_path, upload_file) # salva o arquivo no banco e no archives

@@ -8,6 +8,9 @@ database/*.sqlite3
 # tailwindcss.exe
 tailwindcss.exe
 
+# Arquivos
+archives/
+
 # =======================
 # PYTHON IGNORES
 # =======================

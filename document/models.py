@@ -4,6 +4,9 @@ from django.db import models
 # Modelo do usuário
 User = settings.AUTH_USER_MODEL
 
+# models
+from manager.models import Department
+
 
 class TimeStampedModel(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
@@ -20,8 +23,15 @@ class Document(TimeStampedModel, models.Model):
         User,
         on_delete=models.CASCADE,
         related_name="documents",
-        null=True,
-        blank=True
+        null=False,
+        blank=False
+    )
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        null=False,
+        blank=False
     )
 
     name = models.TextField(
