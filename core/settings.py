@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'users',
     'manager',
     'risk',
+    'document'
 ]
 
 # Usuário personalizado
@@ -140,3 +141,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Documentos
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'archives'

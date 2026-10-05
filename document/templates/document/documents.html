@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="w-full flex flex-col mt-8 gap-2">
+    <div class="grid grid-cols-1 md:grid-cols-6 gap-2">
+        <div class="md:col-span-1 flex flex-col md:h-[180px] items-center justify-center bg-gray-300 border border-gray-500 rounded-md shadow-md">
+            <form method="POST" enctype="multipart/form-data"
+                class="flex flex-col p-2 gap-2 text-center"
+            >
+                {% csrf_token %}
+
+                <label for="file_input" class="p-8 bg-gray-200 rounded-md shadow-md text-2xl italic text-gray-400">clique aqui</label>
+                <input type="file" name="file_input" id="file_input" class="hidden">
+
+                <button type="submit"
+                    class="w-[180px] text-sm text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Fazer upload
+                </button>
+            </form>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col bg-gray-300 border border-gray-500 rounded-md shadow-md">
+            <table></table>
+        </div>
+    </div>
+</div>
+{% endblock %}
