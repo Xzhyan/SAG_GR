@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial;
+            font-size: 12px;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        tr {
+            background-color: rgb(119, 119, 119);
+        }
+
+        th {
+            background-color: rgb(42, 42, 42);
+            color: white;
+        }
+
+        th, td {
+            word-wrap: break-word;
+            border: 1px solid #ccc;
+            padding: 2px;
+            text-align: justify;
+        }
+
+        #step {
+            background-color: rgb(161, 161, 161);
+        }
+    </style>
+</head>
+
+<body>
+    {% if department %}
+        <h2>{{ department.name }}</h2>
+        <p>{{ department.description }}</p>
+    {% endif %}
+
+    <hr>
+
+    {% if members %}
+        <h2>Membros</h2>
+
+        <table>
+            <tr>
+                <th>Nome</th>
+                <th>Função</th>
+            </tr>
+
+            {% for member in members %}
+                <tr>
+                    <td>{{ member.role }} {{ member.name }}</td>
+                    <td>{{ member.function }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+    
+    <hr>
+
+    {% if processes %}
+        <h2>Processos</h2>
+
+        {% for process in processes %}
+            <div class="process">
+
+                <h3>{{ process.name }}</h3>
+
+                <p>
+                    <strong>Descrição:</strong>
+                    {{ process.description }}
+                </p>
+
+                <p>
+                    <strong>Gestor:</strong>
+                    {{ process.owner.name }}
+                </p>
+
+                {% if show_steps %}
+                    {% if process.steps.all %}
+                        <table class="steps-table">
+                            <tr>
+                                <th style="width: 11%;">Ordem</th>
+                                <th style="width: 45%;">Descrição</th>
+                                <th style="width: 22%;">Seção envolvida</th>
+                                <th style="width: 22%;">Org. externa envolvida</th>
+                            </tr>
+
+                            {% for step in process.steps.all %}
+                                <tr>
+                                    <td style="width: 11%;">Etapa {{ step.order }}</td>
+
+                                    <td style="width: 45%;">{{ step.description }}</td>
+
+                                    <td style="width: 22%;">
+                                        {% if step.department_involved %}
+                                            {{ step.department_involved.name }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+
+                                    <td style="width: 22%;">
+                                        {% if step.external_department %}
+                                            {{ step.external_department }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </table>
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            <hr>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>

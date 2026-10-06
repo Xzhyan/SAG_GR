@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, get_list_or_404, redirect
 from django.http import HttpRequest, HttpResponse
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # models
 from .models import Risk
@@ -13,6 +14,7 @@ from .forms import RiskForm
 from django.core.exceptions import PermissionDenied
 
 
+@login_required
 def list_risk(request: HttpRequest) -> HttpResponse:
     """Tela que lista os riscos"""
 
@@ -82,6 +84,7 @@ def list_risk(request: HttpRequest) -> HttpResponse:
     return render(request, 'risk/list.html', context)
 
 
+@login_required
 def update_risk(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de atualizar o risco"""
 
@@ -141,6 +144,7 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, 'risk/list.html', context)
 
 
+@login_required
 def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
     """Deleta o risco da id enviada"""
 
