@@ -4,13 +4,18 @@
 <div class="w-full flex flex-col gap-4">
     <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
         <div class="md:col-span-2 flex flex-col gap-4">
-            <div class="flex flex-col md:h-[180px] items-center justify-center bg-gray-300 border border-gray-500 rounded-md shadow-md">
+            <div class="flex flex-col items-center justify-center bg-gray-300 border border-gray-500 rounded-md shadow-md">
+                <h2 class="font-semibold p-2">Fazer upload de documentos</h2>
+
                 <form method="POST" enctype="multipart/form-data"
                     class="flex flex-col p-2 gap-2 text-center"
                 >
                     {% csrf_token %}
 
-                    <label for="file_input" class="p-8 bg-gray-200 hover:bg-gray-100 cursor-pointer transition rounded-md shadow-md text-2xl italic text-gray-400">clique aqui</label>
+                    <label for="file_input" id="file_label" class="p-2 w-[360px] h-[100px] bg-gray-200 hover:bg-gray-100 cursor-pointer transition rounded-md shadow-md italic text-gray-400">
+                        Clique aqui para selecionar um arquivo
+                    </label>
+
                     <input type="file" name="file_input" id="file_input" class="hidden">
 
                     <button type="submit"
@@ -123,7 +128,7 @@
                             </svg>
                         </div>
                         
-                        <div class="p-2 text-sm text-center">
+                        <div class="p-2 text-sm text-center break-all">
                             <p>{{ doc.name }}</p>
                         </div>
 
@@ -143,11 +148,23 @@
                     </div>
                 </div>
             {% empty %}
-                <div class="md:col-span-4 flex items-center justify-center">
-                    <p>Nenhum documento encontrado...</p>
+                <div class="md:col-span-5 flex items-center justify-center">
+                    <p>Nenhum documento salvo aqui...</p>
                 </div>
             {% endfor %}
         </div>
     </div>
 </div>
+<script>
+    const fileInput = document.getElementById('file_input');
+    const fileLabel = document.getElementById('file_label');
+
+    fileInput.addEventListener('change', function () {
+        if (this.files.length > 0) {
+            fileLabel.textContent = this.files[0].name;
+        } else {
+            fileLabel.textContent = 'Clique aqui para selecionar um arquivo';
+        }
+    });
+</script>
 {% endblock %}

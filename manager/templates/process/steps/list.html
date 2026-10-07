@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="w-full flex flex-col mt-2 gap-2">
+<div class="w-full flex flex-col gap-4">
     <!-- Form para adicionar novas etapas -->
     <div
         class="form-step flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-y-auto transition-all duration-1000 ease-in-out
@@ -90,7 +90,7 @@
             <h1 class="p-2">Etapas de: <b class="font-semibold">{{ process.name }}</b></h1>
 
             <input type="search" placeholder="procurar etapa..." data-table="steps-table"
-                class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
+                class="search-input w-full text-sm max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
             >
 
             {% if editing %}
@@ -118,7 +118,7 @@
             </colgroup>
         
             <thead>
-                <tr class="bg-gray-700 text-sm text-gray-200">
+                <tr class="border border-gray-700 bg-gray-700 text-sm text-gray-200">
                     <th class="font-semibold p-1">Etapa</th>
                     <th class="font-semibold p-1">Descrição</th>
                     <th class="font-semibold p-1">Seção envolvida</th>
@@ -127,9 +127,9 @@
                 </tr>
             </thead>
 
-            <tbody class="bg-gray-500">
+            <tbody class="bg-gray-200">
                 {% for step in steps %}
-                    <tr class="border-b border-gray-700 hover:bg-gray-400 transition">
+                    <tr class="border border-gray-700 hover:bg-stone-300 transition">
                         <td class="px-2 py-1 break-words">{{ step.order }}</td>
                         <td class="px-2 py-1 break-words">{{ step.description }}</td>
                         <td class="px-2 py-1 break-words">{{ step.department_involved|default:"Nenhum departamento envolvido" }}</td>
@@ -137,13 +137,13 @@
                         <td class="px-2 py-1">
                             <div class="flex flex-wrap justify-center items-center gap-2">
                                 <a href="{% url 'update-step' process.id step.id %}"
-                                    class="toggle-button text-white bg-green-700 border border-gray-400 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
+                                    class="toggle-button text-white bg-green-700 border border-gray-200 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
                                 >
                                     Editar
                                 </a>
 
                                 <a href="{% url 'delete-step' process.id step.id  %}"
-                                    class="text-white bg-red-700 border border-gray-400 hover:bg-red-600 transition p-2 rounded-md shadow-md font-semibold"
+                                    class="text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition p-2 rounded-md shadow-md font-semibold"
                                 >
                                     Deletar
                                 </a>

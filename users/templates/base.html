@@ -60,7 +60,7 @@
 
                     {% if perms.manager.view_organization %}
                         <a href="{% url 'general-vision' %}"
-                            class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            class="bg-gray-400 border {% if request.resolver_match.url_name == 'general-vision' %} border-sky-700 {% else %} border-gray-200 {% endif %} hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                         >
                             Visão Geral
                         </a>
@@ -68,31 +68,31 @@
                     
                     {% if perms.manager.change_department %}
                         <a href="{% url 'department' %}"
-                            class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            class="bg-gray-400 border {% if request.resolver_match.url_name == 'department' %} border-sky-700 {% else %} border-gray-200 {% endif %} hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                         >
                             Seção
                         </a>
 
                         <a href="{% url 'list-member' %}"
-                            class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            class="bg-gray-400 border {% if request.resolver_match.url_name == 'list-member' %} border-sky-700 {% else %} border-gray-200 {% endif %} hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                         >
                             Membros
                         </a>
 
                         <a href="{% url 'list-process' %}"
-                            class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            class="bg-gray-400 border {% if request.resolver_match.url_name == 'list-process' %} border-sky-700 {% else %} border-gray-200 {% endif %} hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                         >
                             Processos
                         </a>
 
                         <a href="{% url 'list-risk' %}"
-                            class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            class="bg-gray-400 border {% if request.resolver_match.url_name == 'list-risk' %} border-sky-700 {% else %} border-gray-200 {% endif %} hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                         >
                             Riscos
                         </a>
 
                         <a href="{% url 'documents' %}"
-                            class="bg-gray-400 border border-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            class="bg-gray-400 border {% if request.resolver_match.url_name == 'documents' %} border-sky-700 {% else %} border-gray-200 {% endif %} hover:bg-gray-300 transition px-4 py-2 rounded-md shadow-md font-semibold"
                         >
                             Documentos
                         </a>
