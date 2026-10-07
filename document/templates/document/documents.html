@@ -1,141 +1,145 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="w-full flex flex-col mt-8 gap-2">
-    <div class="flex flex-col p-2 bg-gray-300 border border-gray-500 rounded-md shadow-md">
-        <h2 class="font-semibold p-2">Gerador de Relatórios</h2>
-
-        <form method="POST" action="{% url 'generate' %}"
-            class="flex justify-center gap-2 text-sm font-semibold"
-        >
-            {% csrf_token %}
-
-            <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
-                {{ form.department.label_tag }}
-                {{ form.department }}
-                {{ form.department.errors }}
-            </div>
-
-            <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
-                {{ form.members.label_tag }}
-                {{ form.members }}
-                {{ form.members.errors }}
-            </div>
-
-            <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
-                {{ form.processes.label_tag }}
-                {{ form.processes }}
-                {{ form.processes.errors }}
-            </div>
-
-            <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
-                {{ form.steps.label_tag }}
-                {{ form.steps }}
-                {{ form.steps.errors }}
-            </div>
-
-            <!-- <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
-                {{ form.risks.label_tag }}
-                {{ form.risks }}
-                {{ form.risks.errors }}
-            </div> -->
-
-            <!-- <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
-                {{ form.member.label_tag }}
-                {{ form.member }}
-                {{ form.member.errors }}
-            </div> -->
-
-            <button type="submit"
-                class="text-white bg-blue-700 border border-gray-400 hover:bg-blue-600 cursor-pointer transition px-4 py-2 rounded-md shadow-md font-semibold"
-            >
-                Gerar Relatório
-            </button>
-        </form>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-6 gap-2">
-        <div class="md:col-span-1 flex flex-col md:h-[180px] items-center justify-center bg-gray-300 border border-gray-500 rounded-md shadow-md">
-            <form method="POST" enctype="multipart/form-data"
-                class="flex flex-col p-2 gap-2 text-center"
-            >
-                {% csrf_token %}
-
-                <label for="file_input" class="p-8 bg-gray-200 hover:bg-gray-100 cursor-pointer transition rounded-md shadow-md text-2xl italic text-gray-400">clique aqui</label>
-                <input type="file" name="file_input" id="file_input" class="hidden">
-
-                <button type="submit"
-                    class="w-[180px] text-sm text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+<div class="w-full flex flex-col gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
+        <div class="md:col-span-2 flex flex-col gap-4">
+            <div class="flex flex-col md:h-[180px] items-center justify-center bg-gray-300 border border-gray-500 rounded-md shadow-md">
+                <form method="POST" enctype="multipart/form-data"
+                    class="flex flex-col p-2 gap-2 text-center"
                 >
-                    Fazer upload
-                </button>
-            </form>
+                    {% csrf_token %}
+
+                    <label for="file_input" class="p-8 bg-gray-200 hover:bg-gray-100 cursor-pointer transition rounded-md shadow-md text-2xl italic text-gray-400">clique aqui</label>
+                    <input type="file" name="file_input" id="file_input" class="hidden">
+
+                    <button type="submit"
+                        class="w-[180px] text-sm text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    >
+                        Fazer upload
+                    </button>
+                </form>
+            </div>
+
+            <div class="flex flex-col items-center justify-center bg-gray-300 border border-gray-500 rounded-md shadow-md">
+                <h2 class="font-semibold p-2">Gerador de Relatórios</h2>
+
+                <form method="POST" action="{% url 'generate' %}"
+                    class="flex flex-col justify-center gap-2 p-2 text-sm font-semibold"
+                >
+                    {% csrf_token %}
+
+                    <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-between gap-2">
+                        {{ form.department.label_tag }}
+                        {{ form.department }}
+                        {{ form.department.errors }}
+                    </div>
+
+                    <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-between gap-2">
+                        {{ form.members.label_tag }}
+                        {{ form.members }}
+                        {{ form.members.errors }}
+                    </div>
+
+                    <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-between gap-2">
+                        {{ form.processes.label_tag }}
+                        {{ form.processes }}
+                        {{ form.processes.errors }}
+                    </div>
+
+                    <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-between gap-2">
+                        {{ form.steps.label_tag }}
+                        {{ form.steps }}
+                        {{ form.steps.errors }}
+                    </div>
+
+                    <!-- <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
+                        {{ form.risks.label_tag }}
+                        {{ form.risks }}
+                        {{ form.risks.errors }}
+                    </div> -->
+
+                    <!-- <div class="flex px-4 py-1 bg-gray-400 rounded-md shadow-md items-center justify-center gap-2">
+                        {{ form.member.label_tag }}
+                        {{ form.member }}
+                        {{ form.member.errors }}
+                    </div> -->
+
+                    <button type="submit"
+                        class="text-white mt-2 bg-blue-700 border border-gray-400 hover:bg-blue-600 cursor-pointer transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    >
+                        Gerar Relatório
+                    </button>
+                </form>
+            </div>
         </div>
 
-        <div class="md:col-span-5 grid grid-cols-1 md:grid-cols-4 gap-2 p-2 bg-gray-400 border border-gray-500 rounded-md shadow-md">
+        <div class="md:col-span-5 grid grid-cols-1 md:grid-cols-5 gap-2 p-2 bg-gray-400 border border-gray-500 rounded-md shadow-md">
             {% for doc in docs %}
-                <div class="flex flex-col items-center bg-gray-300 hover:bg-gray-200 cursor-pointer transition border border-gray-500 rounded-md shadow-md">
-                    <div class="p-2">
-                        <svg
-                            width="80"
-                            height="80"
-                            viewBox="0 0 60 60"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                d="M16 5H37L48 16V52C48 53.657 46.657 55 45 55H16C14.343 55 13 53.657 13 52V8C13 6.343 14.343 5 16 5Z"
-                                stroke="#1E293B"
-                                stroke-width="3"
-                                stroke-linejoin="round"
-                            />
+                <div>
+                    <div class="flex flex-col items-center bg-gray-300 hover:bg-gray-200 transition border border-gray-500 rounded-md shadow-md">
+                        <div class="p-2">
+                            <svg
+                                width="80"
+                                height="80"
+                                viewBox="0 0 60 60"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M16 5H37L48 16V52C48 53.657 46.657 55 45 55H16C14.343 55 13 53.657 13 52V8C13 6.343 14.343 5 16 5Z"
+                                    stroke="#1E293B"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
 
-                            <path
-                                d="M37 5V16H48"
-                                stroke="#1E293B"
-                                stroke-width="3"
-                                stroke-linejoin="round"
-                            />
+                                <path
+                                    d="M37 5V16H48"
+                                    stroke="#1E293B"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
 
-                            <path
-                                d="M21 27H40"
-                                stroke="#1E293B"
-                                stroke-width="3"
-                                stroke-linecap="round"
-                            />
+                                <path
+                                    d="M21 27H40"
+                                    stroke="#1E293B"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
 
-                            <path
-                                d="M21 35H40"
-                                stroke="#1E293B"
-                                stroke-width="3"
-                                stroke-linecap="round"
-                            />
+                                <path
+                                    d="M21 35H40"
+                                    stroke="#1E293B"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
 
-                            <path
-                                d="M21 43H34"
-                                stroke="#1E293B"
-                                stroke-width="3"
-                                stroke-linecap="round"
-                            />
-                        </svg>
-                    </div>
-                    
-                    <div class="p-2 text-sm text-center">
-                        <p>{{ doc.name }}</p>
-                    </div>
+                                <path
+                                    d="M21 43H34"
+                                    stroke="#1E293B"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </div>
+                        
+                        <div class="p-2 text-sm text-center">
+                            <p>{{ doc.name }}</p>
+                        </div>
 
-                    <div class="flex gap-2 p-2 text-sm font-semibold">
-                        <a href="{% url 'download-doc' doc.id %}"
-                            class="text-white bg-blue-700 border border-gray-400 hover:bg-blue-600 transition p-2 rounded-md shadow-md font-semibold"
-                        >
-                            Baixar
-                        </a>
+                        <div class="flex gap-2 p-2 text-sm font-semibold">
+                            <a href="{% url 'download-doc' doc.id %}"
+                                class="text-white bg-blue-700 border border-gray-400 hover:bg-blue-600 transition p-2 rounded-md shadow-md font-semibold"
+                            >
+                                Baixar
+                            </a>
 
-                        <a href="{% url 'delete-doc' doc.id %}"
-                            class="text-white bg-red-700 border border-gray-400 hover:bg-red-600 transition p-2 rounded-md shadow-md font-semibold"
-                        >
-                            Deletar
-                        </a>
+                            <a href="{% url 'delete-doc' doc.id %}"
+                                class="text-white bg-red-700 border border-gray-400 hover:bg-red-600 transition p-2 rounded-md shadow-md font-semibold"
+                            >
+                                Deletar
+                            </a>
+                        </div>
                     </div>
                 </div>
             {% empty %}

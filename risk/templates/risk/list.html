@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="w-full flex flex-col mt-2 gap-2">
+<div class="w-full flex flex-col gap-4">
     <!-- Form para adicionar novo processo -->
     <div data-editing="{% if editing %}true{% else %}false{% endif %}"
         class="form-risk flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-hidden transition-all duration-1000 ease-in-out
@@ -12,7 +12,7 @@
             {% endif %}"
     >
         <div class="flex items-center justify-between">
-            <h1 class="font-semibold">
+            <h1 class="font-semibold p-2">
                 {% if editing %}
                     Editando: <b>{{ risk.name }}</b>
                 {% else %}
