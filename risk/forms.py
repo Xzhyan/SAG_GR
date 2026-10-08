@@ -14,22 +14,42 @@ class RiskForm(forms.ModelForm):
             'process',
             'objective',
             'inherent_risk',
+
             'source_risk',
             'vulnerability',
             'consequence',
+            'probability_risk',
+            'intensity_risk',
+
             'preventive_control',
-            'detection_control'
+            'detection_control',
+            'contingency_plan',
+            'probability_control',
+            'intensity_control',
+
+            'probability_monitoring',
+            'intensity_monitoring',
         ]
 
         labels = {
             'process': "Processo afetado",
             'objective': "Objetivo do Processo",
             'inherent_risk': "Descrição do Risco",
+
             'source_risk': "Fonte do Risco",
             'vulnerability': "Vulnerabilidade",
             'consequence': "Consequência",
+            'probability_risk': "Probabilidade",
+            'intensity_risk': "Intensidade",
+
             'preventive_control': "Controle Preventivo",
-            'detection_control': "Controle de Detecção"
+            'detection_control': "Controle de Detecção",
+            'contingency_plan': "Plano de Contingência",
+            'probability_control': "Probabilidade",
+            'intensity_control': "Intensidade",
+
+            'probability_monitoring': "Probabilidade",
+            'intensity_monitoring': "Intensidade",
         }
 
         widgets = {
@@ -73,6 +93,20 @@ class RiskForm(forms.ModelForm):
                 }
             ),
 
+            'probability_risk': forms.NumberInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "1 a 5"
+                }
+            ),
+
+            'intensity_risk': forms.NumberInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "1 a 5"
+                }
+            ),
+
             'preventive_control': forms.TextInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
@@ -84,6 +118,41 @@ class RiskForm(forms.ModelForm):
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "oque pode ser feito para detectar o risco..."
+                }
+            ),
+
+            'contingency_plan': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "ação de resposta ao risco..."
+                }
+            ),
+
+            'probability_control': forms.NumberInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "1 a 5"
+                }
+            ),
+
+            'intensity_control': forms.NumberInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "1 a 5"
+                }
+            ),
+
+            'probability_monitoring': forms.NumberInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "1 a 5"
+                }
+            ),
+
+            'intensity_monitoring': forms.NumberInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "1 a 5"
                 }
             ),
         }

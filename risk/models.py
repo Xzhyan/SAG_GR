@@ -54,6 +54,8 @@ class Risk(TimeStampedModel, models.Model):
     # Definição do risco propriamente dito
     inherent_risk = models.TextField(max_length=500)
 
+    # ----- AVALIAÇÃO DE RISCOS ----- #
+
     # Qual a fonte causadora do risco
     source_risk = models.ForeignKey(
         SourceRisk,
@@ -67,11 +69,47 @@ class Risk(TimeStampedModel, models.Model):
     # Definição da consequência se o risco acontecer
     consequence = models.TextField(max_length=500)
 
+    probability_risk = models.PositiveIntegerField(
+        null=False,
+        blank=False
+    )
+    
+    intensity_risk = models.PositiveIntegerField(
+        null=False,
+        blank=False
+    )
+
+    # ----- ATIVIDADE DE CONTROLE ----- #
+
     # Definição sobre o que pode ser feito para prevenir que o risco ocorra
     preventive_control = models.TextField(max_length=500)
 
     # Definicação do que pode ser feito para detectar o risco
     detection_control = models.TextField(max_length=500)
+
+    contingency_plan = models.TextField(max_length=500)
+
+    probability_control = models.PositiveIntegerField(
+        null=False,
+        blank=False
+    )
+    
+    intensity_control = models.PositiveIntegerField(
+        null=False,
+        blank=False
+    )
+
+    # ----- MONITORAMENTO ----- #
+
+    probability_monitoring = models.PositiveIntegerField(
+        null=False,
+        blank=False
+    )
+    
+    intensity_monitoring = models.PositiveIntegerField(
+        null=False,
+        blank=False
+    )
 
     class Meta:
         constraints = [

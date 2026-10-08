@@ -10,6 +10,7 @@
             {% else %}
                 max-h-[500px] opacity-100 translate-y-0
             {% endif %}"
+        style="margin-top: -34px;"
     >
         <div class="flex items-center justify-between">
             <h1 class="font-semibold p-2">
@@ -31,60 +32,118 @@
             class="flex flex-col gap-2 text-sm font-semibold"
         >
             {% csrf_token %}
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-                <div class="flex flex-col gap-2">
-                    <div>
+            <div class="flex flex-col gap-2">
+                <hr class="border border-gray-500">
+
+                <h2 class="font-semibold">1. Identificação do Risco</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                    <div class="md:col-span-1 flex flex-col">
                         {{ form.process.label_tag }}
                         {{ form.process }}
                         {{ form.process.errors }}
                     </div>
-                    
-                    <div>
+
+                    <div class="md:col-span-1 flex flex-col">
                         {{ form.objective.label_tag }}
                         {{ form.objective }}
                         {{ form.objective.errors }}
                     </div>
-                </div>
 
-                <div class="flex flex-col gap-2">
-                    <div>
+                    <div class="md:col-span-1 flex flex-col">
                         {{ form.inherent_risk.label_tag }}
                         {{ form.inherent_risk }}
                         {{ form.inherent_risk.errors }}
                     </div>
+                </div>
 
-                    <div>
+                <hr class="border border-gray-500">
+
+                <h2 class="font-semibold">2. Avaliação de Risco</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-2">
+                    <div class="md:col-span-3 flex flex-col">
                         {{ form.source_risk.label_tag }}
                         {{ form.source_risk }}
                         {{ form.source_risk.errors }}
                     </div>
-                </div>
 
-                <div class="flex flex-col gap-2">
-                    <div>
+                    <div class="md:col-span-3 flex flex-col">
                         {{ form.vulnerability.label_tag }}
                         {{ form.vulnerability }}
                         {{ form.vulnerability.errors }}
                     </div>
 
-                    <div>
+                    <div class="md:col-span-3 flex flex-col">
                         {{ form.consequence.label_tag }}
                         {{ form.consequence }}
                         {{ form.consequence.errors }}
                     </div>
+
+                    <div class="md:col-span-1 flex flex-col">
+                        {{ form.probability_risk.label_tag }}
+                        {{ form.probability_risk }}
+                        {{ form.probability_risk.errors }}
+                    </div>
+
+                    <div class="md:col-span-1 flex flex-col">
+                        {{ form.intensity_risk.label_tag }}
+                        {{ form.intensity_risk }}
+                        {{ form.intensity_risk.errors }}
+                    </div>
                 </div>
 
-                <div class="flex flex-col gap-2">
-                    <div>
+                <hr class="border border-gray-500">
+
+                <h2 class="font-semibold">3. Atividade de Controle</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-2">
+                    <div class="md:col-span-3 flex flex-col">
                         {{ form.preventive_control.label_tag }}
                         {{ form.preventive_control }}
                         {{ form.preventive_control.errors }}
                     </div>
 
-                    <div>
+                    <div class="md:col-span-3 flex flex-col">
                         {{ form.detection_control.label_tag }}
                         {{ form.detection_control }}
                         {{ form.detection_control.errors }}
+                    </div>
+
+                    <div class="md:col-span-3 flex flex-col">
+                        {{ form.contingency_plan.label_tag }}
+                        {{ form.contingency_plan }}
+                        {{ form.contingency_plan.errors }}
+                    </div>
+
+                    <div class="md:col-span-1 flex flex-col">
+                        {{ form.probability_control.label_tag }}
+                        {{ form.probability_control }}
+                        {{ form.probability_control.errors }}
+                    </div>
+
+                    <div class="md:col-span-1 flex flex-col">
+                        {{ form.intensity_control.label_tag }}
+                        {{ form.intensity_control }}
+                        {{ form.intensity_control.errors }}
+                    </div>
+                </div>
+
+                <hr class="border border-gray-500">
+
+                <h2 class="font-semibold">4. Atividade de Monitoramento</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-2">
+                    <div class="md:col-span-1 flex flex-col">
+                        {{ form.probability_monitoring.label_tag }}
+                        {{ form.probability_monitoring }}
+                        {{ form.probability_monitoring.errors }}
+                    </div>
+
+                    <div class="md:col-span-1 flex flex-col">
+                        {{ form.intensity_monitoring.label_tag }}
+                        {{ form.intensity_monitoring }}
+                        {{ form.intensity_monitoring.errors }}
                     </div>
                 </div>
             </div>
@@ -183,19 +242,6 @@
                                 <p class="bg-gray-200 p-1">{{ risk.detection_control }}</p>
                             </div>
 
-                            <div class="flex h-full gap-2 items-center justify-center">
-                                <a href="{% url 'update-risk' risk.id %}"
-                                    class="text-white bg-green-700 border border-gray-200 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semiboldtext-white bg-green-700 border border-gray-400 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
-                                >
-                                    Editar
-                                </a>
-
-                                <a href="{% url 'delete-risk' risk.id %}"
-                                    class="text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition p-2 rounded-md shadow-md font-semibold"
-                                >
-                                    Deletar
-                                </a>
-                            </div>
                         </div>
                     </div>
 
@@ -223,10 +269,16 @@
                 formRisk.classList.toggle("-translate-y-2");
                 formRisk.classList.toggle("pointer-events-none");
 
-                formRisk.classList.toggle("max-h-[500px]");
+                formRisk.classList.toggle("max-h-[800px]");
                 formRisk.classList.toggle("opacity-100");
                 formRisk.classList.toggle("translate-y-0");
 
+                // Altera o margin-top para evitar o espaço vazio
+                if (formRisk.style.marginTop === "-34px") {
+                    formRisk.style.marginTop = "0px";
+                } else {
+                    formRisk.style.marginTop = "-34px";
+                }
             });
 
         });
@@ -234,7 +286,9 @@
         const editing = formRisk.dataset.editing === "true";
 
         if (editing) {
-            formRisk.classList.remove("max-h-[500px]");
+            formRisk.style.marginTop = "-34px";
+
+            formRisk.classList.remove("max-h-[800px]");
             formRisk.classList.remove("opacity-100");
             formRisk.classList.remove("translate-y-0");
 
@@ -247,7 +301,7 @@
                 formRisk.classList.remove("opacity-0");
                 formRisk.classList.remove("-translate-y-2");
 
-                formRisk.classList.add("max-h-[500px]");
+                formRisk.classList.add("max-h-[800px]");
                 formRisk.classList.add("opacity-100");
                 formRisk.classList.add("translate-y-0");
 

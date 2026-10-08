@@ -11,6 +11,7 @@
                 max-h-[500px] opacity-100 translate-y-0
             {% endif %}"
         data-editing="{% if editing %}true{% else %}false{% endif %}"
+        style="margin-top: -34px;"
     >
         <div class="flex justify-between">
             <h1 class="font-semibold">Adicionar novas etapas</h1>
@@ -254,7 +255,13 @@
                 formStep.classList.toggle("max-h-[500px]");
                 formStep.classList.toggle("opacity-100");
                 formStep.classList.toggle("translate-y-0");
-
+                
+                // Altera o margin-top para evitar o espaço vazio
+                if (formStep.style.marginTop === "-34px") {
+                    formStep.style.marginTop = "0px";
+                } else {
+                    formStep.style.marginTop = "-34px";
+                }
             });
 
         });
@@ -271,6 +278,8 @@
             formStep.classList.add("-translate-y-2");
 
             requestAnimationFrame(() => {
+                formStep.style.marginTop = "0px";
+
                 formStep.classList.remove("max-h-0");
                 formStep.classList.remove("opacity-0");
                 formStep.classList.remove("-translate-y-2");

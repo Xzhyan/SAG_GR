@@ -44,7 +44,7 @@ def documents(request: HttpRequest) -> HttpResponse:
         upload_file = request.FILES.get("file_input")
 
         # lista de arquivos aceitos
-        formats = ['pdf', 'txt', 'doc', 'docx', 'odt', 'rtf', 'md', 'tex', 'csv']
+        formats = ['pdf', 'txt', 'doc', 'docx', 'odt', 'rtf', 'md', 'tex', 'csv', '.xlsx', '.xls', '.xlsm', '.xlsb', '.xltx', '.xltm', '.ods', '.ots', '.csv', '.tsv', '.fods']
 
         if upload_file:
             # extensão do arquivo
