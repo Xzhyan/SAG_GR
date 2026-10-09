@@ -27,6 +27,8 @@ class RiskForm(forms.ModelForm):
             'probability_control',
             'intensity_control',
 
+            'effectiveness_control',
+            'effectiveness_detection',
             'probability_monitoring',
             'intensity_monitoring',
         ]
@@ -48,6 +50,8 @@ class RiskForm(forms.ModelForm):
             'probability_control': "Probabilidade",
             'intensity_control': "Intensidade",
 
+            'effectiveness_control': "Eficácia do Controle Preventivo",
+            'effectiveness_detection': "Eficácia do Controle de Detecção e Plano de Contingência",
             'probability_monitoring': "Probabilidade",
             'intensity_monitoring': "Intensidade",
         }
@@ -142,6 +146,18 @@ class RiskForm(forms.ModelForm):
                 }
             ),
 
+            'effectiveness_control': forms.Select(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
+                }
+            ),
+
+            'effectiveness_detection': forms.Select(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
+                }
+            ),
+
             'probability_monitoring': forms.NumberInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
@@ -162,6 +178,11 @@ class RiskForm(forms.ModelForm):
 
         self.fields['process'].empty_label = "selecione um processo"
         self.fields['source_risk'].empty_label = "selecione uma fonte"
+        for field in ['effectiveness_control', 'effectiveness_detection']:
+            self.fields[field].choices = [
+                ('', 'selecione uma opção'),
+                *self.fields[field].choices[1:]
+            ]
 
         if user:
             department = Department.objects.filter(

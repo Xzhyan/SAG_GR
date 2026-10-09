@@ -34,6 +34,13 @@ class SourceRisk(TimeStampedModel, models.Model):
 class Risk(TimeStampedModel, models.Model):
     """Modelo de Risco"""
 
+    class Effectiveness(models.TextChoices):
+        EFICAZ = "EFICAZ", "Eficaz"
+        INEFICAZ = "INEFICAZ", "Ineficaz"
+        NAO_AVALIADO = "NAO_AVALIADO", "Não avaliado"
+        NAO_CASO = "NAO_CASO", "Não é o caso"
+
+
     order = models.PositiveIntegerField()
 
     department = models.ForeignKey(
@@ -100,6 +107,22 @@ class Risk(TimeStampedModel, models.Model):
     )
 
     # ----- MONITORAMENTO ----- #
+    
+    # Eficacia dos controles preventivos
+    effectiveness_control = models.CharField(
+        max_length=15,
+        choices=Effectiveness.choices,
+        null=False,
+        blank=False
+    )
+
+    # Eficacia dos controles de detecção, plano de contingência
+    effectiveness_detection = models.CharField(
+        max_length=15,
+        choices=Effectiveness.choices,
+        null=False,
+        blank=False
+    )
 
     probability_monitoring = models.PositiveIntegerField(
         null=False,
