@@ -15,7 +15,7 @@
         <div class="flex items-center justify-between">
             <h1 class="font-semibold p-2">
                 {% if editing %}
-                    Editando: <b>{{ process.name }}</b>
+                    Editando: <b class="font-semibold">{{ process.name }}</b>
                 {% else %}
                     Adicionar novo processo
                 {% endif %}
@@ -96,7 +96,8 @@
                 <col class="w-[20%]">
                 <col class="w-[15%]">
                 <col class="w-[40%]">
-                <col class="w-[25%]">
+                <col class="w-[15%]">
+                <col class="w-[10%]">
             </colgroup>
 
             <thead>
@@ -104,6 +105,7 @@
                     <th class="font-semibold p-1">Nome do processo</th>
                     <th class="font-semibold p-1">Gestor</th>
                     <th class="font-semibold p-1">Descrição</th>
+                    <th class="font-semibold p-1">Detalhamento</th>
                     <th class="font-semibold p-1">Ações</th>
                 </tr>
             </thead>
@@ -119,9 +121,18 @@
                                 <a href="{% url 'steps' process.id %}"
                                     class="text-white bg-blue-700 border border-gray-200 hover:bg-blue-600 transition p-2 rounded-md shadow-md font-semibold"
                                 >
-                                    Detalhamento
+                                    Objetivos
                                 </a>
 
+                                <a href="{% url 'list-risk' process.id %}"
+                                    class="text-white bg-orange-500 border border-gray-200 hover:bg-orange-400 transition p-2 rounded-md shadow-md font-semibold"
+                                >
+                                    Riscos
+                                </a>
+                            </div>
+                        </td>
+                        <td class="px-2 py-1">
+                            <div class="flex flex-wrap justify-center items-center gap-2">
                                 <a href="{% url 'update-process' process.id %}"
                                     class="toggle-button text-white bg-green-700 border border-gray-200 hover:bg-green-600 transition p-2 rounded-md shadow-md font-semibold"
                                 >

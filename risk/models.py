@@ -1,7 +1,7 @@
 from django.db import models
 
 # manager model
-from manager.models import Department, Process
+from manager.models import Department, Process, ProcessStep
 
 
 class TimeStampedModel(models.Model):
@@ -15,7 +15,7 @@ class TimeStampedModel(models.Model):
 class SourceRisk(TimeStampedModel, models.Model):
     """Modelo das fontes de risco"""
 
-    name = models.TextField(
+    name = models.CharField(
         max_length=100,
         null=False,
         blank=False
@@ -43,12 +43,6 @@ class Risk(TimeStampedModel, models.Model):
 
     order = models.PositiveIntegerField()
 
-    department = models.ForeignKey(
-        Department,
-        on_delete=models.CASCADE,
-        related_name="risks"
-    )
-
     process = models.ForeignKey(
         Process,
         on_delete=models.CASCADE,
@@ -56,7 +50,11 @@ class Risk(TimeStampedModel, models.Model):
     )
 
     # Em que etapa do processo o risco ocorre
-    objective = models.TextField(max_length=200)
+    objective = models.ForeignKey(
+        ProcessStep,
+        on_delete=models.PROTECT,
+        related_name="risks"
+    )
 
     # Definição do risco propriamente dito
     inherent_risk = models.TextField(max_length=500)

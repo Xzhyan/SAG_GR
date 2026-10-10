@@ -2,6 +2,10 @@
 
 {% block content %}
 <div class="w-full flex flex-col gap-4">
+    <div class="p-2 bg-gray-300 border border-gray-500 text-center rounded-md shadow-md">
+        <h2>Objetivos do processo: <b class="font-semibold">{{ process.name }}</b></h2>
+    </div>
+
     <!-- Form para adicionar novas etapas -->
     <div
         class="form-step flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-y-auto transition-all duration-1000 ease-in-out
@@ -14,7 +18,7 @@
         style="margin-top: -34px;"
     >
         <div class="flex justify-between">
-            <h1 class="font-semibold">Adicionar novas etapas</h1>
+            <h1 class="font-semibold">Adicionar objetivos</h1>
 
             <a href="{% url 'steps' process.id %}"
                 class="w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
@@ -32,7 +36,7 @@
                 <div class="step w-full grid grid-cols-1 md:grid-cols-10 gap-2 font-semibold">
                     <div class="md:col-span-1 flex items-center justify-center">
                         <span class="step-number bg-gray-200 rounded-md shadow-md border border-gray-400 px-4 py-2">
-                            Etapa: {% if editing %}{{ form.order }}{% else %}{{ next_order }}{% endif %}
+                            Objetivo: {% if editing %}{{ form.order }}{% else %}{{ next_order }}{% endif %}
                         </span>
                     </div>
 
@@ -88,9 +92,7 @@
     <!-- Lista de etapas do processo -->
     <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
         <div class="flex items-center justify-between">
-            <h1 class="p-2">Etapas de: <b class="font-semibold">{{ process.name }}</b></h1>
-
-            <input type="search" placeholder="procurar etapa..." data-table="steps-table"
+            <input type="search" placeholder="procurar Objetivo..." data-table="steps-table"
                 class="search-input w-full text-sm max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
             >
 
@@ -98,13 +100,13 @@
                 <a href="{% url 'steps' process.id %}"
                     class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
                 >
-                    Adicionar novas estapas
+                    Adicionar objetivos
                 </a>
             {% else %}
                 <button type="button"
                     class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
                 >
-                    Adicionar novas estapas
+                    Adicionar objetivos
                 </button>
             {% endif %}
         </div>
@@ -120,7 +122,7 @@
         
             <thead>
                 <tr class="border border-gray-700 bg-gray-700 text-sm text-gray-200">
-                    <th class="font-semibold p-1">Etapa</th>
+                    <th class="font-semibold p-1">Objetivo</th>
                     <th class="font-semibold p-1">Descrição</th>
                     <th class="font-semibold p-1">Seção envolvida</th>
                     <th class="font-semibold p-1">Org. externa envolvida</th>
@@ -154,7 +156,7 @@
                 {% empty %}
                     <tr>
                         <td colspan="5" class="px-2 py-1 text-center">
-                            Nenhuma etapa cadastrada para este processo.
+                            Nenhuma objetivo cadastrado para este processo.
                         </td>
                     </tr>
                 {% endfor %}
@@ -194,7 +196,7 @@
                 
                 // Proximo numero da ordem de etapas
                 const stepNumber = step.querySelector(".step-number");
-                stepNumber.textContent = `Etapa: ${initialOrder + index}`;
+                stepNumber.textContent = `Objetivo: ${initialOrder + index}`;
 
                 // Altera os nomes
                 description.name = `step_${index}_description`;

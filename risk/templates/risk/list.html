@@ -2,6 +2,10 @@
 
 {% block content %}
 <div class="w-full flex flex-col gap-4">
+    <div class="p-2 bg-gray-300 border border-gray-500 text-center rounded-md shadow-md">
+        <h2>Riscos do processo: <b class="font-semibold">{{ process.name }}</b></h2>
+    </div>
+
     <!-- Form para adicionar novo processo -->
     <div data-editing="{% if editing %}true{% else %}false{% endif %}"
         class="form-risk flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 overflow-hidden transition-all duration-1000 ease-in-out
@@ -21,7 +25,7 @@
                 {% endif %}
             </h1>
 
-            <a href="{% url 'list-risk' %}"
+            <a href="{% url 'list-risk' process.id %}"
                 class="w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
             >
                 Cancelar
@@ -37,23 +41,24 @@
 
                 <h2 class="font-semibold">1. Identificação do Risco</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-                    <div class="md:col-span-1 flex flex-col">
-                        {{ form.process.label_tag }}
-                        {{ form.process }}
-                        {{ form.process.errors }}
-                    </div>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
 
-                    <div class="md:col-span-1 flex flex-col">
+                    <div class="md:col-span-2 flex flex-col">
                         {{ form.objective.label_tag }}
                         {{ form.objective }}
                         {{ form.objective.errors }}
                     </div>
 
-                    <div class="md:col-span-1 flex flex-col">
+                    <div class="md:col-span-2 flex flex-col">
                         {{ form.inherent_risk.label_tag }}
                         {{ form.inherent_risk }}
                         {{ form.inherent_risk.errors }}
+                    </div>
+
+                    <div class="md:col-span-1 flex flex-col">
+                        {{ form.source_risk.label_tag }}
+                        {{ form.source_risk }}
+                        {{ form.source_risk.errors }}
                     </div>
                 </div>
 
@@ -62,11 +67,6 @@
                 <h2 class="font-semibold">2. Avaliação de Risco</h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-11 gap-2">
-                    <div class="md:col-span-3 flex flex-col">
-                        {{ form.source_risk.label_tag }}
-                        {{ form.source_risk }}
-                        {{ form.source_risk.errors }}
-                    </div>
 
                     <div class="md:col-span-3 flex flex-col">
                         {{ form.vulnerability.label_tag }}
@@ -173,7 +173,6 @@
             </div>
         </form>
     </div>
-
     <!-- Lista de riscos -->
     <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
         <div class="flex justify-between">
@@ -199,125 +198,23 @@
         </div>
 
         <!-- Tabela de Riscos -->
-        {% for process in process_risks %}
-            <div class="flex flex-col gap-2 border-3 border-red-700 rounded-md shadow-md p-2">
-                <h2>Processo: <b class="font-semibold">{{ process.name }}</b></h2>
-
-                {% for risk in process.risks.all %}
-                    <div class="flex flex-col gap-2 text-sm">
-                        <h3 class="font-semibold mt-6">Risco número: {{ risk.order }}</h3>
-
-                        <div class="grid grid-cols-1 md:grid-cols-7 gap-2">
-                            <div class="md:col-span-3 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Objetivos do processo</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.objective }}</p>
-                            </div>
-
-                            <div class="md:col-span-3 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Risco inerente</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.inherent_risk }}</p>
-                            </div>
-
-                            <div class="md:col-span-1 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Fonte do Risco</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.source_risk }}</p>
-                            </div>
+        <div class="flex flex-col text-sm">
+            {% for risk in risks %}
+                <div class="flex flex-col bg-gray-30 border border-gray-500 rounded-md shadow-md p-2">
+                    <div class="grid grid-cols-1 md:grid-cols-5">
+                        <div class="flex flex-col">
+                            <h3>Objetivo do processo</h3>
+                            <p>{{ risk.objective }}</p>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
-                            <div class="md:col-span-5 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Vulnerabilidade</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.vulnerability }}</p>
-                            </div>
-
-                            <div class="md:col-span-5 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Consequência</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.consequence }}</p>
-                            </div>
-
-                            <div class="md:col-span-1 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Probabilidade</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.probability_risk }}</p>
-                            </div>
-
-                            <div class="md:col-span-1 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Intensidade</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.intensity_risk }}</p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
-                            <div class="md:col-span-4 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Controle Preventivo</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.preventive_control }}</p>
-                            </div>
-
-                            <div class="md:col-span-3 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Controle de Detecção</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.detection_control }}</p>
-                            </div>
-
-                            <div class="md:col-span-3 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Plano de Contingência</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.contingency_plan }}</p>
-                            </div>
-
-                            <div class="md:col-span-1 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Probabilidade</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.probability_control }}</p>
-                            </div>
-
-                            <div class="md:col-span-1 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Intensidade</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.intensity_control }}</p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
-                            <div class="md:col-span-5 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Eficácia do Controle Preventivo</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.effectiveness_control }}</p>
-                            </div>
-
-                            <div class="md:col-span-5 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Eficácia do Controle de Detecção e Plano de Contingência</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.effectiveness_detection }}</p>
-                            </div>
-
-                            <div class="md:col-span-1 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Probabilidade</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.probability_monitoring }}</p>
-                            </div>
-
-                            <div class="md:col-span-1 flex flex-col border border-gray-500">
-                                <h3 class="bg-gray-400 p-1 font-semibold">Intensidade</h3>
-                                
-                                <p class="bg-gray-200 p-1">{{ risk.intensity_monitoring }}</p>
-                            </div>
-                        </div>
                     </div>
-                {% endfor %}
-            </div>
-        {% empty %}
-            <div class="flex flex-col gap-2 border-3 text-center border-red-700 rounded-md shadow-md p-2">
-                <p>Nenhum risco cadastrado...</p>
-            </div>
-        {% endfor %}
+                </div>
+            {% empty %}
+                <div class="flex flex-col bg-gray-200 text-center border border-gray-500 rounded-md shadow-md p-2">
+                    <p>Nenhum risco foi cadastrado nesse processo...</p>
+                </div>
+            {% endfor %}
+        </div>
     </div>
 </div>
 <script>

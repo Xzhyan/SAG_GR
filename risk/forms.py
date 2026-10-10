@@ -2,7 +2,7 @@ from django import forms
 
 # models
 from .models import Risk
-from manager.models import Department, Process
+from manager.models import ProcessStep
 
 
 class RiskForm(forms.ModelForm):
@@ -11,7 +11,6 @@ class RiskForm(forms.ModelForm):
     class Meta:
         model = Risk
         fields = [
-            'process',
             'objective',
             'inherent_risk',
 
@@ -34,9 +33,8 @@ class RiskForm(forms.ModelForm):
         ]
 
         labels = {
-            'process': "Processo afetado",
             'objective': "Objetivo do Processo",
-            'inherent_risk': "Descrição do Risco",
+            'inherent_risk': "Risco Inerente",
 
             'source_risk': "Fonte do Risco",
             'vulnerability': "Vulnerabilidade",
@@ -57,16 +55,9 @@ class RiskForm(forms.ModelForm):
         }
 
         widgets = {
-            'process': forms.Select(
+            'objective': forms.Select(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
-                }
-            ),
-
-            'objective': forms.TextInput(
-                attrs={
-                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
-                    'placeholder': "etapa em que o risco acontece..."
                 }
             ),
 
@@ -172,27 +163,27 @@ class RiskForm(forms.ModelForm):
                 }
             ),
         }
-
-    def __init__(self, *args, user=None, **kwargs):
+            
+    def __init__(self, *args, process_id=None, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['process'].empty_label = "selecione um processo"
         self.fields['source_risk'].empty_label = "selecione uma fonte"
+
+        # Ajustes no campo do objetive
+        self.fields['objective'].empty_label = "selecione um objetivo"
+        self.fields['objective'].label_from_instance = lambda obj: obj.description
+
         for field in ['effectiveness_control', 'effectiveness_detection']:
             self.fields[field].choices = [
                 ('', 'selecione uma opção'),
                 *self.fields[field].choices[1:]
             ]
 
-        if user:
-            department = Department.objects.filter(
-                manager=user
-            ).first()
+        # Filtro dos objetivos com base no process_id
+        if process_id:
+            self.fields['objective'].queryset = ProcessStep.objects.filter(
+                process=process_id
+            )
 
-            if department:
-                self.fields['process'].queryset = Process.objects.filter(
-                    department=department
-                )
-
-            else:
-                self.fields['process'].queryset = Process.objects.none()
+        else:
+            self.fields['objective'].queryset = ProcessStep.objects.none()

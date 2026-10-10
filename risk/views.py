@@ -15,7 +15,7 @@ from django.core.exceptions import PermissionDenied
 
 
 @login_required
-def list_risk(request: HttpRequest) -> HttpResponse:
+def list_risk(request: HttpRequest, id: int) -> HttpResponse:
     """Tela que lista os riscos"""
 
     # permissões
@@ -29,19 +29,15 @@ def list_risk(request: HttpRequest) -> HttpResponse:
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
+    process = get_object_or_404(Process, id=id)
     department = get_object_or_404(Department, manager=request.user)
 
-    process_risks = Process.objects.filter(
-        department=department,
-        risks__isnull=False
-    ).prefetch_related("risks").distinct()
-
     if request.method == 'POST':
-        form = RiskForm(request.POST)
+        form = RiskForm(request.POST, process_id=process)
 
         if form.is_valid():
             risk = form.save(commit=False)
-            risk.department = department
+            risk.process = process
             risk.order = Risk.objects.filter(
                 department=department,
                 process=risk.process
@@ -55,8 +51,6 @@ def list_risk(request: HttpRequest) -> HttpResponse:
                 object_id=risk.id,
                 changes={
                     'order': str(risk.order),
-                    'department': str(risk.department),
-                    'process': str(risk.process),
                     'objective': str(risk.objective),
                     'inherent_risk': str(risk.inherent_risk),
                     'source_risk': str(risk.source_risk),
@@ -68,22 +62,28 @@ def list_risk(request: HttpRequest) -> HttpResponse:
             )
 
             messages.success(request, "Risco adicionado com sucesso!")
-            return redirect('list-risk')
+            return redirect('list-risk', id=process.id)
 
         else:
             messages.error(request, "Erro ao adicionar risco!")
 
     else:
-        form = RiskForm(user=request.user)
+        form = RiskForm(process_id=process.id)
+
+    risks = Risk.objects.filter(
+        process=process
+    )
 
     context = {
         'form': form,
-        'process_risks': process_risks,
+        'risks': risks,
+        'process': process
     }
 
     return render(request, 'risk/list.html', context)
 
 
+# AJUSTAR MELHOR, COM BASE NO NOVO MODELO, REMOVER DEPARTMENT
 @login_required
 def update_risk(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de atualizar o risco"""
@@ -113,8 +113,6 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
                 object_id=risk.id,
                 changes={
                     'order': str(risk.order),
-                    'department': str(risk.department),
-                    'process': str(risk.process),
                     'objective': str(risk.objective),
                     'inherent_risk': str(risk.inherent_risk),
                     'source_risk': str(risk.source_risk),
