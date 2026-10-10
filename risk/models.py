@@ -1,7 +1,7 @@
 from django.db import models
 
 # manager model
-from manager.models import Department, Process, ProcessStep
+from manager.models import Process, ProcessStep
 
 
 class TimeStampedModel(models.Model):

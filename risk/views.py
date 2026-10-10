@@ -30,7 +30,6 @@ def list_risk(request: HttpRequest, id: int) -> HttpResponse:
         raise PermissionDenied()
 
     process = get_object_or_404(Process, id=id)
-    department = get_object_or_404(Department, manager=request.user)
 
     if request.method == 'POST':
         form = RiskForm(request.POST, process_id=process)
@@ -39,7 +38,6 @@ def list_risk(request: HttpRequest, id: int) -> HttpResponse:
             risk = form.save(commit=False)
             risk.process = process
             risk.order = Risk.objects.filter(
-                department=department,
                 process=risk.process
             ).count() + 1
             risk.save()
@@ -91,17 +89,11 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
     if not request.user.has_perm('risk.change_risk'):
         raise PermissionDenied()
 
-    department = get_object_or_404(Department, manager=request.user)
-
-    process_risks = Process.objects.filter(
-        department=department,
-        risks__isnull=False
-    ).prefetch_related("risks").distinct()
-
     risk = get_object_or_404(Risk, id=id)
+    risks = get_list_or_404(Risk, process=risk.process.id) # como usa a mesma view de list, precisa para exibir os riscos
 
     if request.method == 'POST':
-        form = RiskForm(user=request.user, data=request.POST, instance=risk)
+        form = RiskForm(data=request.POST, instance=risk, process_id=risk.process.id)
 
         if form.is_valid():
             risk = form.save()
@@ -118,24 +110,35 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
                     'source_risk': str(risk.source_risk),
                     'vulnerability': str(risk.vulnerability),
                     'consequence': str(risk.consequence),
+                    'probability_risk': str(risk.probability_risk),
+                    'intensity_risk': str(risk.intensity_risk),
                     'preventive_control': str(risk.preventive_control),
                     'detection_control': str(risk.detection_control),
+                    'contingency_plan': str(risk.contingency_plan),
+                    'probability_control': str(risk.probability_control),
+                    'intensity_control': str(risk.intensity_control),
+                    'effectiveness_control': str(risk.effectiveness_control),
+                    'effectiveness_detection': str(risk.effectiveness_detection),
+                    'probability_monitoring': str(risk.probability_monitoring),
+                    'intensity_monitoring': str(risk.intensity_monitoring),
+                    
                 }
             )
 
             messages.success(request, "Risco atualizado com sucesso!")
-            return redirect('list-risk')
+            return redirect('list-risk', id=risk.process.id)
 
         else:
             messages.error(request, "Erro ao atualizar o risco!")
 
     else:
-        form = RiskForm(user=request.user, instance=risk)
+        form = RiskForm(instance=risk, process_id=risk.process.id)
 
     context = {
         'form': form,
-        'process_risks': process_risks,
         'risk': risk,
+        'risks': risks,
+        'process': risk.process,
         'editing': True,
     }
 
@@ -149,7 +152,7 @@ def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
     if not request.user.has_perm('risk.delete_risk'):
         raise PermissionDenied()
 
-    risk = get_object_or_404(Risk, pk=id)
+    risk = get_object_or_404(Risk, id=id)
 
     AuditLog.objects.create(
         modified_by=request.user,
@@ -157,7 +160,6 @@ def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
         model_name=Risk.__name__,
         object_id=risk.id,
         changes={
-            'department': str(risk.department),
             'process': str(risk.process),
             'objective': str(risk.objective),
             'inherent_risk': str(risk.inherent_risk)
@@ -175,4 +177,4 @@ def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
     Risk.objects.bulk_update(risks, ['order'])
 
     messages.success(request, "Risco deletado com sucesso!")
-    return redirect('list-risk')
+    return redirect('list-risk', id=risk.process.id)
