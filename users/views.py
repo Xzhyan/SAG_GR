@@ -115,7 +115,8 @@ def profile(request: HttpRequest) -> HttpResponse:
 
     else:
         form = NewPasswordChangeForm(request.user)
-        form_access = AccessRequestForm()
+    
+    form_access = AccessRequestForm()
 
     # Seção do usuário logado
     department = Department.objects.filter(manager=request.user).first()

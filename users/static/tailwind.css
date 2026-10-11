@@ -266,9 +266,6 @@
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
-  .mt-6 {
-    margin-top: calc(var(--spacing) * 6);
-  }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
   }
@@ -315,17 +312,11 @@
   .h-\[240px\] {
     height: 240px;
   }
-  .h-full {
-    height: 100%;
-  }
   .max-h-0 {
     max-height: 0px;
   }
   .max-h-\[500px\] {
     max-height: 500px;
-  }
-  .max-h-\[800px\] {
-    max-height: 800px;
   }
   .max-h-\[2000px\] {
     max-height: 2000px;
@@ -768,9 +759,6 @@
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .md\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
     .md\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -791,9 +779,6 @@
     }
     .md\:grid-cols-11 {
       grid-template-columns: repeat(11, minmax(0, 1fr));
-    }
-    .md\:grid-cols-12 {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
     .md\:grid-cols-14 {
       grid-template-columns: repeat(14, minmax(0, 1fr));
