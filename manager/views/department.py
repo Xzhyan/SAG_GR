@@ -36,7 +36,7 @@ def department(request: HttpRequest) -> HttpResponse:
 
     except Department.DoesNotExist:
         messages.info(request, "Seu usuário não esta vinculado a uma Seção/Departamento")
-        return redirect('user-login')
+        return redirect('profile')
 
     # tratamento do form de atualizar seção
     if request.method == 'POST':
