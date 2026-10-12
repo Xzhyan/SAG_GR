@@ -1,7 +1,7 @@
 {% extends 'users/base.html' %}
 
 {% block content %}
-<div class="w-full flex flex-col mt-10 gap-4">
+<div class="w-full flex flex-col mt-10 gap-8">
     <div class="flex flex-col p-2 gap-2 text-center">
         <h2 class="text-lg italic">Olá <b class="font-semibold">{{ request.user.username }}</b> bem-vindo ao sitema <b class="font-semibold">SAG-GR</b></h2>
 
@@ -128,7 +128,7 @@
 
         {% if request.user.is_authenticated %}
             <a href="{% url 'profile' %}"
-                class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                class="w-[200px] text-white cursor-pointer mx-auto text-center text-lg bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-6 py-4 rounded-md shadow-md font-semibold"
             >
                 Acessar o painel
             </a>

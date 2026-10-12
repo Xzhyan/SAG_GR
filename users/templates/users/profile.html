@@ -1,62 +1,60 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="w-full flex flex-col gap-2">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="grid grid-cols-1 md:grid-cols-6 items-center justify-center bg-gray-300 border-3 border-sky-900 rounded-md shadow-md">
-            <div class="md:col-span-2 flex items-center justify-center p-2">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    width="60"
-                    height="60"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round">
+<div class="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="flex flex-col gap-4 bg-gray-300 border-3 border-sky-900 rounded-md shadow-md p-2">
+        <div class="flex items-center justify-center p-2">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                width="60"
+                height="60"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
 
-                    <circle cx="12" cy="8" r="4"/>
-                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
 
-                </svg>
-            </div>
-
-            <div class="md:col-span-4 flex flex-col gap-2 p-2">
-                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
-                    Seu usuário: <b class="font-semibold">{{ user.username }}</b>
-                </span>
-                
-                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
-                    Nível de acesso: <b class="font-semibold">{{ user.get_role_display }}</b>
-                </span>
-            </div>
+            </svg>
         </div>
 
-        <div class="flex flex-col items-center justify-center p-2 bg-gray-300 border-3 border-gray-600 rounded-md shadow-md">
-            {% if department %}
-                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
-                    Gestor da seção: <b class="font-semibold">{{ department.name }}</b>
-                </span>
-            {% else %}
-                <form method="POST"
-                    class="w-full flex flex-col gap-2 p-2 border-3 border-red-600 rounded-md shadow-md font-semibold"
-                >
-                    <h3 class="font-semibold text-red-600">Você não tem seção, solicite acesso para gerenciar uma:</h3>
-
-                    {% csrf_token %}
-                    {{ form_access.as_p }}
-
-                    <button type="submit" name="form_name" value="department"
-                        class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                    >
-                        Solicitar
-                    </button>
-                </form>
-            {% endif %}
+        <div class="md:col-span-4 flex flex-col gap-2 p-2 text-sm">
+            <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                Seu usuário: <b class="font-semibold">{{ user.username }}</b>
+            </span>
+            
+            <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                Nível de acesso: <b class="font-semibold">{{ user.get_role_display }}</b>
+            </span>
         </div>
     </div>
 
-    <div class="flex flex-col mx-auto gap-2 p-2 bg-gray-300 border-3 border-sky-900 rounded-md shadow-md">
+    <div class="flex flex-col gap-4 items-center justify-center bg-gray-300 border-3 {% if department %} border-sky-900 {% else %} border-red-600 {% endif %} rounded-md shadow-md p-2">
+        {% if department %}
+            <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                Gestor da seção: <b class="font-semibold">{{ department.name }}</b>
+            </span>
+        {% else %}
+            <form method="POST"
+                class="flex flex-col gap-4 p-2 font-semibold text-sm"
+            >
+                <h3 class="font-semibold text-red-600">Você não tem seção, solicite acesso para gerenciar uma:</h3>
+
+                {% csrf_token %}
+                {{ form_access.as_p }}
+
+                <button type="submit" name="form_name" value="department"
+                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Solicitar
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    <div class="flex flex-col gap-4 bg-gray-300 border-3 border-sky-900 rounded-md shadow-md p-2">
         <h2 class="font-semibold p-2 text-center">Alterar a senha de acesso</h2>
         
         <form method="POST"
