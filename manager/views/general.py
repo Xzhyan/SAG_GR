@@ -88,7 +88,7 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     )
 
     # Riscos
-    risks = Risk.objects.filter(department=department)
+    risks = Risk.objects.filter(process__department=department)
 
     # Contagem de riscos por nível
     # risk_levels = risks.aggregate(
