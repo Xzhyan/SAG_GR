@@ -1,15 +1,22 @@
 from django.urls import path
 
 # views
-from .views import general, department, member, process, step
+from .views import admin_view, general, department, member, process, step
 
 urlpatterns = [
     # General
     path('', general.general_vision, name='general-vision'),
     path('full/<int:id>/', general.full_vision, name='full-vision'),
 
+    # Admin
+    path('admin-page/', admin_view.admin_page, name='admin-page'),
+    path('access/authorize/<int:id>/', admin_view.access_authorize, name='access-authorize'),
+    path('access/deny/<int:id>/', admin_view.access_deny, name='access-deny'),
+
     # Department
     path('department/', department.department, name='department'),
+    path('department/change/<int:id>/', department.change_department, name='change-department'),
+    path('department/delete/<int:id>/', department.delete_department, name='delete-department'),
 
     # Membros
     path('members/list/', member.list_member, name='list-member'),

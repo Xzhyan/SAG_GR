@@ -9,12 +9,14 @@ class DepartmentForm(forms.ModelForm):
         model = Department
         fields = [
             'name',
-            'description'
+            'description',
+            'manager'
         ]
 
         labels = {
             'name': "Nome",
-            'description': "Descrição"
+            'description': "Descrição",
+            'manager': "Gestor"
         }
 
         widgets = {
@@ -30,5 +32,16 @@ class DepartmentForm(forms.ModelForm):
                     'class': "w-full font-normal h-[80px] bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "descrição da seção/departamento"
                 }
+            ),
+
+            'manager': forms.Select(
+                attrs={
+                    'class': "w-full font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
+                }
             )
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        
+        self.fields['manager'].empty_label = "sem gestor"

@@ -49,13 +49,23 @@ def list_risk(request: HttpRequest, id: int) -> HttpResponse:
                 object_id=risk.id,
                 changes={
                     'order': str(risk.order),
+                    'process': str(risk.process),
                     'objective': str(risk.objective),
                     'inherent_risk': str(risk.inherent_risk),
                     'source_risk': str(risk.source_risk),
                     'vulnerability': str(risk.vulnerability),
                     'consequence': str(risk.consequence),
+                    'probability_risk': str(risk.probability_risk),
+                    'intensity_risk': str(risk.intensity_risk),
                     'preventive_control': str(risk.preventive_control),
                     'detection_control': str(risk.detection_control),
+                    'contingency_plan': str(risk.contingency_plan),
+                    'probability_control': str(risk.probability_control),
+                    'intensity_control': str(risk.intensity_control),
+                    'effectiveness_control': str(risk.effectiveness_control),
+                    'effectiveness_detection': str(risk.effectiveness_detection),
+                    'probability_monitoring': str(risk.probability_monitoring),
+                    'intensity_monitoring': str(risk.intensity_monitoring)
                 }
             )
 
@@ -105,6 +115,7 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
                 object_id=risk.id,
                 changes={
                     'order': str(risk.order),
+                    'process': str(risk.process),
                     'objective': str(risk.objective),
                     'inherent_risk': str(risk.inherent_risk),
                     'source_risk': str(risk.source_risk),
@@ -120,8 +131,7 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
                     'effectiveness_control': str(risk.effectiveness_control),
                     'effectiveness_detection': str(risk.effectiveness_detection),
                     'probability_monitoring': str(risk.probability_monitoring),
-                    'intensity_monitoring': str(risk.intensity_monitoring),
-                    
+                    'intensity_monitoring': str(risk.intensity_monitoring)
                 }
             )
 
@@ -156,7 +166,7 @@ def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
 
     AuditLog.objects.create(
         modified_by=request.user,
-        action=AuditLog.Action.CREATE,
+        action=AuditLog.Action.DELETE,
         model_name=Risk.__name__,
         object_id=risk.id,
         changes={

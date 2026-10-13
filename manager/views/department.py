@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
@@ -81,3 +81,55 @@ def department(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'manager/department.html', context)
+
+
+
+@login_required
+def change_department(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela do adminitrador"""
+
+    department = get_object_or_404(Department, id=id)
+
+    if request.method == 'POST':
+        form = DepartmentForm(request.POST, instance=department)
+
+        if form.is_valid():
+            department = form
+            department.save()
+
+            messages.success(request, "Seção atualizada com sucesso!")
+            return redirect('admin-page')
+
+        else:
+            messages.error(request, "Erro ao atualizar a seção!")
+
+    else:
+        form = DepartmentForm(instance=department)
+
+    departments = Department.objects.all()
+
+    context = {
+        'departments': departments,
+        'department': department,
+        'form': form,
+        'editing': True,
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def delete_department(request:  HttpRequest, id: int) -> HttpResponse:
+    """Deleta o departamento"""
+
+    department = get_object_or_404(Department, id=id)
+
+    try:
+        department.delete()
+
+    except Exception as e:
+        messages.error(request, str(e))
+
+    messages.success(request, "Seção deletada com sucesso!")
+    return redirect('admin-page')
+

@@ -15,7 +15,7 @@ from django.core.files.storage import default_storage
 
 # models
 from .models import Document
-from manager.models import Department, Process, ProcessStep, Member
+from manager.models import Department, Process, ProcessStep, Member, AuditLog
 from risk.models import Risk
 
 # forms
@@ -62,6 +62,17 @@ def documents(request: HttpRequest) -> HttpResponse:
                 name = upload_file.name
             )
             document.file.save(file_path, upload_file) # salva o arquivo no banco e no archives
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Document.__name__,
+                object_id=document.id,
+                changes={
+                    'user': str(document.user),
+                    'name': str(document.name)
+                }
+            )
 
             messages.success(request, "O arquivo foi enviado com sucesso!")
             return redirect('documents')
@@ -121,11 +132,23 @@ def delete_doc(request: HttpRequest, id: int) -> HttpResponse:
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
-    doc = get_object_or_404(Document, id=id)
+    document = get_object_or_404(Document, id=id)
 
     try:
-        doc.file.delete(save=False)
-        doc.delete()
+        document.file.delete(save=False)
+
+        AuditLog.objects.create(
+            modified_by=request.user,
+            action=AuditLog.Action.DELETE,
+            model_name=Document.__name__,
+            object_id=document.id,
+            changes={
+                'user': str(document.user.username),
+                'name': str(document.name)
+            }
+        )
+
+        document.delete()
 
         messages.success(request, "Documento deletado com sucesso!")
         return redirect('documents')
