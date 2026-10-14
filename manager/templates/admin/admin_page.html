@@ -2,129 +2,34 @@
 
 {% block content %}
 <div class="w-full flex flex-col gap-4">
-    <div class="bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-        <h2 class="font-semibold p-2">Painel Administrativo</h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-            <h2 class="font-semibold p-2">Solicitações de acesso</h2>
-
-            <table class="w-full table-fixed text-center text-sm">
-                <thead>
-                    <tr class="border border-gray-700 bg-gray-700 text-gray-200">
-                        <th class="font-semibold p-1">Usuário</th>
-                        <th class="font-semibold p-1">Seção</th>
-                        <th class="font-semibold p-1">Ação</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-gray-200">
-                    {% for access in access_requests %}
-                        <tr class="border border-gray-700 hover:bg-stone-300 transition">
-                            <td class="px-2 py-1 break-words">{{ access.user }}</td>
-                            <td class="px-2 py-1 break-words">{{ access.department }}</td>
-                            <td class="px-2 py-1">
-                                <div class="flex flex-wrap items-center justify-center gap-2">
-                                    <a href="{% url 'access-authorize' access.id %}"
-                                        class="w-24 text-white bg-green-700 border border-gray-200 hover:bg-green-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                                    >
-                                        Autorizar
-                                    </a>
-
-                                    <a href="{% url 'access-deny' access.id %}"
-                                        class="w-24 text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                                    >
-                                        Negar
-                                    </a>
-                                </div>
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr class="border border-gray-700 hover:bg-stone-300 transition">
-                            <td colspan="3" class="px-2 py-1">Nenhuma solicitação de acesso...</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-        <!-- Departamentos -->
-        <div class="md:col-span-3 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-            <h2 class="font-semibold p-2">Seções da OM</h2>
-            
-            <table class="w-full table-fixed text-center text-sm">
-                <thead>
-                    <tr class="border border-gray-700 bg-gray-700 text-gray-200">
-                        <th class="font-semibold p-1">Nome</th>
-                        <th class="font-semibold p-1">Gestor</th>
-                        <th class="font-semibold p-1">Ação</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-gray-200">
-                    {% for department in departments %}
-                        <tr class="border border-gray-700 hover:bg-stone-300 transition">
-                            <td class="px-2 py-1 break-words">{{ department.name }}</td>
-                            <td class="px-2 py-1 break-words">{{ department.manager|default:"sem gestor" }}</td>
-                            <td class="px-2 py-1">
-                                <div class="flex flex-wrap items-center justify-center gap-2">
-                                    <a href="{% url 'change-department' department.id %}"
-                                        class="w-24 text-white bg-green-700 border border-gray-200 hover:bg-green-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                                    >
-                                        Editar
-                                    </a>
-
-                                    <a href="{% url 'delete-department' department.id %}"
-                                        class="w-24 text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                                    >
-                                        Deletar
-                                    </a>
-                                </div>
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    <div class="grid grid-cols-1 md:grid-cols-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <div>
+            <h2 class="font-semibold p-2">Painel Administrativo</h2>
         </div>
 
-        <div class="md:col-span-2 flex flex-col bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-            <div class="flex items-center justify-between">
-                {% if editing %}
-                    <h2>Editando: <b class="font-semibold p-2">{{ department.name }}</b></h2>
-
-                    <a href="{% url 'admin-page' %}"
-                        class="w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
-                    >
-                        Cancelar
-                    </a>
-                {% else %}
-                    <h2 class="font-semibold p-2">Adicionar seção</h2>
-                {% endif %}
-            </div>
-            
-            <form method="POST"
-                class="flex flex-col gap-2 font-semibold text-sm"
+        <div class="flex items-center justify-end gap-2">
+            <a href="{% url 'admin-page' %}"
+                class="bg-sky-900 hover:bg-sky-700 border border-gray-200 text-center text-white rounded-md shadow-md p-2 cursor-pointer transition"
             >
-                {% csrf_token %}
+                Usuários
+            </a>
 
-                {{ form.as_p }}
-
-                <button type="submit"
-                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
-                >
-                    {% if editing %}
-                        Salvar
-                    {% else %}
-                        Adicionar
-                    {% endif %}
-                </button>
-            </form>
+            <a href="{% url 'department-page' %}"
+                class="bg-sky-900 hover:bg-sky-700 border border-gray-200 text-center text-white rounded-md shadow-md p-2 cursor-pointer transition"
+            >
+                Seções
+            </a>
         </div>
+    </div>
+
+    <!-- Usuários -->
+    <div class="{% if not user_page %} hidden {% endif %} grid grid-cols-1 md:grid-cols-5 gap-4">
+        {% include 'admin/components/users.html' %}
+    </div>
+
+    <!-- Departamentos -->
+    <div class="{% if not department_page %} hidden {% endif %} grid grid-cols-1 md:grid-cols-5 gap-4">
+        {% include 'admin/components/departments.html' %}
     </div>
 </div>
 {% endblock %}

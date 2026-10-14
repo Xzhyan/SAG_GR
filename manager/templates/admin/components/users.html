@@ -1,0 +1,131 @@
+<div class= "md:col-span-3 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+    <h2 class="font-semibold p-2">Lista de usuários do sistema</h2>
+
+    <table class="w-full table-fixed text-center text-sm">
+        <colgroup>
+            <col class="w-[15%]">
+            <col class="w-[15%]">
+            <col class="w-[15%]">
+            <col class="w-[25%]">
+            <col class="w-[30%]">
+        </colgroup>
+
+        <thead>
+            <tr class="border border-gray-700 bg-gray-700 text-gray-200">
+                <th class="font-semibold p-1">Usuário</th>
+                <th class="font-semibold p-1">Cargo</th>
+                <th class="font-semibold p-1">Permissões</th>
+                <th class="font-semibold p-1">Seção</th>
+                <th class="font-semibold p-1">Ação</th>
+            </tr>
+        </thead>
+        <tbody class="bg-gray-200">
+            {% for user in users %}
+                <tr class="border border-gray-700 hover:bg-stone-300 transition">
+                    <td class="px-2 py-1 break-words">{{ user.username }}</td>
+                    <td class="px-2 py-1 break-words">{{ user.get_role_display }}</td>
+                    <td class="px-2 py-1 break-words">
+                        {% for group in user.groups.all %}
+                            {{ group.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            sem grupo de permissões
+                        {% endfor %}
+                    </td>
+                    <td class="px-2 py-1 break-words">{{ user.department }}</td>
+                    <td class="px-2 py-1">
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <a href="{% url 'change-user' user.id %}"
+                                class="w-24 text-white bg-green-700 border border-gray-200 hover:bg-green-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            >
+                                Editar
+                            </a>
+
+                            <a href=""
+                                class="w-24 text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            >
+                                Deletar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr class="border border-gray-700 hover:bg-stone-300 transition">
+                    <td colspan="4" class="px-2 py-1">Nenhum usuário cadastrado...</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="{% if not editing %} hidden {% endif %} md:col-span-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+    <div class="flex items-center justify-between">
+        <h2>Editando: <b class="font-semibold">{{ user.username }}</b></h2>
+
+        <a href="{% url 'admin-page' %}"
+            class="w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+        >
+            Cancelar
+        </a>
+    </div>
+
+    <form method="POST"
+        class="flex flex-col gap-2 font-semibold text-sm"
+    >
+        {% csrf_token %}
+
+        {{ form_user.as_p }}
+
+        <button type="submit"
+            class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+        >
+            Salvar
+        </button>
+    </form>
+</div>
+
+<div class="{% if editing %} hidden {% endif %} md:col-span-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+    <h2 class="font-semibold p-2">Solicitações de acesso</h2>
+
+    <table class="w-full table-fixed text-center text-sm">
+        <colgroup>
+            <col class="w-[20%]">
+            <col class="w-[40%]">
+            <col class="w-[40%]">
+        </colgroup>
+
+        <thead>
+            <tr class="border border-gray-700 bg-gray-700 text-gray-200">
+                <th class="font-semibold p-1">Usuário</th>
+                <th class="font-semibold p-1">Seção</th>
+                <th class="font-semibold p-1">Ação</th>
+            </tr>
+        </thead>
+        <tbody class="bg-gray-200">
+            {% for access in access_requests %}
+                <tr class="border border-gray-700 hover:bg-stone-300 transition">
+                    <td class="px-2 py-1 break-words">{{ access.user }}</td>
+                    <td class="px-2 py-1 break-words">{{ access.department }}</td>
+                    <td class="px-2 py-1">
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <a href="{% url 'access-authorize' access.id %}"
+                                class="w-24 text-white bg-green-700 border border-gray-200 hover:bg-green-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            >
+                                Autorizar
+                            </a>
+
+                            <a href="{% url 'access-deny' access.id %}"
+                                class="w-24 text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                            >
+                                Negar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr class="border border-gray-700 hover:bg-stone-300 transition">
+                    <td colspan="3" class="px-2 py-1">Nenhuma solicitação de acesso...</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

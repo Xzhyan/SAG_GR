@@ -83,7 +83,6 @@ def department(request: HttpRequest) -> HttpResponse:
     return render(request, 'manager/department.html', context)
 
 
-
 @login_required
 def change_department(request: HttpRequest, id: int) -> HttpResponse:
     """Tela do adminitrador"""
@@ -98,7 +97,7 @@ def change_department(request: HttpRequest, id: int) -> HttpResponse:
             department.save()
 
             messages.success(request, "Seção atualizada com sucesso!")
-            return redirect('admin-page')
+            return redirect('department-page')
 
         else:
             messages.error(request, "Erro ao atualizar a seção!")
@@ -112,6 +111,11 @@ def change_department(request: HttpRequest, id: int) -> HttpResponse:
         'departments': departments,
         'department': department,
         'form': form,
+
+        # pages
+        'user_page': False,
+        'department_page': True,
+
         'editing': True,
     }
 
@@ -131,5 +135,5 @@ def delete_department(request:  HttpRequest, id: int) -> HttpResponse:
         messages.error(request, str(e))
 
     messages.success(request, "Seção deletada com sucesso!")
-    return redirect('admin-page')
+    return redirect('department-page')
 

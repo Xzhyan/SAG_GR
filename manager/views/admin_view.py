@@ -15,39 +15,84 @@ from users.models import AccessRequest
 
 # forms
 from ..forms.department_form import DepartmentForm
+from users.forms import ChangeUserForm # form para editar usuário
 
 
 @login_required
 def admin_page(request: HttpRequest) -> HttpResponse:
     """Tela do adminitrador"""
 
-    if request.method == 'POST':
-        form = DepartmentForm(request.POST)
-
-        if form.is_valid():
-            department = form
-            department.save()
-
-            messages.success(request, "Nova seção adicionada com sucesso!")
-            return redirect('admin-page')
-
-        else:
-            messages.error(request, "Erro ao adicionar a seção!")
-
-    else:
-        form = DepartmentForm()
-
-    departments = Department.objects.all()
-
     access_requests = AccessRequest.objects.filter(is_active=True)
+
+    users = User.objects.filter(
+        
+        is_active=True
+    )
+
+    # form
+    form_department = DepartmentForm()
    
     context = {
-        'departments': departments,
+        'form_department': form_department,
+        'users': users,
         'access_requests': access_requests,
-        'form': form,
+
+        # pages
+        'user_page': True,
+        'department_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def change_user(request: HttpRequest, id: int) -> HttpResponse:
+    """Atualiza o usuário"""
+
+    user = get_object_or_404(User, id=id)
+
+    if request.method == 'POST':
+        form_user = ChangeUserForm(request.POST, instance=user)
+
+        if form_user.is_valid():
+            form_user.save()
+
+            messages.success(request, "Usuário atualizado com sucesso!")
+
+        else:
+            messages.error(request, "Erro ao atualizar o usuário!")
+
+    else:
+        form_user = ChangeUserForm(instance=user)
+
+    users = User.objects.filter(is_active=True) # para manter a lista de users
+
+    context = {
+        'users': users,
+        'user': user,
+        'form_user': form_user,
+
+        # pages
+        'user_page': True,
+        'department_page': False,
+
+        'editing': True,
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def delete_user(request: HttpRequest, id: int) -> HttpResponse:
+    """Deletar o usuário pelo id"""
+
+    user = get_object_or_404(User, id=id)
+
+    user.is_active=False
+    user.save()
+
+    messages.success(request, "Usuário deletado com sucesso!")
+    return redirect('admin-page')
 
 
 def access_authorize(request: HttpRequest, id: int) -> HttpResponse:
@@ -81,3 +126,36 @@ def access_deny(request: HttpRequest, id: int) -> HttpResponse:
 
     messages.error(request, f"Solicitação negada!")
     return redirect('admin-page')
+
+
+@login_required
+def department_page(request: HttpRequest) -> HttpResponse:
+    """Cria um novo departamento"""
+
+    if request.method == 'POST':
+        form = DepartmentForm(request.POST)
+
+        if form.is_valid():
+            department = form
+            department.save()
+
+            messages.success(request, "Nova seção adicionada com sucesso!")
+
+        else:
+            messages.error(request, "Erro ao adicionar a seção!")
+
+    else:
+        form = DepartmentForm()
+
+    departments = Department.objects.all()
+
+    context = {
+        'form': form,
+        'departments': departments,
+
+        # pages
+        'user_page': False,
+        'department_page': True,
+    }
+
+    return render(request, 'admin/admin_page.html', context)

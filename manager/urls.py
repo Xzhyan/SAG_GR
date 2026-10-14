@@ -9,9 +9,16 @@ urlpatterns = [
     path('full/<int:id>/', general.full_vision, name='full-vision'),
 
     # Admin
-    path('admin-page/', admin_view.admin_page, name='admin-page'),
+    path('admin/', admin_view.admin_page, name='admin-page'),
+
+    # Admin/User
+    path('admin/change/user/<int:id>/', admin_view.change_user, name='change-user'),
+    path('admin/delete/user/<int:id>/', admin_view.delete_user, name='delete-user'),
     path('access/authorize/<int:id>/', admin_view.access_authorize, name='access-authorize'),
     path('access/deny/<int:id>/', admin_view.access_deny, name='access-deny'),
+
+    # Admin/Department
+    path('admin/departments/', admin_view.department_page, name='department-page'),
 
     # Department
     path('department/', department.department, name='department'),

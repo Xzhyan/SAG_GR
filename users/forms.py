@@ -59,7 +59,7 @@ class RegisterForm(UserCreationForm):
         label="Confirme a senha",
         widget=forms.PasswordInput(
             attrs={
-                'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-400 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                 'placeholder': "digite a mesma senha"
             }
         )
@@ -119,3 +119,39 @@ class AccessRequestForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields['department'].empty_label = "selecione a sua seção"
+
+
+class ChangeUserForm(forms.ModelForm):
+    """Form para atualizar o usuário"""
+
+    class Meta:
+        model = User
+        fields = ['role', 'groups']
+
+        labels = {
+            'role': "Nível de acesso",
+            'groups': "Grupo de permissões"
+        }
+
+        widgets = {
+            'role': forms.Select(
+                attrs={
+                    'class': "w-full font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none ",
+                }
+            ),
+
+            'groups': forms.SelectMultiple(
+                attrs={
+                    'class': (
+                        'w-full font-normal bg-gray-200 hover:bg-gray-100'
+                        'transition p-2 rounded-md shadow-md border border-gray-400 '
+                        'outline-none [&>option]:p-2 [&>option:checked]:bg-gray-400'
+                    ),
+                }
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['role'].empty_label = "selecione o nível de acesso"
