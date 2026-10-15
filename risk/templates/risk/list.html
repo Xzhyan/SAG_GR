@@ -25,7 +25,7 @@
                 {% endif %}
             </h1>
 
-            <a href="{% url 'list-risk' process.id %}"
+            <a href="{% url 'process-risk' process.id %}"
                 class="w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
             >
                 Cancelar
@@ -183,7 +183,7 @@
                 >
 
                 {% if editing %}
-                    <a href="{% url 'list-risk' process.id %}"
+                    <a href="{% url 'process-risk' process.id %}"
                         class="toggle-button text-white cursor-pointer text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
                     >
                         Adicionar novo risco

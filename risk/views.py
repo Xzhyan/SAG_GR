@@ -15,7 +15,7 @@ from django.core.exceptions import PermissionDenied
 
 
 @login_required
-def list_risk(request: HttpRequest, id: int) -> HttpResponse:
+def process_risk(request: HttpRequest, id: int) -> HttpResponse:
     """Tela que lista os riscos"""
 
     # permissões
@@ -77,7 +77,7 @@ def list_risk(request: HttpRequest, id: int) -> HttpResponse:
             )
 
             messages.success(request, "Risco adicionado com sucesso!")
-            return redirect('list-risk', id=process.id)
+            return redirect('process-risk', id=process.id)
 
         else:
             messages.error(request, "Erro ao adicionar risco!")
@@ -143,7 +143,7 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
             )
 
             messages.success(request, "Risco atualizado com sucesso!")
-            return redirect('list-risk', id=risk.process.id)
+            return redirect('process-risk', id=risk.process.id)
 
         else:
             messages.error(request, "Erro ao atualizar o risco!")
@@ -194,4 +194,4 @@ def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
     Risk.objects.bulk_update(risks, ['order'])
 
     messages.success(request, "Risco deletado com sucesso!")
-    return redirect('list-risk', id=risk.process.id)
+    return redirect('process-risk', id=risk.process.id)
