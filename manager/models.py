@@ -73,23 +73,18 @@ class Organization(TimeStampedModel, models.Model):
         blank=True
     )
     
-    email = models.EmailField(
-        blank=True
-    )
+    email = models.EmailField()
 
     phone = models.CharField(
-        max_length=20,
-        blank=True
+        max_length=20
     )
 
     address = models.CharField(
-        max_length=255,
-        blank=True
+        max_length=255
     )
 
     city = models.CharField(
-        max_length=100,
-        blank=True
+        max_length=100
     )
 
     state = models.CharField(

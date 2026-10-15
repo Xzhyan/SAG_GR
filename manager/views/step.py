@@ -7,7 +7,7 @@ from django.http import HttpRequest, HttpResponse
 from django.core.exceptions import PermissionDenied
 
 # models
-from ..models import Process, ProcessStep, AuditLog
+from ..models import Department, Process, ProcessStep, AuditLog
 
 # forms
 from ..forms.step_form import StepForm, UpdateStepForm
@@ -27,6 +27,13 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
+
+    try: # verifica se o usuário tem departamento vinculado
+        department = Department.objects.get(manager=request.user)
+
+    except Department.DoesNotExist:
+        messages.info(request, "Seu usuário não esta vinculado a uma Seção")
+        return redirect('profile')
 
     process = get_object_or_404(Process, pk=id)
 

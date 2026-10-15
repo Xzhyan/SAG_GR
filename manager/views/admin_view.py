@@ -15,6 +15,7 @@ from users.models import AccessRequest
 
 # forms
 from ..forms.department_form import DepartmentForm
+from ..forms.organization_form import OrganizationForm
 from users.forms import ChangeUserForm # form para editar usuário
 
 
@@ -73,6 +74,7 @@ def change_user(request: HttpRequest, id: int) -> HttpResponse:
         'form_user': form_user,
 
         # pages
+        'org_page': False,
         'user_page': True,
         'department_page': False,
 
@@ -154,8 +156,41 @@ def department_page(request: HttpRequest) -> HttpResponse:
         'departments': departments,
 
         # pages
+        'org_page': False,
         'user_page': False,
         'department_page': True,
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def organization_page(request: HttpRequest) -> HttpResponse:
+    """Tela da organização"""
+
+    if request.method == 'POST':
+        form = OrganizationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, "Organização criada com sucesso!")
+            messages.info(request, "Agora você já pode iniciar os trabalhos...")
+            return redirect('admin-page')
+
+    else:
+        form = OrganizationForm()
+
+    org = Organization.objects.first()
+
+    context = {
+        'form': form,
+        'org': org,
+
+        # pages
+        'org_page': True,
+        'user_page': False,
+        'department_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)

@@ -28,6 +28,13 @@ def list_process(request: HttpRequest) -> HttpResponse:
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
+    try: # verifica se o usuário tem departamento vinculado
+        department = Department.objects.get(manager=request.user)
+
+    except Department.DoesNotExist:
+        messages.info(request, "Seu usuário não esta vinculado a uma Seção")
+        return redirect('profile')
+
     if request.method == 'POST': # Trata o form de criação tbm
         department = get_object_or_404(Department, manager=request.user)
 

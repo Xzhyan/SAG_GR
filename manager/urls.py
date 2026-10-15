@@ -10,6 +10,7 @@ urlpatterns = [
 
     # Admin
     path('admin/', admin_view.admin_page, name='admin-page'),
+    path('admin/organization', admin_view.organization_page, name='organization-page'),
 
     # Admin/User
     path('admin/change/user/<int:id>/', admin_view.change_user, name='change-user'),
