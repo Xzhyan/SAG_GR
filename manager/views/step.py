@@ -129,7 +129,7 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
         form = UpdateStepForm(request.POST, instance=step)
 
         if form.is_valid():
-            step = form.save()
+            form.save()
 
             AuditLog.objects.create(
                 modified_by=request.user,

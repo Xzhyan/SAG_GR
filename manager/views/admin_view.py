@@ -56,7 +56,7 @@ def change_user(request: HttpRequest, id: int) -> HttpResponse:
         form_user = ChangeUserForm(request.POST, instance=user)
 
         if form_user.is_valid():
-            changed_user = form_user.save()
+            form_user.save()
 
             AuditLog.objects.create(
                 modified_by=request.user,
@@ -64,9 +64,9 @@ def change_user(request: HttpRequest, id: int) -> HttpResponse:
                 model_name=User.__name__,
                 object_id=user.id,
                 changes={
-                    'role': str(changed_user.role),
+                    'role': str(user.role),
                     'groups': list(
-                        changed_user.groups.values_list('name', flat=True)
+                        user.groups.values_list('name', flat=True)
                     ),
                 }
             )
@@ -114,8 +114,8 @@ def delete_user(request: HttpRequest, id: int) -> HttpResponse:
         model_name=User.__name__,
         object_id=user.id,
         changes={
-            'name': str(user.username),
-            'role': str(user.is_active)
+            'username': str(user.username),
+            'is_active': str(user.is_active)
         }
     )
 
@@ -167,7 +167,19 @@ def department_page(request: HttpRequest) -> HttpResponse:
             department = form
             department.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Department.__name__,
+                object_id=department.id,
+                changes={
+                    'name': str(department.name),
+                    'description': str(department.description)
+                }
+            )
+
             messages.success(request, "Nova seção adicionada com sucesso!")
+            return redirect('department-page')
 
         else:
             messages.error(request, "Erro ao adicionar a seção!")
@@ -199,7 +211,17 @@ def organization_page(request: HttpRequest) -> HttpResponse:
         form = OrganizationForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            org = form.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Organization.__name__,
+                object_id=org.id,
+                changes={
+                    'name': str(org.name)
+                }
+            )
 
             messages.success(request, "Organização criada com sucesso!")
             messages.info(request, "Agora você já pode iniciar os trabalhos...")
@@ -239,6 +261,25 @@ def change_organization(request: HttpRequest, id: int) -> HttpResponse:
         if form.is_valid():
             form.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=Organization.__name__,
+                object_id=org.id,
+                changes={
+                    'name': str(org.name),
+                    'acronym': str(org.acronym),
+                    'code': str(org.code),
+                    'linked': str(org.linked),
+                    'cnpj': str(org.cnpj),
+                    'email': str(org.email),
+                    'phone': str(org.phone),
+                    'address': str(org.address),
+                    'city': str(org.city),
+                    'state': str(org.state),
+                }
+            )
+
             messages.success(request, "Organização atualizada com sucesso!")
             return redirect('organization-page')
 
@@ -273,7 +314,18 @@ def risk_page(request: HttpRequest) -> HttpResponse:
         form = SourceRiskForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            source = form.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=SourceRisk.__name__,
+                object_id=source.id,
+                changes={
+                    'name': str(source.name),
+                    'description': str(source.description)
+                }
+            )
 
             messages.success(request, "Fonte de risco adicionada com sucesso!")
             return redirect('risk-page')
@@ -313,6 +365,17 @@ def change_source_risk(request: HttpRequest, id: int) -> HttpResponse:
         if form.is_valid():
             form.save()
 
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=SourceRisk.__name__,
+                object_id=source.id,
+                changes={
+                    'name': str(source.name),
+                    'description': str(source.description)
+                }
+            )
+
             messages.success(request, "Fonte de risco atualizada com sucesso!")
             return redirect('risk-page')
 
@@ -347,6 +410,18 @@ def delete_source_risk(request: HttpResponse, id: int) -> HttpResponse:
     """Deleta a fonte de risco"""
 
     source = get_object_or_404(SourceRisk, id=id)
+
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=SourceRisk.__name__,
+        object_id=source.id,
+        changes={
+            'name': str(source.name),
+            'description': str(source.description)
+        }
+    )
+
     source.delete()
 
     messages.success(request, "Fonte de risco deletada com sucesso!")

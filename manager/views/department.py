@@ -43,16 +43,16 @@ def department(request: HttpRequest) -> HttpResponse:
         form = DepartmentForm(request.POST, instance=department)
 
         if form.is_valid():
-            dpt_updated = form.save()
+            form.save()
 
             AuditLog.objects.create(
                 modified_by=request.user,
                 action=AuditLog.Action.UPDATE,
                 model_name=Department.__name__,
-                object_id=dpt_updated.id,
+                object_id=department.id,
                 changes={
-                    'name': dpt_updated.name,
-                    'description': dpt_updated.description
+                    'name': str(department.name),
+                    'description': str(department.description)
                 }
             )
 
@@ -93,8 +93,19 @@ def change_department(request: HttpRequest, id: int) -> HttpResponse:
         form = DepartmentForm(request.POST, instance=department)
 
         if form.is_valid():
-            department = form
-            department.save()
+            form.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=Department.__name__,
+                object_id=department.id,
+                changes={
+                    'name': str(department.name),
+                    'manager': str(department.manager),
+                    'description': str(department.description)
+                }
+            )
 
             messages.success(request, "Seção atualizada com sucesso!")
             return redirect('department-page')
@@ -128,12 +139,17 @@ def delete_department(request:  HttpRequest, id: int) -> HttpResponse:
 
     department = get_object_or_404(Department, id=id)
 
-    try:
-        department.delete()
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=Department.__name__,
+        object_id=department.id,
+        changes={
+            'name': str(department.name)
+        }
+    )
 
-    except Exception as e:
-        messages.error(request, str(e))
+    department.delete()
 
     messages.success(request, "Seção deletada com sucesso!")
     return redirect('department-page')
-

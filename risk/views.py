@@ -113,7 +113,7 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
         form = RiskForm(data=request.POST, instance=risk, process_id=risk.process.id)
 
         if form.is_valid():
-            risk = form.save()
+            form.save()
 
             AuditLog.objects.create(
                 modified_by=request.user,

@@ -98,7 +98,7 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
         form = ProcessForm(user=request.user, data=request.POST, instance=process)
 
         if form.is_valid():
-            process = form.save()
+            form.save()
 
             AuditLog.objects.create(
                 modified_by=request.user,

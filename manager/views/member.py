@@ -92,7 +92,7 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
         form = MemberForm(request.POST, instance=member)
 
         if form.is_valid():
-            member = form.save()
+            form.save()
 
             AuditLog.objects.create(
                 modified_by=request.user,
