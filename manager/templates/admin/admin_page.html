@@ -8,6 +8,12 @@
         </div>
 
         <div class="flex items-center justify-end gap-2">
+            <a href="{% url 'organization-page' %}"
+                class="bg-sky-900 hover:bg-sky-700 border border-gray-200 text-center text-white rounded-md shadow-md p-2 cursor-pointer transition"
+            >
+                Organização
+            </a>
+
             <a href="{% url 'admin-page' %}"
                 class="bg-sky-900 hover:bg-sky-700 border border-gray-200 text-center text-white rounded-md shadow-md p-2 cursor-pointer transition"
             >
@@ -20,6 +26,11 @@
                 Seções
             </a>
         </div>
+    </div>
+
+    <!-- Organização -->
+    <div class="{% if not org_page %} hidden {% endif %} flex flex-col gap-4">
+        {% include 'admin/components/organization.html' %}
     </div>
 
     <!-- Usuários -->

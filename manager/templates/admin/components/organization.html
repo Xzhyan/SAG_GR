@@ -1,0 +1,77 @@
+{% if not org %}
+    <div class="md:col-span-3 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <h2 class="font-semibold p-2">Adicionar uma Organização</h2>
+        
+        <form method="POST"
+            class="flex flex-col gap-2 font-semibold text-sm"
+        >
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 grid-cols-5 gap-2">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit"
+                class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+            >
+                Adicionar
+            </button>
+        </form>
+    </div>
+{% else %}
+    <div class="md:col-span-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <h2 class="font-semibold p-2">Organização</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2 p-2 text-sm">
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Nome:</span>
+                <span>{{ org.name }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Sigla:</span>
+                <span>{{ org.acronym }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Código:</span>
+                <span>{{ org.code }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Vínculo:</span>
+                <span>{{ org.linked }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">CNPJ:</span>
+                <span>{{ org.cnpj }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">E-mail:</span>
+                <span>{{ org.email }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Contato:</span>
+                <span>{{ org.phone }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Endereço:</span>
+                <span>{{ org.address }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Cidade:</span>
+                <span>{{ org.city }}</span>
+            </div>
+
+            <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
+                <span class="font-semibold">Estado:</span>
+                <span>{{ org.state }}</span>
+            </div>
+        </div>
+    </div>
+{% endif %}
