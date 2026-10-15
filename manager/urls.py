@@ -11,6 +11,7 @@ urlpatterns = [
     # Admin
     path('admin/', admin_view.admin_page, name='admin-page'),
     path('admin/organization', admin_view.organization_page, name='organization-page'),
+    path('admin/organization/change/<int:id>/', admin_view.change_organization, name='change-organization'),
 
     # Admin/User
     path('admin/change/user/<int:id>/', admin_view.change_user, name='change-user'),
@@ -20,6 +21,11 @@ urlpatterns = [
 
     # Admin/Department
     path('admin/departments/', admin_view.department_page, name='department-page'),
+
+    # Admin/Risks
+    path('admin/risks/', admin_view.risk_page, name='risk-page'),
+    path('admin/risks/change/<int:id>/', admin_view.change_source_risk, name='change-source-risk'),
+    path('admin/risks/delete/<int:id>/', admin_view.delete_source_risk, name='delete-source-risk'),
 
     # Department
     path('department/', department.department, name='department'),

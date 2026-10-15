@@ -1,7 +1,7 @@
 from django import forms
 
 # models
-from .models import Risk
+from .models import Risk, SourceRisk
 from manager.models import ProcessStep
 
 
@@ -187,3 +187,35 @@ class RiskForm(forms.ModelForm):
 
         else:
             self.fields['objective'].queryset = ProcessStep.objects.none()
+
+
+class SourceRiskForm(forms.ModelForm):
+    """Form para adicionar fonte de risco"""
+
+    class Meta:
+        model = SourceRisk
+        fields = [
+            'name',
+            'description'
+        ]
+
+        labels = {
+            'name': "Nome",
+            'description': "Descrição"
+        }
+
+        widgets = {
+            'name': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "nome da fonte de risco..."
+                }
+            ),
+
+            'description': forms.TextInput(
+                attrs={
+                    'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
+                    'placeholder': "descrição da fonte de risco..."
+                }
+            ),
+        }

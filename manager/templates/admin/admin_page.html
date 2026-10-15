@@ -25,6 +25,12 @@
             >
                 Seções
             </a>
+
+            <a href="{% url 'risk-page' %}"
+                class="bg-sky-900 hover:bg-sky-700 border border-gray-200 text-center text-white rounded-md shadow-md p-2 cursor-pointer transition"
+            >
+                Riscos
+            </a>
         </div>
     </div>
 
@@ -41,6 +47,11 @@
     <!-- Departamentos -->
     <div class="{% if not department_page %} hidden {% endif %} grid grid-cols-1 md:grid-cols-5 gap-4">
         {% include 'admin/components/departments.html' %}
+    </div>
+
+    <!-- Riscos -->
+    <div class="{% if not risk_page %} hidden {% endif %} grid grid-cols-1 md:grid-cols-5 gap-4">
+        {% include 'admin/components/risks.html' %}
     </div>
 </div>
 {% endblock %}

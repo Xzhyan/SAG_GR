@@ -10,13 +10,15 @@ from django.contrib.auth import get_user_model
 User = get_user_model()
 
 # models
-from ..models import Organization, Department
+from ..models import Organization, Department, AuditLog
 from users.models import AccessRequest
+from risk.models import SourceRisk
 
 # forms
 from ..forms.department_form import DepartmentForm
 from ..forms.organization_form import OrganizationForm
 from users.forms import ChangeUserForm # form para editar usuário
+from risk.forms import SourceRiskForm
 
 
 @login_required
@@ -29,18 +31,16 @@ def admin_page(request: HttpRequest) -> HttpResponse:
         
         is_active=True
     )
-
-    # form
-    form_department = DepartmentForm()
    
     context = {
-        'form_department': form_department,
         'users': users,
         'access_requests': access_requests,
 
         # pages
+        'org_page': False,
         'user_page': True,
         'department_page': False,
+        'risk_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
@@ -56,9 +56,23 @@ def change_user(request: HttpRequest, id: int) -> HttpResponse:
         form_user = ChangeUserForm(request.POST, instance=user)
 
         if form_user.is_valid():
-            form_user.save()
+            changed_user = form_user.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=User.__name__,
+                object_id=user.id,
+                changes={
+                    'role': str(changed_user.role),
+                    'groups': list(
+                        changed_user.groups.values_list('name', flat=True)
+                    ),
+                }
+            )
 
             messages.success(request, "Usuário atualizado com sucesso!")
+            return redirect('admin-page')
 
         else:
             messages.error(request, "Erro ao atualizar o usuário!")
@@ -77,6 +91,7 @@ def change_user(request: HttpRequest, id: int) -> HttpResponse:
         'org_page': False,
         'user_page': True,
         'department_page': False,
+        'risk_page': False,
 
         'editing': True,
     }
@@ -92,6 +107,17 @@ def delete_user(request: HttpRequest, id: int) -> HttpResponse:
 
     user.is_active=False
     user.save()
+
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=User.__name__,
+        object_id=user.id,
+        changes={
+            'name': str(user.username),
+            'role': str(user.is_active)
+        }
+    )
 
     messages.success(request, "Usuário deletado com sucesso!")
     return redirect('admin-page')
@@ -159,6 +185,7 @@ def department_page(request: HttpRequest) -> HttpResponse:
         'org_page': False,
         'user_page': False,
         'department_page': True,
+        'risk_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
@@ -183,14 +210,145 @@ def organization_page(request: HttpRequest) -> HttpResponse:
 
     org = Organization.objects.first()
 
+    if org: # para controlar os forms do frontend
+        org_exists = True
+
     context = {
         'form': form,
         'org': org,
+        'org_exists': org_exists,
 
         # pages
         'org_page': True,
         'user_page': False,
         'department_page': False,
+        'risk_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
+
+@login_required
+def change_organization(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela da organização"""
+
+    org = Organization.objects.filter(id=id).first()
+
+    if request.method == 'POST':
+        form = OrganizationForm(request.POST, instance=org)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, "Organização atualizada com sucesso!")
+            return redirect('organization-page')
+
+        else:
+            messages.error(request, "Erro ao atualizar a organização!")
+
+    else:
+        form = OrganizationForm(instance=org)
+
+    context = {
+        'form': form,
+        'org': org,
+        'org_exists': False,
+
+        # pages
+        'org_page': True,
+        'user_page': False,
+        'department_page': False,
+        'risk_page': False,
+
+        'editing': True
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def risk_page(request: HttpRequest) -> HttpResponse:
+    """Tela de dos riscos"""
+
+    if request.method == 'POST':
+        form = SourceRiskForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, "Fonte de risco adicionada com sucesso!")
+            return redirect('risk-page')
+
+        else:
+            messages.error(request, "Erro ao adicionar a fonte de risco!")
+
+    else:
+        form = SourceRiskForm()
+
+    # fontes de riscos
+    sources = SourceRisk.objects.all()
+
+    context = {
+        'form': form,
+        'sources': sources,
+
+        # pages
+        'org_page': False,
+        'user_page': False,
+        'department_page': False,
+        'risk_page': True,
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def change_source_risk(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela de dos riscos"""
+
+    source = get_object_or_404(SourceRisk, id=id)
+
+    if request.method == 'POST':
+        form = SourceRiskForm(request.POST, instance=source)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, "Fonte de risco atualizada com sucesso!")
+            return redirect('risk-page')
+
+        else:
+            messages.error(request, "Erro ao atualizar a fonte de risco!")
+
+    else:        
+        form = SourceRiskForm(instance=source)
+
+    # fontes de riscos
+    sources = SourceRisk.objects.all()
+
+    context = {
+        'form': form,
+        'source': source,
+        'sources': sources,
+
+        # pages
+        'org_page': False,
+        'user_page': False,
+        'department_page': False,
+        'risk_page': True,
+
+        'editing': True
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def delete_source_risk(request: HttpResponse, id: int) -> HttpResponse:
+    """Deleta a fonte de risco"""
+
+    source = get_object_or_404(SourceRisk, id=id)
+    source.delete()
+
+    messages.success(request, "Fonte de risco deletada com sucesso!")
+    return redirect('risk-page')
+

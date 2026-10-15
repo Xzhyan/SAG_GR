@@ -1,6 +1,18 @@
-{% if not org %}
+{% if not org_exists %}
     <div class="md:col-span-3 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-        <h2 class="font-semibold p-2">Adicionar uma Organização</h2>
+        <div class="flex items-center justify-between">
+            {% if editing %}
+                <h2 class="font-semibold p-2">Editando organização</h2>
+                
+                <a href="{% url 'organization-page' %}"
+                    class="w-24 text-white text-center text-sm bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                >
+                    Cancelar
+                </a>
+            {% else %}
+                <h2 class="font-semibold p-2">Adicionar organização</h2>
+            {% endif %}
+        </div>
         
         <form method="POST"
             class="flex flex-col gap-2 font-semibold text-sm"
@@ -14,13 +26,25 @@
             <button type="submit"
                 class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
             >
-                Adicionar
+                {% if editing %}
+                    Salvar
+                {% else %}
+                    Adicionar
+                {% endif %}
             </button>
         </form>
     </div>
 {% else %}
     <div class="md:col-span-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-        <h2 class="font-semibold p-2">Organização</h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold p-2">Organização</h2>
+
+            <a href="{% url 'change-organization' org.id %}"
+                class="w-24 text-white text-center text-sm bg-green-700 border border-gray-200 hover:bg-green-600 transition px-4 py-2 rounded-md shadow-md font-semibold"
+            >
+                Editar
+            </a>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2 p-2 text-sm">
             <div class="flex p-2 gap-2 bg-gray-200 rounded-md shadow-md">
