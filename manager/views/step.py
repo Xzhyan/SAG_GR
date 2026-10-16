@@ -35,7 +35,7 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
         messages.info(request, "Seu usuário não esta vinculado a uma Seção")
         return redirect('profile')
 
-    process = get_object_or_404(Process, pk=id)
+    process = get_object_or_404(Process, pk=id, is_active=True)
 
     if request.method == 'POST':
         index: int = 0
@@ -91,7 +91,7 @@ def steps(request: HttpRequest, id: int) -> HttpResponse:
     else:
         form = StepForm()
 
-    steps = ProcessStep.objects.filter(process=process).order_by('order')
+    steps = ProcessStep.objects.filter(process=process, is_active=True).order_by('order')
 
     # step order
     last_step = steps.last()
@@ -121,9 +121,9 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
-    process = get_object_or_404(Process, id=process_id)
+    process = get_object_or_404(Process, id=process_id, is_active=True)
 
-    step = get_object_or_404(ProcessStep, id=step_id)
+    step = get_object_or_404(ProcessStep, id=step_id, is_active=True)
 
     if request.method == 'POST':
         form = UpdateStepForm(request.POST, instance=step)
@@ -154,7 +154,7 @@ def update_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
     else:
         form = UpdateStepForm(instance=step)
 
-    steps = ProcessStep.objects.filter(process=process).order_by('order')
+    steps = ProcessStep.objects.filter(process=process, is_active=True).order_by('order')
 
     # step order
     last_step = steps.last()
@@ -182,7 +182,8 @@ def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
     step = get_object_or_404(
         ProcessStep,
         id=step_id,
-        process_id=process_id
+        process_id=process_id,
+        is_active=True
     )
 
     AuditLog.objects.create(
@@ -198,10 +199,14 @@ def delete_step(request: HttpRequest, process_id: int, step_id: int) -> HttpResp
 
     process = step.process # antes de apagar obtem o processo
 
-    step.delete()
+    step.order = None
+    step.is_active = False
+    step.save(update_fields=['order', 'is_active'])
 
     # reorganizar os steps
-    steps = process.steps.order_by('order')
+    steps = process.steps.filter(
+        is_active=True
+    ).order_by('order')
 
     for index, step in enumerate(steps, start=1):
         step.order = index

@@ -68,7 +68,8 @@ def list_process(request: HttpRequest) -> HttpResponse:
         form = ProcessForm(user=request.user)
 
     processes = Process.objects.filter(
-        department__manager=request.user
+        department__manager=request.user,
+        is_active=True
     )
 
     context = {
@@ -92,7 +93,11 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
-    process = get_object_or_404(Process, id=id)
+    process = get_object_or_404(
+        Process,
+        id=id,
+        is_active=True
+    )
 
     if request.method == 'POST':
         form = ProcessForm(user=request.user, data=request.POST, instance=process)
@@ -148,6 +153,8 @@ def delete_process(request: HttpRequest, id: int) -> HttpResponse:
         raise PermissionDenied()
 
     process = get_object_or_404(Process, id=id)
+    process.is_active = False
+    process.save(update_fields=['is_active'])
 
     AuditLog.objects.create(
         modified_by=request.user,
@@ -159,8 +166,6 @@ def delete_process(request: HttpRequest, id: int) -> HttpResponse:
             'department': str(process.department),
         }
     )
-
-    process.delete()
 
     messages.success(request, "Processo deletado com sucesso!")
     return redirect('list-process')

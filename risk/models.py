@@ -41,7 +41,10 @@ class Risk(TimeStampedModel, models.Model):
         NAO_CASO = "NAO_CASO", "Não é o caso"
 
 
-    order = models.PositiveIntegerField()
+    order = models.PositiveIntegerField(
+        null=True,
+        blank=True
+    )
 
     process = models.ForeignKey(
         Process,
@@ -131,6 +134,8 @@ class Risk(TimeStampedModel, models.Model):
         null=False,
         blank=False
     )
+
+    is_active = models.BooleanField(default=True)
 
     class Meta:
         constraints = [

@@ -69,7 +69,10 @@ def list_member(request: HttpRequest) -> HttpResponse:
     else:
         form = MemberForm()
 
-    members = Member.objects.filter(department__manager=request.user)
+    members = Member.objects.filter(
+        department__manager=request.user,
+        is_active=True
+    )
 
     context = {
         'form': form,
@@ -86,7 +89,12 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
     if not request.user.has_perm('manager.change_member'):
         raise PermissionDenied()
 
-    member = get_object_or_404(Member, id=id, department__manager=request.user)
+    member = get_object_or_404(
+        Member, 
+        id=id,
+        department__manager=request.user,
+        is_active=True
+    )
 
     if request.method == 'POST':
         form = MemberForm(request.POST, instance=member)
@@ -137,6 +145,8 @@ def delete_member(request: HttpRequest, id: int) -> HttpResponse:
         raise PermissionDenied()
 
     member = get_object_or_404(Member, id=id)
+    member.is_active=False
+    member.save(update_fields=['is_active'])
 
     AuditLog.objects.create(
         modified_by=request.user,
@@ -148,8 +158,6 @@ def delete_member(request: HttpRequest, id: int) -> HttpResponse:
             'department': str(member.department)
         }
     )
-
-    member.delete()
 
     messages.success(request, "Membro deletado com sucesso!")
     return redirect('list-member')

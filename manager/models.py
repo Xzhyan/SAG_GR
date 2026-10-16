@@ -199,6 +199,8 @@ class Process(TimeStampedModel, models.Model):
 
     description = models.TextField(max_length=500)
 
+    is_active = models.BooleanField(default=True)
+
     def __str__(self) -> str:
         return self.name
 
@@ -212,7 +214,10 @@ class ProcessStep(TimeStampedModel, models.Model):
         related_name="steps"
     )
 
-    order = models.PositiveIntegerField()
+    order = models.PositiveIntegerField(
+        null=True,
+        blank=True
+    )
 
     description = models.TextField(max_length=500)
 
@@ -228,6 +233,8 @@ class ProcessStep(TimeStampedModel, models.Model):
         max_length=255,
         blank=True
     )
+
+    is_active = models.BooleanField(default=True)
 
     class Meta:
         constraints = [

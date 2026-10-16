@@ -86,7 +86,8 @@ def process_risk(request: HttpRequest, id: int) -> HttpResponse:
         form = RiskForm(process_id=process.id)
 
     risks = Risk.objects.filter(
-        process=process
+        process=process,
+        is_active=True
     )
 
     context = {
@@ -170,6 +171,9 @@ def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
         raise PermissionDenied()
 
     risk = get_object_or_404(Risk, id=id)
+    risk.order = None
+    risk.is_active = False
+    risk.save(update_fields=['order', 'is_active'])
 
     AuditLog.objects.create(
         modified_by=request.user,
@@ -182,8 +186,6 @@ def delete_risk(request: HttpRequest, id: int) -> HttpResponse:
             'inherent_risk': str(risk.inherent_risk)
         }
     )
-
-    risk.delete()
 
     # reorganiza a ordem dos riscos
     risks = Risk.objects.order_by('order')
