@@ -7,6 +7,7 @@ from .models import (
     Member,
     Process,
     ProcessStep,
+    Assignment,
     AuditLog
 )
 
@@ -18,5 +19,5 @@ admin.site.register(Function)
 admin.site.register(Member)
 admin.site.register(Process)
 admin.site.register(ProcessStep)
+admin.site.register(Assignment)
 admin.site.register(AuditLog)
-

@@ -1,7 +1,7 @@
 from django.urls import path
 
 # views
-from .views import admin_view, general, department, member, process, step
+from .views import admin_view, general, department, member, process, step, assignment
 
 urlpatterns = [
     # General
@@ -46,5 +46,10 @@ urlpatterns = [
     path('process/steps/<int:id>/', step.steps, name='steps'),
     path('process/steps/<int:process_id>/update/<int:step_id>/', step.update_step, name='update-step'),
     path('process/steps/<int:process_id>/delete/<int:step_id>/', step.delete_step, name='delete-step'),
+
+    # Assignment
+    path('assignments/', assignment.list_assignments, name='list-assignment'),
+    path('assignments/update/<int:id>/', assignment.update_assignment, name='update-assignment'),
+    path('assignments/delete/<int:id>/', assignment.delete_assignment, name='delete-assignment'),
 ]
 
