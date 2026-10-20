@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 
 # Count
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Prefetch
 
 # exceptions
 from django.core.exceptions import PermissionDenied
@@ -14,6 +14,7 @@ from ..models import (
     Department,
     Member,
     Process,
+    Assignment,
     AuditLog,
 )
 
@@ -69,48 +70,42 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     # Departamento
     department = get_object_or_404(Department, pk=id)
 
-    # Processos
-    processes = Process.objects.filter(department=department).prefetch_related('steps')
-
     # Membros
-    members = Member.objects.filter(department=department)
-
-    # Contagem de membros por função
-    member_func_counts = members.values(
-        'function__name'
+    members = Member.objects.filter(
+        department=department,
+        is_active=True
+    ).prefetch_related(
+        Prefetch(
+            'assignment',
+            queryset=Assignment.objects.filter(is_active=True)
+        )
     ).annotate(
-        total=Count('id')
-    )
-
-    # Contagem de processos por membro
-    count_process_per_member = members.annotate(
         process_count=Count('processes')
     )
+
+    # Processos
+    processes = Process.objects.filter(
+        department=department,
+        is_active=True
+    ).prefetch_related('steps')
 
     # Riscos
     risks = Risk.objects.filter(process__department=department)
 
-    # Contagem de riscos por nível
-    # risk_levels = risks.aggregate(
-    #     very_low=Count('id', filter=Q(level=Risk.Level.VERY_LOW)),
-    #     low=Count('id', filter=Q(level=Risk.Level.LOW)),
-    #     medium=Count('id', filter=Q(level=Risk.Level.MEDIUM)),
-    #     high=Count('id', filter=Q(level=Risk.Level.HIGH)),
-    #     very_high=Count('id', filter=Q(level=Risk.Level.VERY_HIGH))
-    # )
-
-
     context = {
         'department': department,
+
+        # Membros
+        'members': members,
+        'member_count': len(members),
+
+        # Processos
         'processes': processes,
         'process_count': len(processes),
-        'count_process_per_member': count_process_per_member,
-        'members': members,
-        'members_count': len(members),
-        'member_func_counts': member_func_counts,
+
+        # Riscos
         'risks': risks,
-        'risks_count': len(risks),
-        # 'risk_levels': risk_levels,
+        'risk_count': len(risks)
     }
 
     return render(request, 'manager/full_vision.html', context)
