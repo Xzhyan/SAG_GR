@@ -2,12 +2,13 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
+from django.db.models import Prefetch
 
 # exceptions
 from django.core.exceptions import PermissionDenied
 
 # models
-from ..models import Member, Department, AuditLog
+from ..models import Member, Department, AuditLog, Assignment
 
 # forms
 from ..forms.member_form import MemberForm
@@ -72,6 +73,11 @@ def list_member(request: HttpRequest) -> HttpResponse:
     members = Member.objects.filter(
         department__manager=request.user,
         is_active=True
+    ).prefetch_related(
+        Prefetch(
+            'assignment',
+            queryset=Assignment.objects.filter(is_active=True)
+        )
     )
 
     context = {
@@ -125,7 +131,15 @@ def update_member(request: HttpRequest, id: int) -> HttpResponse:
     else:
         form = MemberForm(instance=member)
 
-    members = Member.objects.filter(department__manager=request.user)
+    members = Member.objects.filter(
+        department__manager=request.user,
+        is_active=True    
+    ).prefetch_related(
+        Prefetch(
+            'assignment',
+            queryset=Assignment.objects.filter(is_active=True)
+        )
+    )
 
     context = {
         'form': form,

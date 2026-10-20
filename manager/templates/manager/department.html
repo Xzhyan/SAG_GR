@@ -2,9 +2,9 @@
 
 {% block content %}
 <div class="w-full flex flex-col gap-4">
-    <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-8 gap-4">
         <!-- Seção -->
-        <div class="md:col-span-2 flex flex-col gap-4">
+        <div class="md:col-span-3 flex flex-col gap-4">
             <div class="department flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
                 <div class="flex gap-2 items-center justify-between">
                     <h1 class="font-semibold p-2">Seção</h1>
@@ -78,6 +78,7 @@
                             <tr class="border border-gray-700 bg-gray-700 text-sm text-gray-200">
                                 <th class="font-semibold p-1">Nome</th>
                                 <th class="font-semibold p-1">Função</th>
+                                <th class="font-semibold p-1">Atribuições</th>
                             </tr>
                         </thead>
 
@@ -86,6 +87,13 @@
                                 <tr class="border border-gray-700 hover:bg-stone-300 transition">
                                     <td class="px-2 py-1 break-words">{{ member.role }} {{ member.name }}</td>
                                     <td class="px-2 py-1 break-words">{{ member.function }}</td>
+                                    <td class="px-2 py-1 break-words">
+                                        {% for assignment in member.assignment.all %}
+                                            {{ assignment.name }}
+                                        {% empty %}
+                                            sem atribuições
+                                        {% endfor %}
+                                    </td>
                                 </tr>
                             {% empty %}
                                 <tr>

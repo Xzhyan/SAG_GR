@@ -24,9 +24,9 @@ def list_assignments(request: HttpRequest) -> HttpResponse:
 
     # permissões
     perm_list: list = [
-        'manager.add_assignment'
+        'manager.add_assignment',
         'manager.change_assignment',
-        'manager.delete_assignment'
+        'manager.delete_assignment',
         'manager.view_assignment'
     ]
 
