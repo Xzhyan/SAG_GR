@@ -1,17 +1,13 @@
 <div class="w-full flex flex-col gap-2 border-3 border-green-600 rounded-md shadow-md p-2">
     <div class="flex items-center justify-between">
-        <h2 class="ml-2 font-semibold">Processos da seção</h2>
+        <h2 class="ml-2 font-semibold">Lista de processos da seção</h2>
 
         <input type="search" placeholder="procurar processo..." data-table="process-table"
             class="search-input w-full max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
         >
-
-        <button class="content-close w-28 text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer">
-            Fechar
-        </button>
     </div>
 
-    <table id="process-table" class="w-full table-fixed text-center text-sm">
+    <table class="w-full table-fixed text-center text-sm">
         <colgroup>
             <col class="w-[20%]">
             <col class="w-[15%]">
@@ -20,28 +16,36 @@
         </colgroup>
 
         <thead>
-            <tr class="bg-gray-700 text-gray-200">
+            <tr class="bg-gray-700 border border-gray-700 text-gray-200">
                 <th class="font-semibold p-1">Nome</th>
                 <th class="font-semibold p-1">Gestor</th>
                 <th class="font-semibold p-1">Descrição</th>
                 <th class="font-semibold p-1">Ação</th>
             </tr>
         </thead>
-        <tbody class="bg-gray-500">
+        <tbody id="process-table" class="bg-gray-200">
             {% for process in processes %}
-                <tr class="border-b border-gray-700 hover:bg-gray-400 transition shadow-md">
+                <tr class="border border-gray-700 hover:bg-stone-300 transition">
                     <td class="px-2 py-1 break-words">{{ process.name }}</td>
                     <td class="px-2 py-1 break-words">{{ process.owner }}</td>
                     <td class="px-2 py-1 break-words">{{ process.description }}</td>
                     <th class="px-2 py-1">
-                        <button data-target="steps-{{ process.id }}"
-                            class="show-steps text-center text-white bg-red-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
-                        >
-                            Ver etapas
-                        </button>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <a href="{% url 'process-vision' process.id %}"
+                                class="text-center text-white bg-blue-700 border border-gray-200 hover:bg-blue-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+                            >
+                                Objetivos
+                            </a>
+
+                            <a href="{% url 'risk-vision' process.id %}"
+                                class="text-center text-white bg-orange-500 border border-gray-200 hover:bg-orange-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+                            >
+                                Riscos
+                            </a>
+                        </div>
                     </th>
                 </tr>
-                <tr id="steps-{{ process.id }}" class="hidden">
+                <tr class="hidden">
                     <td colspan="4">
                         {% for step in process.steps.all %}
                             <div class="grid grid-cols-5 bg-gray-300 hover:bg-gray-200 border-b border-gray-600 p-2 items-center justify-center">
@@ -60,23 +64,3 @@
         </tbody>
     </table>
 </div>
-<script>
-    const buttonSteps = document.querySelectorAll(".show-steps");
-
-    buttonSteps.forEach(function (button) {
-        button.addEventListener("click", function () {
-            const targetId = button.dataset.target;
-            const targetStep = document.getElementById(targetId);
-
-            const isOpen = !targetStep.classList.contains("hidden");
-
-            if (isOpen) {
-                targetStep.classList.add("hidden");
-                button.textContent = "Ver etapas";
-            } else {
-                targetStep.classList.remove("hidden");
-                button.textContent = "Fechar";
-            }
-        });
-    });
-</script>

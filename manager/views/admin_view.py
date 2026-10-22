@@ -4,6 +4,8 @@ from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.db import transaction
 
+# exceptions
+from django.core.exceptions import PermissionDenied
 
 # model de usuario
 from django.contrib.auth import get_user_model
@@ -24,6 +26,10 @@ from risk.forms import SourceRiskForm
 @login_required
 def admin_page(request: HttpRequest) -> HttpResponse:
     """Tela do adminitrador"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
 
     access_requests = AccessRequest.objects.filter(is_active=True)
 
@@ -49,6 +55,10 @@ def admin_page(request: HttpRequest) -> HttpResponse:
 @login_required
 def change_user(request: HttpRequest, id: int) -> HttpResponse:
     """Atualiza o usuário"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
 
     user = get_object_or_404(User, id=id)
 
@@ -103,6 +113,10 @@ def change_user(request: HttpRequest, id: int) -> HttpResponse:
 def delete_user(request: HttpRequest, id: int) -> HttpResponse:
     """Deletar o usuário pelo id"""
 
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
     user = get_object_or_404(User, id=id)
 
     user.is_active=False
@@ -126,6 +140,10 @@ def delete_user(request: HttpRequest, id: int) -> HttpResponse:
 def access_authorize(request: HttpRequest, id: int) -> HttpResponse:
     """Autoriza o acesso"""
 
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
     access_request = get_object_or_404(AccessRequest, id=id, is_active=True)
 
     with transaction.atomic():
@@ -146,6 +164,10 @@ def access_authorize(request: HttpRequest, id: int) -> HttpResponse:
 def access_deny(request: HttpRequest, id: int) -> HttpResponse:
     """Nega o acesso"""
 
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
     access_request = get_object_or_404(AccessRequest, id=id, is_active=True)
 
     # Ao negar o acesso, o estado da solicitação é alterado para falso/desativado
@@ -159,6 +181,10 @@ def access_deny(request: HttpRequest, id: int) -> HttpResponse:
 @login_required
 def department_page(request: HttpRequest) -> HttpResponse:
     """Cria um novo departamento"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
 
     if request.method == 'POST':
         form = DepartmentForm(request.POST)
@@ -207,6 +233,10 @@ def department_page(request: HttpRequest) -> HttpResponse:
 def organization_page(request: HttpRequest) -> HttpResponse:
     """Tela da organização"""
 
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
     if request.method == 'POST':
         form = OrganizationForm(request.POST)
 
@@ -252,6 +282,10 @@ def organization_page(request: HttpRequest) -> HttpResponse:
 @login_required
 def change_organization(request: HttpRequest, id: int) -> HttpResponse:
     """Tela da organização"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
 
     org = Organization.objects.filter(id=id).first()
 
@@ -310,6 +344,10 @@ def change_organization(request: HttpRequest, id: int) -> HttpResponse:
 def risk_page(request: HttpRequest) -> HttpResponse:
     """Tela de dos riscos"""
 
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
     if request.method == 'POST':
         form = SourceRiskForm(request.POST)
 
@@ -356,6 +394,10 @@ def risk_page(request: HttpRequest) -> HttpResponse:
 @login_required
 def change_source_risk(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de dos riscos"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
 
     source = get_object_or_404(SourceRisk, id=id)
 
@@ -408,6 +450,10 @@ def change_source_risk(request: HttpRequest, id: int) -> HttpResponse:
 @login_required
 def delete_source_risk(request: HttpResponse, id: int) -> HttpResponse:
     """Deleta a fonte de risco"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
 
     source = get_object_or_404(SourceRisk, id=id)
 

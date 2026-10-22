@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="w-full grid grid-cols-1 md:grid-cols-5 gap-2">
+<div class="w-full grid grid-cols-1 md:grid-cols-6 gap-2">
     <!-- Lista dos membros -->
-    <div class="md:col-span-3 flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+    <div class="md:col-span-4 flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
         <div class="flex items-center justify-between">
             <h1 class="font-semibold p-2">Membros da Seção</h1>
 
@@ -17,6 +17,7 @@
                 <tr class="border border-gray-700 bg-gray-700 text-gray-200">
                     <th class="font-semibold p-1">Nome</th>
                     <th class="font-semibold p-1">Função</th>
+                    <th class="font-semibold p-1">Atribuições</th>
                     <th class="font-semibold p-1">Acões</th>
                 </tr>
             </thead>
@@ -26,6 +27,13 @@
                     <tr class="border border-gray-700 hover:bg-stone-300 transition">
                         <td class="px-2 py-1 break-words">{{ member.role }} {{ member.name }}</td>
                         <td class="px-2 py-1 break-words">{{ member.function }}</td>
+                        <td class="px-2 py-1 break-words">
+                            {% for assignment in member.assignment.all %}
+                                {{ assignment.name }}
+                            {% empty %}
+                                sem atribuições
+                            {% endfor %}
+                        </td>
                         <td class="px-2 py-1">
                             <div class="flex flex-wrap items-center justify-center gap-2">
                                 <a href="{% url 'update-member' member.id %}"
@@ -44,7 +52,7 @@
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="3" class="px-2 py-1 break-words">Nenhum membro cadastrado na seção...</td>
+                        <td colspan="4" class="px-2 py-1 break-words">Nenhum membro cadastrado na seção...</td>
                     </tr>
                 {% endfor %}
             </tbody>
@@ -52,7 +60,7 @@
     </div>
 
     <!-- Form de adicionar membro -->
-    <div class="md:col-span-2 flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+    <div class="md:col-span-2 flex flex-col h-[290px] gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
         <div class="flex items-center justify-between">
             {% if editing %}
                 <h2>Editando: <b>{{ member.name }}</b></h2>

@@ -137,6 +137,10 @@ def change_department(request: HttpRequest, id: int) -> HttpResponse:
 def delete_department(request:  HttpRequest, id: int) -> HttpResponse:
     """Deleta o departamento"""
 
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
     department = get_object_or_404(Department, id=id)
 
     AuditLog.objects.create(

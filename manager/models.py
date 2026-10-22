@@ -248,6 +248,33 @@ class ProcessStep(TimeStampedModel, models.Model):
         return str(self.order)
 
 
+class Assignment(models.Model):
+    """Modelo de atribuições"""
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name='assignment'
+    )
+
+    member = models.ForeignKey(
+        Member,
+        on_delete=models.SET_NULL,
+        related_name='assignment',
+        null=True,
+        blank=True
+    )
+
+    name = models.CharField(max_length=150)
+
+    description = models.TextField(max_length=500)
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
+
 class AuditLog(models.Model):
     """Tabela de auditoria do sistema"""
 

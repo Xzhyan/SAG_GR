@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 
 # Count
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Prefetch
 
 # exceptions
 from django.core.exceptions import PermissionDenied
@@ -14,8 +14,11 @@ from ..models import (
     Department,
     Member,
     Process,
+    ProcessStep,
+    Assignment,
     AuditLog,
 )
+from risk.models import Risk
 
 # models risk
 from risk.models import Risk
@@ -27,8 +30,7 @@ def general_vision(request: HttpRequest) -> HttpResponse:
 
     # permissões
     perm_list: list = [
-        'manager.view_department',
-        'manager.view_organization'
+        'manager.view_organization',
     ]
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
@@ -52,16 +54,13 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
 
     # permissões
     perm_list: list = [
+        'manager.view_assignment',
         'manager.view_department',
-        'manager.view_member',
         'manager.view_organization',
         'manager.view_process',
-        'manager.view_processstep',
-        'risk.view_risk',
+        'manager.view_process_step',
+        'risk.view_risk'
     ]
-
-    for perm in perm_list:
-        print(perm, request.user.has_perm(perm))
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
@@ -69,48 +68,93 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     # Departamento
     department = get_object_or_404(Department, pk=id)
 
-    # Processos
-    processes = Process.objects.filter(department=department).prefetch_related('steps')
-
     # Membros
-    members = Member.objects.filter(department=department)
-
-    # Contagem de membros por função
-    member_func_counts = members.values(
-        'function__name'
+    members = Member.objects.filter(
+        department=department,
+        is_active=True
+    ).prefetch_related(
+        Prefetch(
+            'assignment',
+            queryset=Assignment.objects.filter(is_active=True)
+        )
     ).annotate(
-        total=Count('id')
-    )
-
-    # Contagem de processos por membro
-    count_process_per_member = members.annotate(
         process_count=Count('processes')
     )
+
+    # Processos
+    processes = Process.objects.filter(
+        department=department,
+        is_active=True
+    ).prefetch_related('steps')
 
     # Riscos
     risks = Risk.objects.filter(process__department=department)
 
-    # Contagem de riscos por nível
-    # risk_levels = risks.aggregate(
-    #     very_low=Count('id', filter=Q(level=Risk.Level.VERY_LOW)),
-    #     low=Count('id', filter=Q(level=Risk.Level.LOW)),
-    #     medium=Count('id', filter=Q(level=Risk.Level.MEDIUM)),
-    #     high=Count('id', filter=Q(level=Risk.Level.HIGH)),
-    #     very_high=Count('id', filter=Q(level=Risk.Level.VERY_HIGH))
-    # )
-
-
     context = {
         'department': department,
+
+        # Membros
+        'members': members,
+        'member_count': len(members),
+
+        # Processos
         'processes': processes,
         'process_count': len(processes),
-        'count_process_per_member': count_process_per_member,
-        'members': members,
-        'members_count': len(members),
-        'member_func_counts': member_func_counts,
+
+        # Riscos
         'risks': risks,
-        'risks_count': len(risks),
-        # 'risk_levels': risk_levels,
+        'risk_count': len(risks)
     }
 
     return render(request, 'manager/full_vision.html', context)
+
+
+@login_required
+def process_vision(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela de visão completa dos processos com seus objetivos/etapas"""
+
+    # permissões
+    perm_list: list = [
+        'manager.view_process',
+        'manager.view_process_step'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
+        raise PermissionDenied()
+
+
+    process = get_object_or_404(Process, id=id, is_active=True)
+
+    steps = ProcessStep.objects.filter(process=process, is_active=True)
+
+    context = {
+        'process': process,
+        'steps': steps,
+    }
+
+    return render(request, "manager/components/steps.html", context)
+
+
+@login_required
+def risk_vision(request: HttpResponse, id: int) -> HttpResponse:
+    """Tela de visão completa dos riscos"""
+
+    # permissões
+    perm_list: list = [
+        'manager.view_process',
+        'risk.view_risk'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
+        raise PermissionDenied()
+
+    process = get_object_or_404(Process, id=id, is_active=True)
+
+    risks = Risk.objects.filter(process=process, is_active=True)
+
+    context = {
+        'process': process,
+        'risks': risks,
+    }
+
+    return render(request, "manager/components/risks.html", context)
