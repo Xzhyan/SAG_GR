@@ -1,5 +1,6 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 
 # Count
@@ -36,7 +37,12 @@ def general_vision(request: HttpRequest) -> HttpResponse:
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
 
-    org = get_object_or_404(Organization)
+    try:
+        org = Organization.objects.get()
+
+    except Organization.DoesNotExist:
+        messages.info(request, "Você precisar registrar uma organização primeiro!")
+        return redirect('organization-page')
 
     departments = Department.objects.all()
 
