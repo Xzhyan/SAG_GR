@@ -265,6 +265,9 @@ def organization_page(request: HttpRequest) -> HttpResponse:
     if org: # para controlar os forms do frontend
         org_exists = True
 
+    else:
+        org_exists = False
+
     context = {
         'form': form,
         'org': org,
