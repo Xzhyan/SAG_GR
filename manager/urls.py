@@ -7,7 +7,8 @@ urlpatterns = [
     # General
     path('', general.general_vision, name='general-vision'),
     path('full/department/<int:id>/', general.full_vision, name='full-vision'),
-    # path('full/process/<int:id>/', general.process_vision, name='process-vision'),
+    path('full/process/<int:id>/', general.process_vision, name='process-vision'),
+    path('full/risk/<int:id>/', general.risk_vision, name='risk-vision'),
 
     # Admin
     path('admin/', admin_view.admin_page, name='admin-page'),

@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="w-full flex flex-col gap-4">
+    <div class="flex items-center justify-between p-2 bg-gray-300 border border-gray-500 text-center rounded-md shadow-md">
+        <h2>Riscos do processo: <b class="font-semibold">{{ process.name }}</b></h2>
+
+        <a href="{% url 'full-vision' process.department.id %}"
+            class="text-center text-white bg-blue-800 border border-gray-200 hover:bg-blue-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+        >
+            Voltar
+        </a>
+    </div>
+
+    <!-- Lista de riscos -->
+    <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 p-2 rounded-md shadow-md">
+            <div class="flex justify-between">
+                <input type="search" placeholder="procurar risco..." data-table="risk-table"
+                    class="search-input w-full text-sm max-w-sm p-2 bg-gray-200 hover:bg-gray-100 transition rounded-md border border-gray-400 outline-none"
+                >
+            </div>
+        </div>
+
+        <!-- Tabela de Riscos -->
+        <div class="flex flex-col text-sm gap-4">
+            {% for risk in risks %}
+                <div class="overflow-hidden risk-item flex flex-col bg-gray-300 border border-gray-500 rounded-md shadow-md p-2 gap-2 text-left">
+                    <div class="flex items-center justify-between">
+                        <div class="md:col-span-1 flex text-center">
+                            <h3 class="bg-gray-400 rounded-l-md font-semibold p-2">
+                                Risco
+                            </h3>
+
+                            <p class="bg-gray-200 rounded-r-md p-2">
+                                0{{ risk.order }}
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-1 flex items-center justify-center gap-2">
+                            <!-- Botão de expansão -->
+                            <button type="button"
+                                class="risk-toggle flex shrink-0 text-white cursor-pointer bg-blue-700 border border-gray-200 hover:bg-blue-600 transition p-2 rounded-md shadow-md font-semibold"
+                                aria-expanded="false"
+                            >
+                                Ver mais
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Informações básicas / Identificação do risco -->
+                    <div class="grid grid-cols-1 md:grid-cols-9 justify-between gap-2">
+                        <div class="md:col-span-4 flex flex-col">
+                            <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                Objetivo do processo
+                            </h3>
+
+                            <p class="bg-gray-200 rounded-b-md p-2">
+                                {{ risk.objective.description }}
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-4 flex flex-col">
+                            <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                Risco inerente
+                            </h3>
+
+                            <p class="bg-gray-200 rounded-b-md p-2">
+                                {{ risk.inherent_risk }}
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-1 flex flex-col">
+                            <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                Fonte do Risco
+                            </h3>
+
+                            <p class="bg-gray-200 rounded-b-md p-2">
+                                {{ risk.source_risk }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Conteúdo expansível -->
+                    <div class="risk-details grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out">
+                        <div class="overflow-hidden flex flex-col gap-2">
+                            <!-- Avaliação do risco -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+                                <div class="md:col-span-5 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Vulnerabilidade
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.vulnerability }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-5 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Consequência
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.consequence }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-1 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Probabilidade
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.probability_risk }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-1 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Intensidade
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.probability_risk }}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Atividade de controle -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+                                <div class="md:col-span-4 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Controle Preventivo
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.preventive_control }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-3 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Controle de Detecção
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.detection_control }}
+                                    </p>
+                                </div>
+                            
+                                <div class="md:col-span-3 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Plano de Contingência
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.contingency_plan }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-1 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Probabilidade
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.probability_control }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-1 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Intensidade
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.intensity_control }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Atividade de Monitoramento -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+                                <div class="md:col-span-4 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Eficácia do Controle Preventivo
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.effectiveness_control }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-4 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Eficácia do Controle de Detecção e Plano de Contingência
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.effectiveness_detection }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-1 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Probabilidade
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.probability_monitoring }}
+                                    </p>
+                                </div>
+
+                                <div class="md:col-span-1 flex flex-col">
+                                    <h3 class="bg-gray-400 rounded-t-md font-semibold p-2">
+                                        Intensidade
+                                    </h3>
+
+                                    <p class="bg-gray-200 rounded-b-md p-2">
+                                        {{ risk.intensity_monitoring }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="rounded-lg border border-gray-200 p-6 text-center text-gray-500">
+                    Nenhum risco cadastrado.
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<script>
+    // Pesquisa dos riscos
+    document.querySelectorAll(".search-input").forEach(input => {
+        input.addEventListener("input", () => {
+            const search = input.value.toLowerCase().trim();
+            const risks = document.querySelectorAll(".risk-item");
+
+            risks.forEach(risk => {
+                const content = risk.textContent.toLowerCase();
+
+                risk.style.display = content.includes(search) ? "" : "none";
+            });
+        });
+    });
+
+    document.querySelectorAll('.risk-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+            const container = button.closest('.overflow-hidden');
+            const details = container.querySelector('.risk-details');
+
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+            button.setAttribute('aria-expanded', String(!isExpanded));
+
+            details.classList.toggle('grid-rows-[0fr]', isExpanded);
+            details.classList.toggle('grid-rows-[1fr]', !isExpanded);
+
+            icon.classList.toggle('rotate-180', !isExpanded);
+            label.textContent = isExpanded ? 'Ver mais' : 'Ver menos';
+        });
+    });
+</script>
+{% endblock %}

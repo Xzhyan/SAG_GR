@@ -14,9 +14,11 @@ from ..models import (
     Department,
     Member,
     Process,
+    ProcessStep,
     Assignment,
     AuditLog,
 )
+from risk.models import Risk
 
 # models risk
 from risk.models import Risk
@@ -28,8 +30,7 @@ def general_vision(request: HttpRequest) -> HttpResponse:
 
     # permissões
     perm_list: list = [
-        'manager.view_department',
-        'manager.view_organization'
+        'manager.view_organization',
     ]
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
@@ -53,16 +54,13 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
 
     # permissões
     perm_list: list = [
+        'manager.view_assignment',
         'manager.view_department',
-        'manager.view_member',
         'manager.view_organization',
         'manager.view_process',
-        'manager.view_processstep',
-        'risk.view_risk',
+        'manager.view_process_step',
+        'risk.view_risk'
     ]
-
-    for perm in perm_list:
-        print(perm, request.user.has_perm(perm))
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
         raise PermissionDenied()
@@ -109,3 +107,54 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     }
 
     return render(request, 'manager/full_vision.html', context)
+
+
+@login_required
+def process_vision(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela de visão completa dos processos com seus objetivos/etapas"""
+
+    # permissões
+    perm_list: list = [
+        'manager.view_process',
+        'manager.view_process_step'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
+        raise PermissionDenied()
+
+
+    process = get_object_or_404(Process, id=id, is_active=True)
+
+    steps = ProcessStep.objects.filter(process=process, is_active=True)
+
+    context = {
+        'process': process,
+        'steps': steps,
+    }
+
+    return render(request, "manager/components/steps.html", context)
+
+
+@login_required
+def risk_vision(request: HttpResponse, id: int) -> HttpResponse:
+    """Tela de visão completa dos riscos"""
+
+    # permissões
+    perm_list: list = [
+        'manager.view_process',
+        'risk.view_risk'
+    ]
+
+    if not all(request.user.has_perm(perm) for perm in perm_list):
+        raise PermissionDenied()
+
+    process = get_object_or_404(Process, id=id, is_active=True)
+
+    risks = Risk.objects.filter(process=process, is_active=True)
+
+    context = {
+        'process': process,
+        'risks': risks,
+    }
+
+    return render(request, "manager/components/risks.html", context)

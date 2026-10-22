@@ -23,24 +23,26 @@
                 <th class="font-semibold p-1">Ação</th>
             </tr>
         </thead>
-        <tbody class="bg-gray-200">
+        <tbody id="process-table" class="bg-gray-200">
             {% for process in processes %}
                 <tr class="border border-gray-700 hover:bg-stone-300 transition">
                     <td class="px-2 py-1 break-words">{{ process.name }}</td>
                     <td class="px-2 py-1 break-words">{{ process.owner }}</td>
                     <td class="px-2 py-1 break-words">{{ process.description }}</td>
                     <th class="px-2 py-1">
-                        <button type="button"
-                            class="text-center text-white bg-blue-700 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
-                        >
-                            Objetivos
-                        </button>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <a href="{% url 'process-vision' process.id %}"
+                                class="text-center text-white bg-blue-700 border border-gray-200 hover:bg-blue-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+                            >
+                                Objetivos
+                            </a>
 
-                        <button type="button"
-                            class="text-center text-white bg-orange-500 border border-gray-200 hover:bg-red-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
-                        >
-                            Riscos
-                        </button>
+                            <a href="{% url 'risk-vision' process.id %}"
+                                class="text-center text-white bg-orange-500 border border-gray-200 hover:bg-orange-600 transition px-4 py-2 rounded-md shadow-md font-semibold cursor-pointer"
+                            >
+                                Riscos
+                            </a>
+                        </div>
                     </th>
                 </tr>
                 <tr class="hidden">

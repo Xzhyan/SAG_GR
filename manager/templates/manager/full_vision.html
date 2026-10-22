@@ -2,16 +2,16 @@
 
 {% block content %}
 <div class="w-full flex flex-col gap-4">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
         <!-- Seção -->
-        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <div class="md:col-span-2 flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
             <h2 class="font-semibold text-center p-2">{{ department.name }}</h2>
             <p class="bg-gray-200 p-2 rounded-md shadow-md text-justify">{{ department.description }}</p>
             <p class="bg-gray-200 p-2 rounded-md shadow-md text-justify">Usuário gestor: <b class="font-semibold">{{ department.manager }}</b></p>
         </div>
 
         <!-- Membros -->
-        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <div class="flex flex-col items-center justify-center gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
             <!-- Titulo e icone -->
             <div class="flex items-center justify-center md:col-span-1 gap-2 text-yellow-600">
                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -44,7 +44,7 @@
         </div>
 
         <!-- Processos -->
-        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <div class="flex flex-col items-center justify-center gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
             <!-- Titulo e icone -->
             <div class="flex items-center justify-center md:col-span-1 gap-2 text-green-600">
                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@
         </div>
 
         <!-- Riscos -->
-        <div class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
+        <div class="flex flex-col items-center justify-center gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
             <!-- Titulo e icone -->
             <div class="flex items-center justify-center md:col-span-1 gap-2 text-red-600">
                 <svg xmlns="http://www.w3.org/2000/svg"
