@@ -65,3 +65,7 @@ npx @tailwindcss/cli -y ./users/static/input.css -o ./users/static/tailwind.css 
 1. Desenvolver melhor a visão completa das seções;
 
 2. Desenvolver a matriz de riscos
+
+3. Modificar o campo 'Intensidade' para 'Impacto'
+
+4. Modificar o esquema de processos, para ir de membro gestor para Atributos, o processo pertence ao Atributo e atributo tem o membro, facilitando a troca de função, mudando o membro do atributo ja muda o processo pra esse.
