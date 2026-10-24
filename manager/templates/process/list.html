@@ -41,9 +41,9 @@
                 </div>
 
                 <div class="md:col-span-2">
-                    {{ form.owner.label_tag }}
-                    {{ form.owner }}
-                    {{ form.owner.errors }}
+                    {{ form.assignment.label_tag }}
+                    {{ form.assignment }}
+                    {{ form.assignment.errors }}
                 </div>
 
                 <div class="md:col-span-5">
@@ -114,7 +114,7 @@
                 {% for process in processes %}
                     <tr class="border border-gray-700 hover:bg-stone-300 transition">
                         <td class="px-2 py-1 break-words">{{ process.name }}</td>
-                        <td class="px-2 py-1 break-words">{{ process.owner.role }} {{ process.owner.name }}</td>
+                        <td class="px-2 py-1 break-words">{{ process.assignment.member.role }} {{ process.assignment.member.name }}</td>
                         <td class="px-2 py-1 break-words">{{ process.description }}</td>
                         <td class="px-2 py-1">
                             <div class="flex flex-wrap justify-center items-center gap-2">

@@ -53,7 +53,7 @@ def list_process(request: HttpRequest) -> HttpResponse:
                 changes={
                     'process_name': process.name,
                     'department': str(department.name),
-                    'owner': str(process.owner),
+                    'assignment': str(process.assignment),
                     'description': str(process.description)
                 }
             )
@@ -113,7 +113,7 @@ def update_process(request: HttpRequest, id: int) -> HttpResponse:
                 changes={
                     'process_name': process.name,
                     'department': str(process.department),
-                    'owner': str(process.owner),
+                    'assignment': str(process.assignment),
                     'description': str(process.description)
                 }
             )

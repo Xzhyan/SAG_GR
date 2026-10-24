@@ -180,6 +180,33 @@ class Member(TimeStampedModel, models.Model):
         return self.name
 
 
+class Assignment(models.Model):
+    """Modelo de atribuições"""
+
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name='assignment'
+    )
+
+    member = models.ForeignKey(
+        Member,
+        on_delete=models.SET_NULL,
+        related_name='assignment',
+        null=True,
+        blank=True
+    )
+
+    name = models.CharField(max_length=150)
+
+    description = models.TextField(max_length=500)
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
+
 class Process(TimeStampedModel, models.Model):
     """Modelo de processo de departamento"""
 
@@ -191,8 +218,8 @@ class Process(TimeStampedModel, models.Model):
         related_name="processes"
     )
 
-    owner = models.ForeignKey(
-        Member,
+    assignment = models.ForeignKey(
+        Assignment,
         on_delete=models.PROTECT,
         related_name="processes"
     )
@@ -246,33 +273,6 @@ class ProcessStep(TimeStampedModel, models.Model):
 
     def __str__(self) -> str:
         return str(self.order)
-
-
-class Assignment(models.Model):
-    """Modelo de atribuições"""
-
-    department = models.ForeignKey(
-        Department,
-        on_delete=models.PROTECT,
-        related_name='assignment'
-    )
-
-    member = models.ForeignKey(
-        Member,
-        on_delete=models.SET_NULL,
-        related_name='assignment',
-        null=True,
-        blank=True
-    )
-
-    name = models.CharField(max_length=150)
-
-    description = models.TextField(max_length=500)
-
-    is_active = models.BooleanField(default=True)
-
-    def __str__(self):
-        return self.name
 
 
 class AuditLog(models.Model):

@@ -1,5 +1,5 @@
 from django import forms
-from ..models import Process, Department, Member
+from ..models import Process, Department, Member, Assignment
 
 
 class ProcessForm(forms.ModelForm):
@@ -9,14 +9,14 @@ class ProcessForm(forms.ModelForm):
         model = Process
         fields = [
             'name',
-            'owner',
+            'assignment',
             'description'
         ]
 
         labels = {
             'name': "Nome",
-            'description': "Descrição",
-            'owner': "Gestor"
+            'assignment': "Atribuição",
+            'description': "Descrição"
         }
 
         widgets = {
@@ -27,7 +27,7 @@ class ProcessForm(forms.ModelForm):
                 }
             ),
 
-            'owner': forms.Select(
+            'assignment': forms.Select(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none"
                 }
@@ -44,7 +44,7 @@ class ProcessForm(forms.ModelForm):
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['owner'].empty_label = "selecione o gestor"
+        self.fields['assignment'].empty_label = "selecione a atribuição"
 
         if user:
             department = Department.objects.filter(
@@ -52,7 +52,7 @@ class ProcessForm(forms.ModelForm):
             ).first()
 
             if department:
-                self.fields['owner'].queryset = Member.objects.filter(
+                self.fields['assignment'].queryset = Assignment.objects.filter(
                     department=department,
                     is_active=True
                 )
