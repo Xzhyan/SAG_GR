@@ -190,8 +190,7 @@ def department_page(request: HttpRequest) -> HttpResponse:
         form = DepartmentForm(request.POST)
 
         if form.is_valid():
-            department = form
-            department.save()
+            department = form.save()
 
             AuditLog.objects.create(
                 modified_by=request.user,
