@@ -7,7 +7,7 @@ from django.http import HttpRequest, HttpResponse
 from django.db.models import Count, Q, Prefetch
 
 # exceptions
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, FieldError
 
 # models
 from ..models import (
@@ -75,17 +75,26 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     department = get_object_or_404(Department, pk=id)
 
     # Membros
-    members = Member.objects.filter(
-        department=department,
-        is_active=True
-    ).prefetch_related(
-        Prefetch(
-            'assignment',
-            queryset=Assignment.objects.filter(is_active=True)
+    try:
+        members = Member.objects.filter(
+            department=department,
+            is_active=True
+        ).prefetch_related(
+            Prefetch(
+                'assignment',
+                queryset=Assignment.objects.filter(is_active=True)
+            )
+        ).annotate(
+            process_count=Count('processes')
         )
-    ).annotate(
-        process_count=Count('processes')
-    )
+
+    except FieldError as e:
+        messages.error(request, "Não é possível ver as informações!")
+        return redirect('general-vision')
+
+    except TypeError as e:
+        messages.error(request, "Não é possível ver as informações!")
+        return redirect('general-vision')
 
     # Processos
     processes = Process.objects.filter(
