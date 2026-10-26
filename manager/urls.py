@@ -29,6 +29,16 @@ urlpatterns = [
     path('admin/risks/change/<int:id>/', admin_view.change_source_risk, name='change-source-risk'),
     path('admin/risks/delete/<int:id>/', admin_view.delete_source_risk, name='delete-source-risk'),
 
+    # Admin/Functions
+    path('admin/functions/', admin_view.function_page, name='function-page'),
+    path('admin/functions/change/<int:id>/', admin_view.change_function, name='change-function'),
+    path('admin/functions/delete/<int:id>/', admin_view.delete_function, name='delete-function'),
+
+    # Admin/Roles
+    path('admin/roles/', admin_view.member_role_page, name='member-role-page'),
+    path('admin/roles/change/<int:id>/', admin_view.change_member_role, name='change-member-role'),
+    path('admin/roles/delete/<int:id>/', admin_view.delete_member_role, name='delete-member-role'),
+
     # Department
     path('department/', department.department, name='department'),
     path('department/change/<int:id>/', department.change_department, name='change-department'),

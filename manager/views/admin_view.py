@@ -12,13 +12,15 @@ from django.contrib.auth import get_user_model
 User = get_user_model()
 
 # models
-from ..models import Organization, Department, AuditLog
+from ..models import Organization, Department, AuditLog, Function, MemberRole
 from users.models import AccessRequest
 from risk.models import SourceRisk
 
 # forms
 from ..forms.department_form import DepartmentForm
 from ..forms.organization_form import OrganizationForm
+from ..forms.function_form import FunctionForm
+from ..forms.role_form import MemberRoleForm
 from users.forms import ChangeUserForm # form para editar usuário
 from risk.forms import SourceRiskForm
 
@@ -47,6 +49,8 @@ def admin_page(request: HttpRequest) -> HttpResponse:
         'user_page': True,
         'department_page': False,
         'risk_page': False,
+        'function_page': False,
+        'member_role_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
@@ -102,6 +106,8 @@ def change_user(request: HttpRequest, id: int) -> HttpResponse:
         'user_page': True,
         'department_page': False,
         'risk_page': False,
+        'function_page': False,
+        'member_role_page': False,
 
         'editing': True,
     }
@@ -223,6 +229,8 @@ def department_page(request: HttpRequest) -> HttpResponse:
         'user_page': False,
         'department_page': True,
         'risk_page': False,
+        'function_page': False,
+        'member_role_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
@@ -277,6 +285,8 @@ def organization_page(request: HttpRequest) -> HttpResponse:
         'user_page': False,
         'department_page': False,
         'risk_page': False,
+        'function_page': False,
+        'member_role_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
@@ -335,6 +345,8 @@ def change_organization(request: HttpRequest, id: int) -> HttpResponse:
         'user_page': False,
         'department_page': False,
         'risk_page': False,
+        'function_page': False,
+        'member_role_page': False,
 
         'editing': True
     }
@@ -388,6 +400,8 @@ def risk_page(request: HttpRequest) -> HttpResponse:
         'user_page': False,
         'department_page': False,
         'risk_page': True,
+        'function_page': False,
+        'member_role_page': False,
     }
 
     return render(request, 'admin/admin_page.html', context)
@@ -442,6 +456,8 @@ def change_source_risk(request: HttpRequest, id: int) -> HttpResponse:
         'user_page': False,
         'department_page': False,
         'risk_page': True,
+        'function_page': False,
+        'member_role_page': False,
 
         'editing': True
     }
@@ -474,4 +490,274 @@ def delete_source_risk(request: HttpResponse, id: int) -> HttpResponse:
 
     messages.success(request, "Fonte de risco deletada com sucesso!")
     return redirect('risk-page')
+
+
+@login_required
+def function_page(request: HttpRequest) -> HttpResponse:
+    """Tela de funções"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
+    if request.method == 'POST':
+        form = FunctionForm(request.POST)
+
+        if form.is_valid():
+            function = form.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=Function.__name__,
+                object_id=function.id,
+                changes={
+                    'name': str(function.name),
+                    'description': str(function.description)
+                }
+            )
+
+            messages.success(request, "Nova função registrada com sucesso!")
+            return redirect('function-page')
+
+        else:
+            messages.error(request, "Erro ao adicionar nova função")
+
+    else:
+        form = FunctionForm()
+
+    functions = Function.objects.all()
+
+    context = {
+        'form': form,
+        'functions': functions,
+
+        # pages
+        'org_page': False,
+        'user_page': False,
+        'department_page': False,
+        'risk_page': False,
+        'function_page': True,
+        'member_role_page': False,
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def change_function(request: HttpRequest, id: int) -> HttpResponse:
+    """Editar função pelo id"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
+    function = get_object_or_404(Function, id=id)
+
+    if request.method == 'POST':
+        form = FunctionForm(request.POST, instance=function)
+
+        if form.is_valid():
+            form.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=Function.__name__,
+                object_id=function.id,
+                changes={
+                    'name': str(function.name),
+                    'description': str(function.description)
+                }
+            )
+
+            messages.success(request, "Função atualizada com sucesso!")
+            return redirect('function-page')
+
+        else:
+            messages.error(request, "Erro ao atualizar função!")
+
+    else:
+        form = FunctionForm(instance=function)
+
+    functions = Function.objects.all()
+
+    context = {
+        'form': form,
+        'function': function,
+        'functions': functions,
+
+        # pages
+        'org_page': False,
+        'user_page': False,
+        'department_page': False,
+        'risk_page': False,
+        'function_page': True,
+        'member_role_page': False,
+
+        'editing': True
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def delete_function(request: HttpResponse, id: int) -> HttpResponse:
+    """Deleta a função pelo id"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
+    function = get_object_or_404(Function, id=id)
+
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=Function.__name__,
+        object_id=function.id,
+        changes={
+            'name': str(function.name),
+            'description': str(function.description)
+        }
+    )
+
+    function.delete()
+
+    messages.success(request, "Função deletada com sucesso!")
+    return redirect('function-page')
+
+
+@login_required
+def member_role_page(request: HttpRequest) -> HttpResponse:
+    """Tela de funções"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
+    if request.method == 'POST':
+        form = MemberRoleForm(request.POST)
+
+        if form.is_valid():
+            member_role = form.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.CREATE,
+                model_name=MemberRole.__name__,
+                object_id=member_role.id,
+                changes={
+                    'name': str(member_role.name)
+                }
+            )
+
+            messages.success(request, "Novo cargo adicionado com sucesso!")
+            return redirect('member-role-page')
+
+        else:
+            messages.error(request, "Erro ao adicionar novo cargo!")
+
+    else:
+        form = MemberRoleForm()
+
+    roles = MemberRole.objects.all()
+
+    context = {
+        'form': form,
+        'roles': roles,
+
+        # pages
+        'org_page': False,
+        'user_page': False,
+        'department_page': False,
+        'risk_page': False,
+        'function_page': False,
+        'member_role_page': True,
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def change_member_role(request: HttpRequest, id: int) -> HttpResponse:
+    """Editar cargo pelo id"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
+    role = get_object_or_404(MemberRole, id=id)
+
+    if request.method == 'POST':
+        form = MemberRoleForm(request.POST, instance=role)
+
+        if form.is_valid():
+            form.save()
+
+            AuditLog.objects.create(
+                modified_by=request.user,
+                action=AuditLog.Action.UPDATE,
+                model_name=MemberRole.__name__,
+                object_id=role.id,
+                changes={
+                    'name': str(role.name)
+                }
+            )
+
+            messages.success(request, "Cargo atualizado com sucesso!")
+            return redirect('member-role-page')
+
+        else:
+            messages.error(request, "Erro ao atualizar cargo!")
+
+    else:
+        form = MemberRoleForm(instance=role)
+
+    roles = MemberRole.objects.all()
+
+    context = {
+        'form': form,
+        'role': role,
+        'roles': roles,
+
+        # pages
+        'org_page': False,
+        'user_page': False,
+        'department_page': False,
+        'risk_page': False,
+        'function_page': False,
+        'member_role_page': True,
+
+        'editing': True
+    }
+
+    return render(request, 'admin/admin_page.html', context)
+
+
+@login_required
+def delete_member_role(request: HttpResponse, id: int) -> HttpResponse:
+    """Deleta o cargo pelo id"""
+
+    # verificação de usuário admin
+    if not request.user.is_staff:
+        raise PermissionDenied()
+
+    role = get_object_or_404(MemberRole, id=id)
+
+    AuditLog.objects.create(
+        modified_by=request.user,
+        action=AuditLog.Action.DELETE,
+        model_name=MemberRole.__name__,
+        object_id=role.id,
+        changes={
+            'name': str(role.name)
+        }
+    )
+
+    role.delete()
+
+    messages.success(request, "Cargo deletado com sucesso!")
+    return redirect('member-role-page')
+
 
