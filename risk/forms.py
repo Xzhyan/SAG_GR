@@ -18,18 +18,18 @@ class RiskForm(forms.ModelForm):
             'vulnerability',
             'consequence',
             'probability_risk',
-            'intensity_risk',
+            'impact_risk',
 
             'preventive_control',
             'detection_control',
             'contingency_plan',
             'probability_control',
-            'intensity_control',
+            'impact_control',
 
             'effectiveness_control',
             'effectiveness_detection',
             'probability_monitoring',
-            'intensity_monitoring',
+            'impact_monitoring',
         ]
 
         labels = {
@@ -40,18 +40,18 @@ class RiskForm(forms.ModelForm):
             'vulnerability': "Vulnerabilidade",
             'consequence': "Consequência",
             'probability_risk': "Probabilidade",
-            'intensity_risk': "Intensidade",
+            'impact_risk': "Impacto",
 
             'preventive_control': "Controle Preventivo",
             'detection_control': "Controle de Detecção",
             'contingency_plan': "Plano de Contingência",
             'probability_control': "Probabilidade",
-            'intensity_control': "Intensidade",
+            'impact_control': "Impacto",
 
             'effectiveness_control': "Eficácia do Controle Preventivo",
             'effectiveness_detection': "Eficácia do Controle de Detecção e Plano de Contingência",
             'probability_monitoring': "Probabilidade",
-            'intensity_monitoring': "Intensidade",
+            'impact_monitoring': "Impacto",
         }
 
         widgets = {
@@ -95,7 +95,7 @@ class RiskForm(forms.ModelForm):
                 }
             ),
 
-            'intensity_risk': forms.NumberInput(
+            'impact_risk': forms.NumberInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "1 a 5"
@@ -130,7 +130,7 @@ class RiskForm(forms.ModelForm):
                 }
             ),
 
-            'intensity_control': forms.NumberInput(
+            'impact_control': forms.NumberInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "1 a 5"
@@ -156,7 +156,7 @@ class RiskForm(forms.ModelForm):
                 }
             ),
 
-            'intensity_monitoring': forms.NumberInput(
+            'impact_monitoring': forms.NumberInput(
                 attrs={
                     'class': "w-full h-11 font-normal bg-gray-200 hover:bg-gray-100 transition p-2 rounded-md shadow-md border border-gray-400 outline-none",
                     'placeholder': "1 a 5"

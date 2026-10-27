@@ -89,10 +89,10 @@ def update_assignment(request: HttpRequest, id: int) -> HttpResponse:
 
     # permissões
     perm_list: list = [
-        'manager.add_assignment'
+        'manager.add_assignment',
         'manager.change_assignment',
-        'manager.delete_assignment'
-        'manager.view_assignment'
+        'manager.delete_assignment',
+        'manager.view_assignment',        
     ]
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
@@ -158,7 +158,7 @@ def delete_assignment(request: HttpRequest, id: int) -> HttpResponse:
 
     # permissões
     perm_list: list = [
-        'manager.delete_assignment'
+        'manager.delete_assignment',
         'manager.view_assignment'
     ]
 

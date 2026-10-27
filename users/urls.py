@@ -14,4 +14,7 @@ urlpatterns = [
 
     # Profile
     path('profile/', views.profile, name='profile'),
+
+    # Tutoriais/Guia
+    path('guide/', views.guide, name='guide')
 ]

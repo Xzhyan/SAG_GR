@@ -82,7 +82,7 @@ class Risk(TimeStampedModel, models.Model):
         blank=False
     )
     
-    intensity_risk = models.PositiveIntegerField(
+    impact_risk = models.PositiveIntegerField(
         null=False,
         blank=False
     )
@@ -102,7 +102,7 @@ class Risk(TimeStampedModel, models.Model):
         blank=False
     )
     
-    intensity_control = models.PositiveIntegerField(
+    impact_control = models.PositiveIntegerField(
         null=False,
         blank=False
     )
@@ -113,26 +113,26 @@ class Risk(TimeStampedModel, models.Model):
     effectiveness_control = models.CharField(
         max_length=15,
         choices=Effectiveness.choices,
-        null=False,
-        blank=False
+        null=True,
+        blank=True
     )
 
     # Eficacia dos controles de detecção, plano de contingência
     effectiveness_detection = models.CharField(
         max_length=15,
         choices=Effectiveness.choices,
-        null=False,
-        blank=False
+        null=True,
+        blank=True
     )
 
     probability_monitoring = models.PositiveIntegerField(
-        null=False,
-        blank=False
+        null=True,
+        blank=True
     )
     
-    intensity_monitoring = models.PositiveIntegerField(
-        null=False,
-        blank=False
+    impact_monitoring = models.PositiveIntegerField(
+        null=True,
+        blank=True
     )
 
     is_active = models.BooleanField(default=True)

@@ -63,16 +63,16 @@ def process_risk(request: HttpRequest, id: int) -> HttpResponse:
                     'vulnerability': str(risk.vulnerability),
                     'consequence': str(risk.consequence),
                     'probability_risk': str(risk.probability_risk),
-                    'intensity_risk': str(risk.intensity_risk),
+                    'impact_risk': str(risk.impact_risk),
                     'preventive_control': str(risk.preventive_control),
                     'detection_control': str(risk.detection_control),
                     'contingency_plan': str(risk.contingency_plan),
                     'probability_control': str(risk.probability_control),
-                    'intensity_control': str(risk.intensity_control),
+                    'impact_control': str(risk.impact_control),
                     'effectiveness_control': str(risk.effectiveness_control),
                     'effectiveness_detection': str(risk.effectiveness_detection),
                     'probability_monitoring': str(risk.probability_monitoring),
-                    'intensity_monitoring': str(risk.intensity_monitoring)
+                    'impact_monitoring': str(risk.impact_monitoring)
                 }
             )
 
@@ -130,16 +130,16 @@ def update_risk(request: HttpRequest, id: int) -> HttpResponse:
                     'vulnerability': str(risk.vulnerability),
                     'consequence': str(risk.consequence),
                     'probability_risk': str(risk.probability_risk),
-                    'intensity_risk': str(risk.intensity_risk),
+                    'impact_risk': str(risk.impact_risk),
                     'preventive_control': str(risk.preventive_control),
                     'detection_control': str(risk.detection_control),
                     'contingency_plan': str(risk.contingency_plan),
                     'probability_control': str(risk.probability_control),
-                    'intensity_control': str(risk.intensity_control),
+                    'impact_control': str(risk.impact_control),
                     'effectiveness_control': str(risk.effectiveness_control),
                     'effectiveness_detection': str(risk.effectiveness_detection),
                     'probability_monitoring': str(risk.probability_monitoring),
-                    'intensity_monitoring': str(risk.intensity_monitoring)
+                    'impact_monitoring': str(risk.impact_monitoring)
                 }
             )
 

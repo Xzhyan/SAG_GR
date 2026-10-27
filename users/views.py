@@ -130,3 +130,10 @@ def profile(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'users/profile.html', context)
+
+
+@login_required
+def guide(request: HttpRequest) -> HttpResponse:
+    """Tela de guia e tutorias do uso do sistema"""
+
+    return render(request, 'users/guide.html')
