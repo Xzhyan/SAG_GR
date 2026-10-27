@@ -41,21 +41,21 @@
 
                 <h2 class="font-semibold">1. Identificação do Risco</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
 
-                    <div class="md:col-span-2 flex flex-col">
+                    <div class="md:col-span-5 flex flex-col">
                         {{ form.objective.label_tag }}
                         {{ form.objective }}
                         {{ form.objective.errors }}
                     </div>
 
-                    <div class="md:col-span-2 flex flex-col">
+                    <div class="md:col-span-5 flex flex-col">
                         {{ form.inherent_risk.label_tag }}
                         {{ form.inherent_risk }}
                         {{ form.inherent_risk.errors }}
                     </div>
 
-                    <div class="md:col-span-1 flex flex-col">
+                    <div class="md:col-span-2 flex flex-col">
                         {{ form.source_risk.label_tag }}
                         {{ form.source_risk }}
                         {{ form.source_risk.errors }}
@@ -66,15 +66,15 @@
 
                 <h2 class="font-semibold">2. Avaliação de Risco</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-11 gap-2">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
 
-                    <div class="md:col-span-3 flex flex-col">
+                    <div class="md:col-span-5 flex flex-col">
                         {{ form.vulnerability.label_tag }}
                         {{ form.vulnerability }}
                         {{ form.vulnerability.errors }}
                     </div>
 
-                    <div class="md:col-span-3 flex flex-col">
+                    <div class="md:col-span-5 flex flex-col">
                         {{ form.consequence.label_tag }}
                         {{ form.consequence }}
                         {{ form.consequence.errors }}
@@ -97,8 +97,8 @@
 
                 <h2 class="font-semibold">3. Atividade de Controle</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-11 gap-2">
-                    <div class="md:col-span-3 flex flex-col">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+                    <div class="md:col-span-4 flex flex-col">
                         {{ form.preventive_control.label_tag }}
                         {{ form.preventive_control }}
                         {{ form.preventive_control.errors }}
@@ -133,7 +133,7 @@
 
                 <h2 class="font-semibold">4. Atividade de Monitoramento</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-11 gap-2">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
                     <div class="md:col-span-4 flex flex-col">
                         {{ form.effectiveness_control.label_tag }}
                         {{ form.effectiveness_control }}

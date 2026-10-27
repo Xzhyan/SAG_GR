@@ -5,26 +5,19 @@
 {% block content %}
 <div class="flex flex-col gap-2 mt-4">
     <!-- Sumário do guia -->
-    <div class="text-center p-2">
+    <div class="flex flex-col text-center gap-2 p-2">
         <h2 class="font-semibold text-lg">Bem-vindo ao guia de uso do sistema SAG-GR</h2>
+
+        <a href="{% url 'home' %}"
+            class="w-[200px] text-white cursor-pointer mx-auto text-center text-lg bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+        >
+            Voltar
+        </a>
     </div>
 
     <!-- Tutoriais -->
-    <div class="flex flex-col gap-4">
-        <section class="flex flex-col gap-2 bg-gray-300 border border-gray-500 rounded-md shadow-md p-2">
-            <h3 class="font-semibold">Conhecendo os principais elementos de uso do sistema</h3>
-
-            <p><b class="font-semibold">Nevegação:</b>Na barra de naveção do sistema</p>
-            
-            <!-- Imagem ilustrativa -->
-            <!-- <div class="w-full my-6">
-                <img
-                    src="{% static 'guide/department.png' %}"
-                    alt="Captura de tela explicando como utilizar o sistema"
-                    class="w-full h-auto rounded-lg border border-gray-300 shadow-md"
-                >
-            </div> -->
-        </section>
+    <div class="flex flex-col gap-4 mb-10">
+        <embed src="{% static 'guide/guide_use_saggr.pdf' %}" type="application/pdf" width="100%" height="700">
     </div>
 </div>
 {% endblock %}
