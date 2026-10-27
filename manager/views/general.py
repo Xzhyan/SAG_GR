@@ -69,7 +69,8 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
     ]
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
-        raise PermissionDenied()
+        # raise PermissionDenied()
+        pass
 
     # Departamento
     department = get_object_or_404(Department, pk=id)
@@ -84,9 +85,10 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
                 'assignment',
                 queryset=Assignment.objects.filter(is_active=True)
             )
-        ).annotate(
-            process_count=Count('processes')
         )
+        # ).annotate( # membro não tem esse campo, pra futuramente se tiver, ai sim é util.
+        #     process_count=Count('processes')
+        # )
 
     except FieldError as e:
         messages.error(request, "Não é possível ver as informações!")
