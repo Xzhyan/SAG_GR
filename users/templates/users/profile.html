@@ -31,34 +31,36 @@
         </div>
     </div>
 
-    <div class="flex flex-col gap-4 items-center justify-center bg-gray-300 border-3 {% if department %} border-sky-900 {% else %} border-red-600 {% endif %} rounded-md shadow-md p-2">
-        {% if department %}
-            <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
-                Gestor da seção: <b class="font-semibold">{{ department.name }}</b>
-            </span>
+    {% if not request.user.role == 'auditor' %}
+        <div class="flex flex-col gap-4 items-center justify-center bg-gray-300 border-3 {% if department %} border-sky-900 {% else %} border-red-600 {% endif %} rounded-md shadow-md p-2">
+            {% if department %}
+                <span class="p-2 bg-gray-400 border border-gray-500 p-2 rounded-md shadow-md">
+                    Gestor da seção: <b class="font-semibold">{{ department.name }}</b>
+                </span>
 
-            <a href="{% url 'department' %}"
-                class="w-[200px] text-white cursor-pointer mx-auto text-center text-lg bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-6 py-4 rounded-md shadow-md font-semibold"
-            >
-                Gerenciar seção
-            </a>
-        {% else %}
-            <form method="POST"
-                class="flex flex-col gap-4 p-2 font-semibold text-sm"
-            >
-                <h3 class="font-semibold text-red-600">Você não tem seção, solicite acesso para gerenciar uma:</h3>
-
-                {% csrf_token %}
-                {{ form_access.as_p }}
-
-                <button type="submit" name="form_name" value="department"
-                    class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                <a href="{% url 'department' %}"
+                    class="w-[200px] text-white cursor-pointer mx-auto text-center text-lg bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-6 py-4 rounded-md shadow-md font-semibold"
                 >
-                    Solicitar
-                </button>
-            </form>
-        {% endif %}
-    </div>
+                    Gerenciar seção
+                </a>
+            {% else %}
+                <form method="POST"
+                    class="flex flex-col gap-4 p-2 font-semibold text-sm"
+                >
+                    <h3 class="font-semibold text-red-600">Você não tem seção, solicite acesso para gerenciar uma:</h3>
+
+                    {% csrf_token %}
+                    {{ form_access.as_p }}
+
+                    <button type="submit" name="form_name" value="department"
+                        class="w-[200px] text-white cursor-pointer mx-auto text-center bg-blue-800 border border-gray-200 hover:bg-blue-700 transition px-4 py-2 rounded-md shadow-md font-semibold"
+                    >
+                        Solicitar
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    {% endif %}
 
     <div class="flex flex-col gap-4 bg-gray-300 border-3 border-sky-900 rounded-md shadow-md p-2">
         <h2 class="font-semibold p-2 text-center">Alterar a senha de acesso</h2>

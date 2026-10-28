@@ -64,13 +64,12 @@ def full_vision(request: HttpRequest, id: int) -> HttpResponse:
         'manager.view_department',
         'manager.view_organization',
         'manager.view_process',
-        'manager.view_process_step',
+        'manager.view_processstep',
         'risk.view_risk'
     ]
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
-        # raise PermissionDenied()
-        pass
+        raise PermissionDenied()
 
     # Departamento
     department = get_object_or_404(Department, pk=id)
@@ -133,7 +132,7 @@ def process_vision(request: HttpRequest, id: int) -> HttpResponse:
     # permissões
     perm_list: list = [
         'manager.view_process',
-        'manager.view_process_step'
+        'manager.view_processstep'
     ]
 
     if not all(request.user.has_perm(perm) for perm in perm_list):
