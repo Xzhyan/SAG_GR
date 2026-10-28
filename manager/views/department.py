@@ -102,7 +102,7 @@ def change_department(request: HttpRequest, id: int) -> HttpResponse:
                 object_id=department.id,
                 changes={
                     'name': str(department.name),
-                    'manager': str(department.manager),
+                    # 'manager': str(department.manager),
                     'description': str(department.description)
                 }
             )
