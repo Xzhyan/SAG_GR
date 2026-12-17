@@ -11,6 +11,7 @@ Sistema Auxiliar de Gestão e Gestão de Riscos
  - [Informações Básicas](#informações-básicas)
  - [Estrutura e Funcionalidades](#estrutura-e-funcionalidades)
  - [Licença](@licença)
+ - [Imagens e Telas](#imagens-e-telas)
 
 ---
 
@@ -46,26 +47,67 @@ Informações básicas do projeto, versão e autor.
 
 ## Estrutura e Funcionalidades
 
-Estrutura e funcionalidades dentro do sistema
+O sistema tem como objetivo centralizar e padronizar a gestão organizacional das seções, permitindo o controle de seus integrantes, funções, atribuições, processos e respectivos riscos.
+
+Seu funcionamento começa com o cadastro das seções e de seus respectivos gestores, responsáveis por registrar e manter atualizadas as informações referentes à sua área. Nesse cadastro, são inseridos os membros que compõem a seção, bem como suas respectivas funções e responsabilidades.
+
+Além das funções principais de cada integrante, o sistema permite cadastrar **atribuições específicas**, que representam as atividades ou responsabilidades adicionais desempenhadas pelos membros. Um exemplo seria a carteira ou área administrativa pela qual determinado integrante é responsável dentro da seção.
+
+Cada atribuição pode possuir um ou mais processos vinculados. Esses processos são documentados de maneira estruturada, contendo suas etapas, procedimentos e riscos associados, permitindo registrar detalhadamente como cada atividade deve ser executada.
+
+A principal finalidade dessa estrutura é garantir a **padronização e a continuidade dos processos administrativos**. Dessa forma, em situações de transferência, substituição ou mudança de função de um integrante, o novo responsável poderá consultar toda a documentação necessária para dar continuidade às atividades, sem depender exclusivamente do conhecimento transmitido informalmente pelo responsável anterior.
+
+Com isso, busca-se evitar a perda de conhecimento institucional, reduzir inconsistências na execução das atividades e impedir que mudanças de responsáveis comprometam a forma como os processos são conduzidos.
+
+Além disso, o sistema proporciona uma visão mais ampla da organização e das necessidades de cada seção, permitindo:
+
+- **Gestão de integrantes:** controle dos membros vinculados a cada seção.
+- **Controle de funções e atribuições:** identificação das responsabilidades de cada integrante.
+- **Mapeamento de processos:** documentação das atividades e seus respectivos procedimentos.
+- **Gestão de riscos:** identificação e acompanhamento dos riscos associados aos processos.
+- **Padronização de procedimentos:** manutenção de um padrão de execução das atividades.
+- **Gestão documental:** armazenamento e organização de documentos, arquivos e modelos necessários à execução dos processos.
+
+Dessa maneira, o sistema busca promover maior organização, transparência e eficiência administrativa, contribuindo para a preservação do conhecimento institucional, a continuidade das atividades e o aprimoramento da gestão interna das seções.
 
 ---
 
-## Licença
+## Licença e Condições de Uso
 
+**ATENÇÃO — LEIA ANTES DE UTILIZAR**
 
-## Desenvolvimento
+Este sistema foi desenvolvido inicialmente para atender às necessidades de gestão e organização de organizações militares, considerando suas particularidades administrativas e operacionais.
 
-Uso do tailwindcli (.exe):
-```bash
-npx @tailwindcss/cli -y ./users/static/input.css -o ./users/static/tailwind.css --watch
-```
+Sua utilização em organizações militares está condicionada à autorização dos responsáveis competentes, respeitando as normas e diretrizes institucionais aplicáveis.
 
-## Atualizações
+Para utilização em empresas ou organizações de outros segmentos, poderão ser necessárias adaptações e modificações para atender às particularidades de cada instituição. Nesses casos, entre em contato com o desenvolvedor para avaliar as adequações necessárias.
 
-1. Desenvolver melhor a visão completa das seções;
+O código-fonte pode ser consultado e utilizado para fins exclusivamente educacionais e de estudo, respeitando os direitos autorais do desenvolvedor.
 
-2. Desenvolver a matriz de riscos
+**Não é permitida a comercialização, redistribuição ou utilização comercial não autorizada deste sistema, seja em sua versão original ou modificada.** Qualquer utilização que envolva exploração comercial, adaptação para terceiros ou redistribuição deverá contar com autorização prévia e expressa do desenvolvedor.
 
-3. Modificar o campo 'Intensidade' para 'Impacto'
+O acesso ao código-fonte não representa concessão automática de direitos de exploração, comercialização ou distribuição do sistema.
 
-4. Modificar o esquema de processos, para ir de membro gestor para Atributos, o processo pertence ao Atributo e atributo tem o membro, facilitando a troca de função, mudando o membro do atributo ja muda o processo pra esse.
+## Imagens e Telas
+
+![Screen 1](screens%20(1).png)
+![Screen 2](screens%20(2).png)
+![Screen 3](screens%20(3).png)
+![Screen 4](screens%20(4).png)
+![Screen 5](screens%20(5).png)
+![Screen 6](screens%20(6).png)
+![Screen 7](screens%20(7).png)
+![Screen 8](screens%20(8).png)
+![Screen 9](screens%20(9).png)
+![Screen 10](screens%20(10).png)
+![Screen 11](screens%20(11).png)
+![Screen 12](screens%20(12).png)
+![Screen 13](screens%20(13).png)
+![Screen 14](screens%20(14).png)
+![Screen 15](screens%20(15).png)
+![Screen 16](screens%20(16).png)
+![Screen 17](screens%20(17).png)
+![Screen 18](screens%20(18).png)
+![Screen 19](screens%20(19).png)
+![Screen 20](screens%20(20).png)
+![Screen 21](screens%20(21).png)
